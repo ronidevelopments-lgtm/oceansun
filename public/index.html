@@ -623,7 +623,7 @@ function chrome(view){
   const href=k=>k==='me'?'#profile-'+S.me:'#'+k;
   const act=k=>k===view?'act':'';
   $('#side').innerHTML=NAV().map(([k,l])=>`<a href="${href(k)}" class="${act(k)}">${IC[k]}${l}${k==='network'&&pend?`<span class="badge">${pend}</span>`:''}${k==='messages'&&unread()?`<span class="badge">${unread()}</span>`:''}${k==='me'&&newsCount()?`<span class="dotb" title="${L('Updates','Novedades')}"></span>`:''}</a>`).join('')+
-    `<h4>${L('Browse by category','Explorar por categoría')}</h4>`+CATS.map(c=>`<a class="cat ${view==='discover'&&F.cat===c?'act':''}" href="#discover-${slug(c)}">${esc(cn(c))}</a>`).join('');
+    '';
   const moreOn=['gigs','network','me'].some(k=>act(k));const nreq=S.reqs.filter(r=>r.to===S.me&&r.status==='pending').length;
   $('#tabbar').innerHTML=NAV().filter(n=>!['gigs','network','me'].includes(n[0])).map(([k,l])=>`<a href="${href(k)}" class="${act(k)}">${IC[k]}<span>${l}</span>${k==='messages'&&unread()?`<i class="tb">${unread()}</i>`:''}</a>`).join('')+`<button type="button" class="${moreOn?'on':''}" data-act="menu" aria-haspopup="dialog">${IC.more}<span>${L('More','Más')}</span>${nreq?`<i class="tb">${nreq}</i>`:''}</button>`;
   const me=ME();
