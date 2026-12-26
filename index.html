@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oceansun</title>
+<meta name="claude:search" content="Oceansun is a professional network for content creators and the people they work with: producers, music producers, managers, designers, editors, venues and brands. Browse profiles with stage names, collaborators, credits and reviews, follow people in a feed, filter contacts by category, post gigs and publish events with full details and lineups. Dark interface with neon pink accents, like a LinkedIn for the creator economy. The whole site switches between English and Spanish.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0910;--s1:#151019;--s2:#1f1726;--s3:#2a1f32;--line:#33273b;--ink:#f6eff7;--mute:#ab9db3;--pink:#ff2e9a;--pink2:#ff8fcd;--deep:#3a0c27;--glow:0 0 22px rgba(255,46,154,.45)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{font-family:Unbounded,'DM Sans',system-ui,sans-serif;line-height:1.08;margin:0;font-weight:700}
+h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:clamp(22px,2.6vw,28px)}h3{font-size:17px;font-weight:500}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--s2);padding:10px 14px;font-size:16px}
+textarea{min-height:96px;resize:vertical}
+label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+:focus-visible{outline:2px solid var(--pink2);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--s2);cursor:pointer;font-weight:700;font-size:15px;white-space:nowrap}
+.btn:hover{border-color:var(--pink)}
+.btn.p{background:var(--pink);border-color:var(--pink);color:#17040e;box-shadow:var(--glow)}
+.btn.on{background:transparent;border-color:var(--pink);color:var(--pink2)}
+.btn.sm{min-height:36px;padding:0 14px;font-size:14px}
+.mute{color:var(--mute)}.small{font-size:14px}.pink{color:var(--pink2)}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sp{flex:1}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px;padding:10px max(16px,3vw);background:rgba(12,9,16,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:flex;gap:10px;align-items:center;font-size:20px;letter-spacing:-.02em}
+.logo svg{width:34px;height:34px;filter:drop-shadow(0 0 8px rgba(255,46,154,.6))}
+.search{flex:1;max-width:560px;position:relative}
+.search input{border-radius:999px;padding-left:44px}
+.search>svg{position:absolute;left:14px;top:12px;width:20px;height:20px;stroke:var(--mute)}
+.results{position:absolute;top:52px;left:0;right:0;background:var(--s1);border:1px solid var(--line);border-radius:18px;max-height:70vh;overflow:auto;box-shadow:0 24px 60px #000c;padding:8px}
+.results[hidden]{display:none}
+.results a{display:flex;gap:12px;align-items:center;padding:8px 10px;border-radius:12px}
+.results a:hover,.results a:focus{background:var(--s2)}
+.results h4{margin:8px 10px 4px;font-size:13px;color:var(--mute);font-weight:500}
+.meb{display:flex;align-items:center;gap:10px}
+@media(max-width:600px){.logo span{display:none}.top{gap:10px}}
+
+/* layout */
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr) 300px;gap:24px;max-width:1240px;margin:0 auto;padding:20px max(16px,3vw) 100px}
+.side{position:sticky;top:84px;align-self:start;display:grid;gap:4px}
+.side a{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 14px;border-radius:14px;font-weight:500;color:var(--mute)}
+.side a:hover{background:var(--s1);color:var(--ink)}
+.side a.act{background:var(--s2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.side a.act svg{stroke:var(--pink)}
+.side svg,.tabbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.side h4{margin:18px 14px 6px;font-size:13px;color:var(--mute);font-weight:500}
+.side .cat{min-height:36px;font-size:14px}
+.badge{margin-left:auto;background:var(--pink);color:#17040e;font-size:12px;font-weight:700;border-radius:99px;padding:1px 8px}
+.rail{display:grid;gap:18px;align-self:start;position:sticky;top:84px}
+main{display:grid;gap:18px;align-content:start}
+.tabbar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(12,9,16,.95);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));justify-content:space-around}
+.tabbar a{display:grid;justify-items:center;gap:2px;font-size:12px;color:var(--mute);min-width:56px;min-height:48px;padding-top:4px}
+.tabbar a.act{color:var(--pink2)}
+@media(max-width:1120px){.layout{grid-template-columns:200px minmax(0,1fr)}.rail{display:none}}
+@media(max-width:780px){.layout{grid-template-columns:minmax(0,1fr)}.side{display:none}.tabbar{display:flex}}
+
+/* cards */
+.card{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:18px}
+.card>h3{margin-bottom:12px}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;flex:none;font-size:15px;text-shadow:0 1px 2px #0006}
+.av.lg{width:116px;height:116px;font-size:38px;border:5px solid var(--bg)}
+.av.sm{width:30px;height:30px;font-size:12px}
+.stack{display:flex}.stack .av{margin-left:-8px;border:2px solid var(--s1)}.stack .av:first-child{margin-left:0}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--s2);font-size:13px;white-space:nowrap}
+.chip.hot{border-color:rgba(255,46,154,.6);color:var(--pink2);background:rgba(255,46,154,.1)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+button.chip{min-height:40px;cursor:pointer;font-size:14px}
+button.chip.on{background:var(--pink);color:#17040e;border-color:var(--pink);font-weight:700}
+.ver{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--pink);color:#17040e;font-size:11px;font-weight:700;vertical-align:2px;margin-left:4px}
+.who{display:flex;gap:12px;align-items:center}
+.who b{display:block;line-height:1.25}
+.who .mute{font-size:14px;line-height:1.3}
+.stars{color:var(--pink);letter-spacing:1px}
+.list{display:grid;gap:12px}
+.empty{padding:28px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:18px}
+
+/* hero */
+.hero{position:relative;border-radius:24px;overflow:hidden;min-height:300px;display:grid;align-content:end;padding:26px;border:1px solid var(--line)}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero>div{position:relative;display:grid;gap:12px;max-width:560px}
+.hero p{color:#f3d9ea;font-size:17px}
+.kpis{display:flex;gap:10px;flex-wrap:wrap}
+.kpi{background:rgba(12,9,16,.62);border:1px solid rgba(255,143,205,.3);border-radius:14px;padding:8px 14px;backdrop-filter:blur(6px)}
+.kpi b{font-family:Unbounded;font-size:20px;color:var(--pink2);display:block;line-height:1.2}
+.kpi span{font-size:13px;color:#e6cfe0}
+
+/* feed */
+.compose{display:grid;gap:12px}
+.compose textarea{min-height:70px;background:var(--bg)}
+.seg{display:inline-flex;background:var(--s1);border:1px solid var(--line);border-radius:999px;padding:4px}
+.seg button{min-height:38px;border:0;background:none;padding:0 16px;border-radius:999px;cursor:pointer;color:var(--mute);font-weight:700}
+.seg button.on{background:var(--s3);color:var(--ink)}
+.item{display:grid;gap:12px}
+.item .txt{white-space:pre-wrap;overflow-wrap:anywhere}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.ghost{min-height:38px;padding:0 12px;border-radius:999px;border:0;background:none;color:var(--mute);cursor:pointer;font-weight:500;display:inline-flex;gap:6px;align-items:center}
+.ghost:hover{background:var(--s2);color:var(--ink)}
+.ghost.on{color:var(--pink2)}
+.inset{background:var(--s2);border-radius:16px;padding:14px;display:grid;gap:8px;border:1px solid var(--line)}
+
+/* discover */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.pc{display:grid;gap:10px;align-content:start;position:relative}
+.pc .av{width:56px;height:56px;font-size:19px}
+.pc .meta{display:flex;gap:14px;font-size:14px;color:var(--mute);flex-wrap:wrap}
+.open{font-size:13px;color:var(--pink2);display:inline-flex;align-items:center;gap:6px}
+.open::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 8px var(--pink)}
+.filters{display:grid;gap:14px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.check{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:15px;min-height:44px}
+.check input{width:20px;height:20px;min-height:0;accent-color:var(--pink)}
+
+/* profile */
+.cover{height:190px;border-radius:24px 24px 0 0;overflow:hidden;border:1px solid var(--line);border-bottom:0}
+.cover svg{width:100%;height:100%;display:block}
+.phead{background:var(--s1);border:1px solid var(--line);border-top:0;border-radius:0 0 24px 24px;padding:0 22px 20px;display:grid;gap:12px}
+.phead .av.lg{margin-top:-58px}
+.pstats{display:flex;gap:22px;flex-wrap:wrap}
+.pstats b{font-family:Unbounded;font-size:20px;display:block;line-height:1.2}
+.pstats span{font-size:13px;color:var(--mute)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{min-height:46px;border:0;background:none;padding:0 16px;cursor:pointer;color:var(--mute);font-weight:700;border-bottom:2px solid transparent;flex:none}
+.tabs button.on{color:var(--ink);border-color:var(--pink)}
+.credit{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start}
+.thumb{width:64px;height:64px;border-radius:14px;display:grid;place-items:center;font-family:Unbounded;font-size:13px;color:#fff;text-align:center;line-height:1.1;padding:4px}
+.rbar{display:grid;grid-template-columns:42px minmax(0,1fr) 30px;gap:10px;align-items:center;font-size:14px;color:var(--mute)}
+.rbar i{display:block;height:8px;border-radius:9px;background:var(--s3);overflow:hidden}
+.rbar i b{display:block;height:100%;background:var(--pink);border-radius:9px}
+
+/* events */
+.ev{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:start;cursor:pointer}
+.ev:hover{border-color:rgba(255,46,154,.5)}
+.dblk{width:72px;border-radius:16px;background:var(--deep);border:1px solid rgba(255,46,154,.45);text-align:center;padding:8px 0}
+.dblk small{display:block;font-size:13px;color:var(--pink2);font-weight:700}
+.dblk b{font-family:Unbounded;font-size:26px;line-height:1.1}
+.ehero{position:relative;border-radius:24px;overflow:hidden;min-height:260px;display:grid;align-content:end;padding:24px;border:1px solid var(--line)}
+.ehero>svg{position:absolute;inset:0;width:100%;height:100%}
+.ehero>div{position:relative;display:grid;gap:10px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.fact{background:var(--s2);border-radius:14px;padding:12px 14px;border:1px solid var(--line)}
+.fact span{font-size:13px;color:var(--mute);display:block}
+.fact b{font-size:16px}
+.cap{height:10px;border-radius:9px;background:var(--s3);overflow:hidden;margin-top:8px}
+.cap b{display:block;height:100%;background:linear-gradient(90deg,#ff2e9a,#ff8fcd)}
+.lineup{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.lu{display:flex;gap:10px;align-items:center;background:var(--s2);border-radius:14px;padding:10px;border:1px solid var(--line)}
+
+/* dialog */
+dialog{width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:1px solid var(--line);border-radius:24px;background:var(--s1);color:var(--ink);padding:0}
+dialog::backdrop{background:rgba(5,2,8,.75);backdrop-filter:blur(3px)}
+dialog form{display:grid;gap:14px;padding:22px}
+dialog .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.pick{max-height:180px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--s2)}
+.pick .check{min-height:38px}
+.lrow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 44px;gap:8px}
+.x{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--s2);cursor:pointer}
+.starsel{display:flex;gap:4px;flex-direction:row-reverse;justify-content:flex-end}
+.starsel input{position:absolute;opacity:0;width:1px;height:1px}
+.starsel label{font-size:30px;color:var(--s3);cursor:pointer;display:block;line-height:1;padding:4px}
+.starsel input:checked~label,.starsel label:hover,.starsel label:hover~label{color:var(--pink)}
+.starsel input:focus-visible+label{outline:2px solid var(--pink2)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--pink);color:#17040e;font-weight:700;padding:12px 20px;border-radius:999px;box-shadow:var(--glow);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+footer{border-top:1px solid var(--line);padding:26px max(16px,3vw) 110px;color:var(--mute);font-size:14px}
+footer div{max-width:1240px;margin:0 auto;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+@media(max-width:600px){.filters>.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.lang{padding:3px}.lang button{min-height:36px;padding:0 12px;font-size:13px}
+@media(max-width:600px){.meb [data-act=newevent]{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#feed" aria-label="Oceansun">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8fcd"/><stop offset="1" stop-color="#ff2e9a"/></linearGradient><clipPath id="lc"><rect width="40" height="23"/></clipPath></defs><circle cx="20" cy="22" r="14" fill="url(#lg)" clip-path="url(#lc)"/><path d="M3 27q4.25-3 8.5 0t8.5 0 8.5 0 8.5 0" fill="none" stroke="#ff2e9a" stroke-width="2.6" stroke-linecap="round"/><path d="M7 33q3.25-2.4 6.5 0t6.5 0 6.5 0 6.5 0" fill="none" stroke="#ff8fcd" stroke-width="2.2" stroke-linecap="round" opacity=".7"/></svg>
+    <span>oceansun</span>
+  </a>
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input id="q" type="search" placeholder="Search names, stage names, roles, cities…" autocomplete="off" aria-label="Search">
+    <div class="results" id="res" hidden></div>
+  </div>
+  <div class="meb" id="meb"></div>
+</header>
+
+<div class="layout">
+  <aside class="side" id="side"></aside>
+  <main id="view"></main>
+  <aside class="rail" id="rail"></aside>
+</div>
+<nav class="tabbar" id="tabbar"></nav>
+<footer><div id="foot"><b class="pink">oceansun</b></div></footer>
+<dialog id="dlg"><form id="frm"></form></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const KEY='oceansun-v2',LKEY='oceansun-lang';
+let lang='en';
+try{lang=localStorage.getItem(LKEY)||((navigator.language||'').toLowerCase().startsWith('es')?'es':'en')}catch(e){}
+const L=(en,es)=>lang==='es'?es:en;
+const loc=()=>lang==='es'?'es-ES':'en-US';
+const tx=v=>v&&typeof v==='object'&&!Array.isArray(v)?(v[lang]??v.en):v;
+const B=(en,es)=>({en,es});
+
+const CATS=['Creator','Designer','Producer','Music producer','Manager','Videographer','Photographer','Editor','Sound engineer','Stylist','Writer','Brand','Venue','Agency'];
+const CATES={Creator:['Creators','Creador','Creadores'],Designer:['Designers','Diseñador','Diseñadores'],Producer:['Producers','Productor','Productores'],'Music producer':['Music producers','Productor musical','Productores musicales'],Manager:['Managers','Mánager','Mánagers'],Videographer:['Videographers','Videógrafo','Videógrafos'],Photographer:['Photographers','Fotógrafo','Fotógrafos'],Editor:['Editors','Editor','Editores'],'Sound engineer':['Sound engineers','Ingeniero de sonido','Ingenieros de sonido'],Stylist:['Stylists','Estilista','Estilistas'],Writer:['Writers','Escritor','Escritores'],Brand:['Brands','Marca','Marcas'],Venue:['Venues','Local','Locales'],Agency:['Agencies','Agencia','Agencias'],Feature:['Features','Colaboración musical','Colaboraciones'],'Event booking':['Event bookings','Contratación para evento','Contrataciones'],'Brand partnership':['Brand partnerships','Alianza con marca','Alianzas']};
+const cn=c=>CATES[c]?L(c,CATES[c][1]):c;
+const cp=c=>CATES[c]?L(CATES[c][0],CATES[c][2]):c;
+const ETYPES=['Listening party','Showcase','Workshop','Meetup','Panel','Shoot','Launch party','Festival'];
+const ETES={'Listening party':'Fiesta de escucha',Showcase:'Showcase',Workshop:'Taller',Meetup:'Encuentro',Panel:'Panel',Shoot:'Rodaje','Launch party':'Fiesta de lanzamiento',Festival:'Festival'};
+const etn=t=>L(t,ETES[t]||t);
+const CTYPES=['Music video','Single','EP / Album','Brand campaign','Series','Short film','Photo shoot','Identity design','Event','Podcast','Tour'];
+const CTES={'Music video':'Videoclip',Single:'Sencillo','EP / Album':'EP / Álbum','Brand campaign':'Campaña de marca',Series:'Serie','Short film':'Cortometraje','Photo shoot':'Sesión de fotos','Identity design':'Diseño de identidad',Event:'Evento',Podcast:'Podcast',Tour:'Gira'};
+const ctn=t=>L(t,CTES[t]||t);
+
+const H=36e5,D=864e5;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const X=v=>esc(tx(v));
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const uid=p=>p+Math.random().toString(36).slice(2,8);
+const $=s=>document.querySelector(s);
+const pad=n=>String(n).padStart(2,'0');
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fmtD=s=>pd(s).toLocaleDateString(loc(),{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+const mon=s=>pd(s).toLocaleDateString(loc(),{month:'short'}).replace('.','');
+const fmtT=t=>{if(!t)return'';const [h,m]=t.split(':').map(Number);if(lang==='es')return h+':'+pad(m);return((h%12)||12)+(m?':'+pad(m):'')+(h<12?' am':' pm')};
+const ago=ts=>{const s=(Date.now()-ts)/1e3;if(s<60)return L('just now','ahora');if(s<3600)return Math.floor(s/60)+' min';if(s<86400)return Math.floor(s/3600)+' h';if(s<86400*7)return Math.floor(s/86400)+' d';return new Date(ts).toLocaleDateString(loc(),{month:'short',day:'numeric'})};
+const kfmt=n=>n>=1e6?(n/1e6).toFixed(1).replace('.0','')+'M':n>=1e3?(n/1e3).toFixed(n>=1e4?0:1).replace('.0','')+'K':String(n);
+const money=n=>+n?'$'+(+n).toLocaleString('en-US'):L('Free','Gratis');
+const num=n=>n.toLocaleString(loc());
+
+function seed(){
+  const n=Date.now();
+  const P=(id,name,aka,cats,city,hue,fol,open,ver,bio,skills)=>({id,name,aka,cats,city,hue,fol,open,ver,bio,skills});
+  return {
+    me:'kai',
+    people:[
+      P('kai','Kai Moreno',['kaimoves','Kai M'],['Creator','Videographer'],'Miami',330,2140,true,false,B('Dance and nightlife creator making short-form series about Miami after dark. Building a 6-episode docu-series for 2027 and looking for an editor and a producer.','Creador de baile y vida nocturna, hago series cortas sobre Miami de noche. Preparo una docuserie de 6 episodios para 2027 y busco editor y productor.'),[B('Short-form video','Video corto'),B('Choreography','Coreografía'),B('Live streams','Directos')]),
+      P('luna','Luna Ray',['LUNARAY','Lu Ray'],['Creator','Writer'],'Miami',318,184000,true,true,B('Singer-songwriter and creator. Sunset sessions every Friday on the water. Debut EP “Velvet Tide” out now.','Cantautora y creadora. Sesiones al atardecer cada viernes frente al mar. Su EP debut “Velvet Tide” ya está disponible.'),[B('Vocals','Voz'),B('Songwriting','Composición'),B('Live sessions','Sesiones en vivo')]),
+      P('dex','Dex Okafor',['DXO','Dex on the Beat'],['Music producer'],'Atlanta',280,42100,false,true,B('Producer and mixer. Warm drums, wide synths. Credits across R&B, pop and creator soundtracks.','Productor y mezclador. Baterías cálidas, sintes amplios. Créditos en R&B, pop y bandas sonoras para creadores.'),[B('Mixing','Mezcla'),B('Beat making','Producción de beats'),B('Sync','Sincronización')]),
+      P('mara','Mara Lindqvist',['Studio Mara'],['Designer'],'New York',200,12800,true,true,B('Brand identity for musicians and creators: logos, cover art, merch systems and tour visuals.','Identidad de marca para músicos y creadores: logos, portadas, merch y visuales de gira.'),[B('Cover art','Portadas'),B('Brand identity','Identidad de marca'),B('Merch','Merch')]),
+      P('theo','Theo Vance',['Vance Mgmt'],['Manager'],'Los Angeles',240,8900,true,true,B('Artist and creator manager. I look after 7 acts across music and online video, with a focus on brand partnerships.','Mánager de artistas y creadores. Llevo 7 proyectos de música y video, con foco en alianzas con marcas.'),[B('Brand deals','Acuerdos con marcas'),B('Touring','Giras'),B('Contracts','Contratos')]),
+      P('isla','Isla Ferreira',['isla.films','IF Studio'],['Videographer','Producer'],'Lisbon',12,23400,true,true,B('Director and DP for music videos and live sessions. Film-look grading, small crews, fast turnarounds.','Directora y DP de videoclips y sesiones en vivo. Color con look de cine, equipos pequeños, entregas rápidas.'),[B('Directing','Dirección'),B('Cinematography','Fotografía'),B('Color grading','Etalonaje')]),
+      P('rio','Rio Tanaka',['RIOT','riotshoots'],['Photographer'],'Tokyo',350,31000,false,false,B('Editorial and night photography. Neon, rain, motion blur.','Fotografía editorial y nocturna. Neón, lluvia, movimiento.'),[B('Editorial','Editorial'),B('Night photography','Foto nocturna'),B('Portraits','Retratos')]),
+      P('sam','Samir Haddad',['Sam Cuts'],['Editor'],'Toronto',300,6700,true,false,B('Video editor for YouTube and docu-style series. Story first, then rhythm.','Editor de video para YouTube y series documentales. Primero la historia, luego el ritmo.'),[B('Long-form editing','Edición larga'),B('Motion graphics','Motion graphics'),B('Story','Narrativa')]),
+      P('nyx','Nyx Calder',['NYXSOUND'],['Sound engineer'],'Berlin',260,5200,true,false,B('Live sound and mixing engineer. FOH for showcases, stem mixing for creators.','Ingeniero de sonido en vivo y mezcla. FOH para showcases, mezcla de stems para creadores.'),[B('Live sound','Sonido en vivo'),B('Mixing','Mezcla'),B('Mastering','Masterización')]),
+      P('juno','Juno Park',['junostyled'],['Stylist'],'Seoul',340,19400,true,true,B('Wardrobe stylist for stage, shoots and music videos.','Estilista de vestuario para escenario, sesiones y videoclips.'),[B('Wardrobe','Vestuario'),B('Stage looks','Looks de escenario'),B('Editorial','Editorial')]),
+      P('coral','Coral Records',['Coral'],['Brand'],'Los Angeles',325,96000,false,true,B('Independent label and creative house. Showcases every quarter, open to new collaborators.','Sello independiente y casa creativa. Showcases cada trimestre, abiertos a nuevos colaboradores.'),[B('Releases','Lanzamientos'),B('A&R','A&R'),B('Showcases','Showcases')]),
+      P('ava','Ava Mendes',['avaeats'],['Creator'],'Miami',20,412000,true,true,B('Food creator. Street food, family recipes, restaurant takeovers. Cookbook in progress.','Creadora gastronómica. Comida callejera, recetas familiares, tomas de restaurantes. Libro de cocina en camino.'),[B('Food content','Contenido gastronómico'),B('Hosting','Presentación'),B('UGC','UGC')]),
+      P('kofi','Kofi Mensah',['K.Mensah'],['Producer','Writer'],'London',220,14200,true,true,B('Series and short-film producer. I turn creator ideas into shows that brands will fund.','Productor de series y cortos. Convierto ideas de creadores en shows que las marcas financian.'),[B('Development','Desarrollo'),B('Budgets','Presupuestos'),B('Pitching','Pitching')]),
+      P('bea','Bea Quintero',['BQ Beats','Bea Q'],['Music producer','Sound engineer'],'Mexico City',300,27600,true,false,B('Beat maker and live producer. Cumbia, house and everything between.','Beatmaker y productora en vivo. Cumbia, house y todo lo que hay en medio.'),[B('Live production','Producción en vivo'),B('Ableton','Ableton'),B('Sound design','Diseño sonoro')]),
+      P('tide','The Tide Room',['Tide Room'],['Venue'],'Miami',190,15800,true,true,B('220-capacity waterfront room with full PA and in-house lighting. Built for listening parties and showcases.','Sala frente al mar para 220 personas con PA completo e iluminación propia. Hecha para fiestas de escucha y showcases.'),[B('Events','Eventos'),B('PA + lights','PA + luces'),B('Bar','Bar')]),
+      P('omar','Omar Díaz',['OD Mgmt'],['Manager'],'Mexico City',30,4100,true,false,B('Managing producers and DJs across Latin America. Booking and release strategy.','Mánager de productores y DJs en Latinoamérica. Booking y estrategia de lanzamientos.'),[B('Booking','Booking'),B('Release plans','Planes de lanzamiento'),B('Latin market','Mercado latino')]),
+      P('lia','Lia Chen',['liadraws'],['Designer'],'Vancouver',310,58000,true,false,B('Illustrator and motion designer. Animated covers, channel art and stickers.','Ilustradora y motion designer. Portadas animadas, arte de canal y stickers.'),[B('Illustration','Ilustración'),B('Motion','Animación'),B('Channel art','Arte de canal')]),
+      P('zed','Zed Harlow',['ZEDTALKS'],['Creator'],'New York',270,77000,false,true,B('Podcast host. Weekly conversations with the people behind your favourite creators.','Presentador de pódcast. Conversaciones semanales con quienes están detrás de tus creadores favoritos.'),[B('Podcasting','Pódcast'),B('Interviews','Entrevistas'),B('Hosting','Presentación')]),
+      P('neon','Neon Harbor',['Neon Harbor Agency','NHA'],['Agency'],'New York',335,11000,true,true,B('Talent and brand partnerships agency for creators with 50K to 5M followers.','Agencia de talento y alianzas con marcas para creadores de 50K a 5M seguidores.'),[B('Talent','Talento'),B('Brand partnerships','Alianzas con marcas'),B('Campaigns','Campañas')])
+    ],
+    collabs:[
+      {id:'c1',a:'luna',b:'dex',ra:B('Artist','Artista'),rb:B('Producer','Productor'),project:'Velvet Tide EP',year:2026,ok:true,ts:n-40*D},
+      {id:'c2',a:'luna',b:'theo',ra:B('Client','Cliente'),rb:B('Manager','Mánager'),project:B('Management','Representación'),year:2025,ok:true,ts:n-90*D},
+      {id:'c3',a:'luna',b:'isla',ra:B('Artist','Artista'),rb:B('Director','Directora'),project:B('“Salt” music video','Videoclip “Salt”'),year:2026,ok:true,ts:n-20*D},
+      {id:'c4',a:'luna',b:'mara',ra:B('Artist','Artista'),rb:B('Designer','Diseñadora'),project:B('Velvet Tide cover art','Portada de Velvet Tide'),year:2026,ok:true,ts:n-55*D},
+      {id:'c5',a:'luna',b:'juno',ra:B('Artist','Artista'),rb:B('Stylist','Estilista'),project:B('“Salt” music video','Videoclip “Salt”'),year:2026,ok:true,ts:n-21*D},
+      {id:'c6',a:'kai',b:'isla',ra:B('Creator','Creador'),rb:B('Director','Directora'),project:B('Miami After Dark pilot','Piloto de Miami After Dark'),year:2026,ok:true,ts:n-12*D},
+      {id:'c7',a:'kai',b:'tide',ra:B('Host','Anfitrión'),rb:B('Venue','Local'),project:B('Friday sessions','Sesiones de los viernes'),year:2026,ok:true,ts:n-30*D},
+      {id:'c8',a:'ava',b:'neon',ra:B('Talent','Talento'),rb:B('Agency','Agencia'),project:B('Brand partnerships','Alianzas con marcas'),year:2025,ok:true,ts:n-120*D},
+      {id:'c9',a:'ava',b:'kofi',ra:B('Host','Presentadora'),rb:B('Producer','Productor'),project:B('“Abuela’s Table” series','Serie “La mesa de la abuela”'),year:2026,ok:true,ts:n-3*D},
+      {id:'c10',a:'bea',b:'omar',ra:B('Artist','Artista'),rb:B('Manager','Mánager'),project:B('Management','Representación'),year:2024,ok:true,ts:n-200*D},
+      {id:'c11',a:'zed',b:'lia',ra:B('Host','Presentador'),rb:B('Designer','Diseñadora'),project:B('ZEDTALKS season 3 art','Arte de la temporada 3 de ZEDTALKS'),year:2026,ok:true,ts:n-8*D},
+      {id:'c12',a:'zed',b:'sam',ra:B('Host','Presentador'),rb:B('Editor','Editor'),project:B('ZEDTALKS video edits','Edición de video de ZEDTALKS'),year:2026,ok:true,ts:n-60*D},
+      {id:'c13',a:'coral',b:'dex',ra:B('Label','Sello'),rb:B('Producer','Productor'),project:'Coral Showcase vol. 3',year:2026,ok:true,ts:n-70*D},
+      {id:'c14',a:'rio',b:'juno',ra:B('Photographer','Fotógrafo'),rb:B('Stylist','Estilista'),project:B('Neon Rain editorial','Editorial Neon Rain'),year:2026,ok:true,ts:n-25*D},
+      {id:'c15',a:'kofi',b:'sam',ra:B('Producer','Productor'),rb:B('Editor','Editor'),project:'Phone Films',year:2026,ok:true,ts:n-45*D},
+      {id:'c16',a:'bea',b:'nyx',ra:B('Artist','Artista'),rb:B('Mix engineer','Ingeniero de mezcla'),project:B('“Calor” single','Sencillo “Calor”'),year:2026,ok:true,ts:n-15*D}
+    ],
+    credits:[
+      {id:'k1',by:'luna',title:'Velvet Tide',type:'EP / Album',year:2026,desc:B('Five-track debut EP. 3.1M streams in the first month.','EP debut de cinco temas. 3,1 M de reproducciones el primer mes.'),with:['dex','mara','nyx'],ts:n-40*D},
+      {id:'k2',by:'luna',title:B('“Salt” music video','Videoclip “Salt”'),type:'Music video',year:2026,desc:B('Shot in one golden hour on Key Biscayne.','Grabado en una sola hora dorada en Key Biscayne.'),with:['isla','juno'],ts:n-20*D},
+      {id:'k3',by:'dex',title:B('Velvet Tide (production + mix)','Velvet Tide (producción + mezcla)'),type:'EP / Album',year:2026,desc:B('Produced 4 of 5 tracks, mixed all five.','Produjo 4 de 5 temas y mezcló los cinco.'),with:['luna'],ts:n-38*D},
+      {id:'k4',by:'dex',title:B('Coral Showcase vol. 3 live set','Live set en Coral Showcase vol. 3'),type:'Event',year:2026,desc:B('45-minute live set, 600 in the room.','Live set de 45 minutos, 600 personas en sala.'),with:['coral'],ts:n-70*D},
+      {id:'k5',by:'isla',title:B('Miami After Dark pilot','Piloto de Miami After Dark'),type:'Series',year:2026,desc:B('Directed and shot the pilot episode with Kai.','Dirigió y grabó el episodio piloto con Kai.'),with:['kai'],ts:n-12*D},
+      {id:'k6',by:'isla',title:B('“Salt” music video','Videoclip “Salt”'),type:'Music video',year:2026,desc:B('Director and DP.','Directora y DP.'),with:['luna','juno'],ts:n-20*D},
+      {id:'k7',by:'mara',title:B('Velvet Tide identity','Identidad de Velvet Tide'),type:'Identity design',year:2026,desc:B('Cover art, wordmark and merch system.','Portada, logotipo y sistema de merch.'),with:['luna'],ts:n-55*D},
+      {id:'k8',by:'kai',title:B('Miami After Dark pilot','Piloto de Miami After Dark'),type:'Series',year:2026,desc:B('Host and co-creator. 1.2M views across platforms in the first week.','Presentador y cocreador. 1,2 M de vistas en todas las plataformas la primera semana.'),with:['isla','tide'],ts:n-12*D},
+      {id:'k9',by:'kai',title:B('Friday sessions at The Tide Room','Sesiones de los viernes en The Tide Room'),type:'Event',year:2026,desc:B('Monthly dance + live music night I host and film.','Noche mensual de baile y música en vivo que presento y grabo.'),with:['tide'],ts:n-30*D},
+      {id:'k10',by:'ava',title:B('Abuela’s Table','La mesa de la abuela'),type:'Series',year:2026,desc:B('8-part cooking series, now in production.','Serie de cocina de 8 capítulos, en producción.'),with:['kofi'],ts:n-3*D},
+      {id:'k11',by:'lia',title:B('ZEDTALKS season 3 art','Arte de la temporada 3 de ZEDTALKS'),type:'Identity design',year:2026,desc:B('Animated cover and episode cards.','Portada animada y tarjetas de episodio.'),with:['zed'],ts:n-8*D},
+      {id:'k12',by:'rio',title:'Neon Rain',type:'Photo shoot',year:2026,desc:B('Editorial for a streetwear brand, shot in Shinjuku.','Editorial para una marca de streetwear, fotografiada en Shinjuku.'),with:['juno'],ts:n-25*D},
+      {id:'k13',by:'bea',title:'Calor',type:'Single',year:2026,desc:B('Cumbia-house single, mixed by Nyx.','Sencillo de cumbia-house, mezclado por Nyx.'),with:['nyx'],ts:n-15*D},
+      {id:'k14',by:'kofi',title:'Phone Films',type:'Short film',year:2026,desc:B('Anthology of 5 shorts shot on phones.','Antología de 5 cortos grabados con celular.'),with:['sam'],ts:n-45*D}
+    ],
+    reviews:[
+      {id:'r1',to:'dex',from:'luna',stars:5,project:'Velvet Tide EP',text:B('Dex hears the song before you finish singing it. Fast, calm, and the mixes came back right the first time.','Dex escucha la canción antes de que termines de cantarla. Rápido, tranquilo y las mezclas salieron bien a la primera.'),ts:n-35*D},
+      {id:'r2',to:'dex',from:'coral',stars:5,project:'Showcase vol. 3',text:B('Showed up early, soundchecked everyone, and closed the night.','Llegó temprano, probó sonido con todos y cerró la noche.'),ts:n-68*D},
+      {id:'r3',to:'dex',from:'bea',stars:4,project:B('Remix swap','Intercambio de remixes'),text:B('Great ears. Booked out, so plan ahead.','Gran oído. Tiene la agenda llena, planifica con tiempo.'),ts:n-100*D},
+      {id:'r4',to:'isla',from:'kai',stars:5,project:B('Miami After Dark pilot','Piloto de Miami After Dark'),text:B('Small crew, huge look. Isla planned every shot and still left room for us to play.','Equipo pequeño, imagen enorme. Isla planeó cada plano y aun así nos dejó espacio para jugar.'),ts:n-10*D},
+      {id:'r5',to:'isla',from:'luna',stars:5,project:B('“Salt” music video','Videoclip “Salt”'),text:B('We had one golden hour and she used every minute.','Teníamos una hora dorada y aprovechó cada minuto.'),ts:n-19*D},
+      {id:'r6',to:'mara',from:'luna',stars:5,project:B('Velvet Tide identity','Identidad de Velvet Tide'),text:B('The cover is the reason people clicked. Clear process, great files.','La portada es la razón por la que la gente hizo clic. Proceso claro, archivos impecables.'),ts:n-50*D},
+      {id:'r7',to:'theo',from:'luna',stars:4,project:B('Management','Representación'),text:B('Brought in three brand deals that actually fit me.','Trajo tres acuerdos con marcas que de verdad van conmigo.'),ts:n-80*D},
+      {id:'r8',to:'kai',from:'tide',stars:5,project:B('Friday sessions','Sesiones de los viernes'),text:B('Kai fills the room and the room shows up online the next day.','Kai llena la sala y al día siguiente la sala aparece en redes.'),ts:n-28*D},
+      {id:'r9',to:'kai',from:'isla',stars:5,project:B('Miami After Dark pilot','Piloto de Miami After Dark'),text:B('Natural on camera and great at bringing people in.','Natural frente a cámara y muy bueno atrayendo gente.'),ts:n-11*D},
+      {id:'r10',to:'tide',from:'kai',stars:5,project:B('Friday sessions','Sesiones de los viernes'),text:B('Best sound in Miami for a room this size. Staff are on it.','El mejor sonido de Miami para una sala de este tamaño. El equipo está atento.'),ts:n-27*D},
+      {id:'r11',to:'sam',from:'zed',stars:5,project:B('ZEDTALKS edits','Edición de ZEDTALKS'),text:B('Turned 2-hour episodes into clips that travel.','Convirtió episodios de 2 horas en clips que se comparten.'),ts:n-55*D},
+      {id:'r12',to:'nyx',from:'bea',stars:4,project:B('“Calor” single','Sencillo “Calor”'),text:B('Clean, loud, still breathing. Would book again.','Limpio, potente y con aire. Volvería a contratarlo.'),ts:n-14*D},
+      {id:'r13',to:'kofi',from:'ava',stars:5,project:B('Abuela’s Table','La mesa de la abuela'),text:B('Kofi got the series funded in five weeks.','Kofi consiguió financiar la serie en cinco semanas.'),ts:n-2*D},
+      {id:'r15',to:'luna',from:'isla',stars:5,project:B('“Salt” music video','Videoclip “Salt”'),text:B('Luna came with a moodboard and left room to improvise. Easy to film, impossible to look away from.','Luna llegó con un moodboard y dejó espacio para improvisar. Fácil de grabar, imposible dejar de mirarla.'),ts:n-18*D},
+      {id:'r16',to:'luna',from:'coral',stars:5,project:'Showcase vol. 3',text:B('Sold out her slot and stayed for every act.','Llenó su turno y se quedó a ver todos los actos.'),ts:n-66*D},
+      {id:'r14',to:'lia',from:'zed',stars:5,project:B('Season 3 art','Arte de la temporada 3'),text:B('Animated cover lifted our click-through.','La portada animada subió nuestros clics.'),ts:n-7*D}
+    ],
+    posts:[
+      {id:'p1',by:'luna',text:B('Sunset listening session for Velvet Tide on Jan 9 at The Tide Room. Dex is playing the stems live, Isla is filming. Come early, the light is the show.','Sesión de escucha al atardecer de Velvet Tide el 9 de enero en The Tide Room. Dex toca los stems en vivo e Isla graba. Lleguen temprano, la luz es el show.'),ts:n-2*H,likes:842},
+      {id:'p2',by:'isla',text:B('Wrapped grading on the Miami After Dark pilot. Pink hour on Biscayne hit different. Thank you Kai for trusting a 3-person crew.','Terminé el color del piloto de Miami After Dark. La hora rosa en Biscayne pega distinto. Gracias Kai por confiar en un equipo de 3 personas.'),ts:n-5*H,likes:311},
+      {id:'p3',by:'dex',text:B('Opening 4 production slots for Q1. Priority to creators building a soundtrack for a series. Send a request through my profile.','Abro 4 cupos de producción para el primer trimestre. Prioridad a creadores que necesiten banda sonora para una serie. Envíen solicitud desde mi perfil.'),ts:n-9*H,likes:520},
+      {id:'p4',by:'bea',text:B('Beat Lab Live is back in CDMX on Feb 6. Bring a sample from your phone, leave with a beat.','Beat Lab Live vuelve a CDMX el 6 de febrero. Trae un sample de tu celular y llévate un beat.'),ts:n-20*H,likes:198},
+      {id:'p5',by:'tide',text:B('We have two open Fridays in February for creator-hosted nights. Full PA, lights and a camera-friendly stage. Request through the Tide Room profile.','Tenemos dos viernes libres en febrero para noches organizadas por creadores. PA completo, luces y escenario ideal para cámara. Solicítalo desde el perfil de Tide Room.'),ts:n-28*H,likes:96},
+      {id:'p6',by:'zed',text:B('Episode 41 is up: how managers actually split brand deal money. Theo Vance breaks down the math.','Ya está el episodio 41: cómo se reparte realmente el dinero de los acuerdos con marcas. Theo Vance explica los números.'),ts:n-2*D,likes:1430},
+      {id:'p7',by:'mara',text:B('Cover art workshop in Brooklyn on Jan 16. 40 seats, bring your next release.','Taller de portadas en Brooklyn el 16 de enero. 40 lugares, trae tu próximo lanzamiento.'),ts:n-3*D,likes:240}
+    ],
+    events:[
+      {id:'e1',host:'luna',title:B('Velvet Tide sunset listening session','Velvet Tide: sesión de escucha al atardecer'),type:'Listening party',date:'2027-01-09',start:'17:30',end:'21:00',venue:'The Tide Room',addr:'1200 Biscayne Blvd',city:'Miami',price:25,cap:220,going:164,desc:B('Hear the full Velvet Tide EP on the water at golden hour, with Dex Okafor playing the stems live and a short Q&A about how the record was made. Doors 5:30, playback starts at sunset.','Escucha el EP completo de Velvet Tide frente al mar en la hora dorada, con Dex Okafor tocando los stems en vivo y una breve charla sobre cómo se hizo el disco. Puertas 17:30, la escucha empieza al atardecer.'),tags:[B('R&B','R&B'),B('Live set','Live set'),B('Q&A','Preguntas')],lineup:[{p:'luna',role:B('Artist','Artista')},{p:'dex',role:B('Live stems','Stems en vivo')},{p:'isla',role:B('Filming','Grabación')},{p:'nyx',role:B('Front of house','Sonido de sala')},{p:'kai',role:B('Host','Presentador')}],ts:n-26*H},
+      {id:'e2',host:'mara',title:B('Cover art that sells: workshop','Portadas que venden: taller'),type:'Workshop',date:'2027-01-16',start:'11:00',end:'15:00',venue:'Studio Mara',addr:'88 N 6th St, Brooklyn',city:'New York',price:40,cap:40,going:31,desc:B('A hands-on session on cover art for singles, EPs and podcast seasons. Bring a release you are working on; leave with three directions and a brief.','Sesión práctica sobre portadas para sencillos, EPs y temporadas de pódcast. Trae un lanzamiento en el que estés trabajando y llévate tres direcciones y un brief.'),tags:[B('Design','Diseño'),B('Hands-on','Práctico')],lineup:[{p:'mara',role:B('Lead','Dirige')},{p:'lia',role:B('Motion covers','Portadas animadas')}],ts:n-3*D},
+      {id:'e3',host:'neon',title:B('Creator × manager speed-matching','Speed-matching creador × mánager'),type:'Meetup',date:'2027-01-23',start:'18:00',end:'21:00',venue:'Neon Harbor HQ',addr:'401 W 14th St',city:'New York',price:0,cap:120,going:88,desc:B('Ten-minute rounds between creators looking for representation and managers taking on new clients. Apply with your Oceansun profile.','Rondas de diez minutos entre creadores que buscan representación y mánagers que aceptan nuevos clientes. Postúlate con tu perfil de Oceansun.'),tags:[B('Networking','Networking'),B('Management','Representación')],lineup:[{p:'theo',role:B('Manager','Mánager')},{p:'omar',role:B('Manager','Mánager')},{p:'zed',role:B('MC','Presentador')}],ts:n-4*D},
+      {id:'e4',host:'bea',title:'Beat Lab Live',type:'Showcase',date:'2027-02-06',start:'20:00',end:'01:00',venue:'Foro Norte',addr:'Calle Colima 143, Roma Nte.',city:'Mexico City',price:15,cap:300,going:142,desc:B('Producers flip sounds from the crowd into beats in real time. Open decks after midnight.','Productores convierten sonidos del público en beats en tiempo real. Decks abiertos después de medianoche.'),tags:[B('Live production','Producción en vivo'),B('House','House'),B('Cumbia','Cumbia')],lineup:[{p:'bea',role:B('Headliner','Cabeza de cartel')},{p:'dex',role:B('Guest producer','Productor invitado')},{p:'omar',role:B('Curator','Curaduría')}],ts:n-20*H},
+      {id:'e5',host:'kofi',title:B('Phone Films night','Noche de Phone Films'),type:'Showcase',date:'2027-02-13',start:'19:00',end:'22:30',venue:'The Garden Cinema',addr:'39–41 Parker St',city:'London',price:12,cap:160,going:97,desc:B('Five short films shot entirely on phones, followed by a panel on making series that brands will fund.','Cinco cortos grabados totalmente con celular, seguidos de un panel sobre cómo hacer series que las marcas financien.'),tags:[B('Film','Cine'),B('Panel','Panel')],lineup:[{p:'kofi',role:B('Producer','Productor')},{p:'sam',role:B('Editor','Editor')},{p:'rio',role:B('Stills','Fotografía')}],ts:n-5*D},
+      {id:'e6',host:'coral',title:'Coral Showcase vol. 4',type:'Showcase',date:'2027-03-05',start:'19:30',end:'23:59',venue:'The Echo',addr:'1822 Sunset Blvd',city:'Los Angeles',price:30,cap:350,going:210,desc:B('Four acts from the Coral roster, styled by Juno Park, with a live set from Dex.','Cuatro artistas del catálogo de Coral, con estilismo de Juno Park y un live set de Dex.'),tags:[B('Label','Sello'),B('Live','En vivo')],lineup:[{p:'luna',role:B('Performer','Artista')},{p:'dex',role:B('Live set','Live set')},{p:'juno',role:B('Styling','Estilismo')},{p:'theo',role:B('Talent liaison','Enlace de talento')}],ts:n-6*D},
+      {id:'e7',host:'isla',title:B('Golden hour shoot walk','Caminata de rodaje en hora dorada'),type:'Shoot',date:'2026-12-07',start:'16:00',end:'18:30',venue:'Miradouro de Santa Catarina',addr:'R. de Santa Catarina',city:'Lisbon',price:0,cap:30,going:30,desc:B('A walking shoot for creators who want to learn natural-light video.','Un rodaje caminando para creadores que quieren aprender video con luz natural.'),tags:[B('Video','Video'),B('Learning','Aprendizaje')],lineup:[{p:'isla',role:B('Lead','Dirige')}],ts:n-30*D}
+    ],
+    gigs:[
+      {id:'g1',by:'kai',title:B('Editor for a 6-episode nightlife docu-series','Editor para una docuserie nocturna de 6 episodios'),cat:'Editor',city:B('Miami or remote','Miami o remoto'),budget:B('$3,000–4,500 per episode','$3,000–4,500 por episodio'),due:'2027-01-20',desc:B('Pilot is shot and graded. Need a story-first editor for episodes 2 to 6, about 12 minutes each.','El piloto está grabado y etalonado. Busco un editor con buen sentido narrativo para los episodios 2 a 6, de unos 12 minutos cada uno.'),ts:n-1*D},
+      {id:'g2',by:'luna',title:B('Director for the next Velvet Tide video','Director para el próximo video de Velvet Tide'),cat:'Videographer',city:'Miami',budget:'$6,000',due:'2027-01-31',desc:B('One-day shoot, performance plus narrative. Treatments welcome.','Rodaje de un día, performance más narrativa. Se aceptan propuestas.'),ts:n-2*D},
+      {id:'g3',by:'coral',title:B('Stylist for Coral Showcase vol. 4','Estilista para Coral Showcase vol. 4'),cat:'Stylist',city:'Los Angeles',budget:'$1,800',due:'2027-02-10',desc:B('Four acts, one look family. Fittings the week before.','Cuatro artistas, una misma línea de looks. Pruebas la semana anterior.'),ts:n-3*D},
+      {id:'g4',by:'zed',title:B('Season 4 cover art and motion pack','Portada y paquete de animación para la temporada 4'),cat:'Designer',city:B('Remote','Remoto'),budget:'$900',due:'2027-02-01',desc:B('Animated cover, 12 episode cards and a lower-third set.','Portada animada, 12 tarjetas de episodio y un set de rótulos.'),ts:n-4*D},
+      {id:'g5',by:'theo',title:B('Mix engineer for three singles','Ingeniero de mezcla para tres sencillos'),cat:'Sound engineer',city:B('Remote','Remoto'),budget:B('$450 per song','$450 por canción'),due:'2027-01-28',desc:B('Pop/R&B, stems ready. Need mixes in 2 weeks.','Pop/R&B, stems listos. Necesito las mezclas en 2 semanas.'),ts:n-5*D},
+      {id:'g6',by:'ava',title:B('Food photographer for a cookbook','Fotógrafo gastronómico para un libro de cocina'),cat:'Photographer',city:'Miami',budget:'$5,000',due:'2027-03-01',desc:B('60 recipes over 5 shoot days in my kitchen.','60 recetas en 5 días de sesión en mi cocina.'),ts:n-6*D}
+    ],
+    reqs:[
+      {id:'q1',from:'sam',to:'kai',kind:'Editor',msg:B('Saw your docu-series gig. I edit long-form for ZEDTALKS and Phone Films; happy to cut a test scene from the pilot.','Vi tu oferta para la docuserie. Edito formato largo para ZEDTALKS y Phone Films; puedo editar una escena de prueba del piloto.'),ts:n-6*H,status:'pending'},
+      {id:'q2',from:'nyx',to:'kai',kind:'Sound engineer',msg:B('Running FOH at Luna’s session on the 9th. Want clean audio for your recap videos? I can send you a board mix.','Llevo el sonido de sala en la sesión de Luna el día 9. ¿Quieres audio limpio para tus videos resumen? Te puedo pasar la mezcla de consola.'),ts:n-22*H,status:'pending'}
+    ],
+    follow:['luna','dex','isla','tide','bea','mara','zed'],
+    liked:[],going:[],applied:[]
+  };
+}
+
+let S;
+try{const raw=localStorage.getItem(KEY);if(raw)S=JSON.parse(raw)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let F={q:'',cat:'',city:'',open:false,rate:0,sort:'relevance'};
+let feedScope='following',ptab='overview',etab='upcoming',gcat='';
+
+const ppl=id=>S.people.find(p=>p.id===id);
+const ME=()=>ppl(S.me);
+const isF=id=>S.follow.includes(id);
+const rating=id=>{const r=S.reviews.filter(x=>x.to===id);return{n:r.length,avg:r.length?r.reduce((a,b)=>a+b.stars,0)/r.length:0}};
+const followers=p=>p.fol+(isF(p.id)?1:0);
+const collabsOf=id=>S.collabs.filter(c=>c.a===id||c.b===id).map(c=>c.a===id?{c,other:c.b,role:c.rb,mine:c.ra}:{c,other:c.a,role:c.ra,mine:c.rb}).filter(x=>ppl(x.other));
+const initials=n=>n.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const av=(p,cls='')=>`<span class="av ${cls}" style="background:linear-gradient(135deg,hsl(${p.hue} 92% 62%),hsl(${(p.hue+48)%360} 75% 32%))" aria-hidden="true">${esc(initials(p.name))}</span>`;
+const nm=p=>`<a href="#profile-${p.id}"><b>${esc(p.name)}${p.ver?`<span class="ver" title="${L('Verified','Verificado')}">✓</span>`:''}</b></a>`;
+const handle=p=>p.aka&&p.aka[0]?'@'+esc(p.aka[0].replace(/\s+/g,'').toLowerCase()):'';
+const stars=n=>'★'.repeat(Math.round(n))+'☆'.repeat(5-Math.round(n));
+const fbtn=(id,sm)=>id===S.me?'':`<button type="button" class="btn ${sm?'sm':''} ${isF(id)?'on':'p'}" data-act="follow" data-id="${id}">${isF(id)?L('Following','Siguiendo'):L('Follow','Seguir')}</button>`;
+const going=e=>e.going+(S.going.includes(e.id)?1:0);
+
+function art(h,seedN,tall){
+  const s=seedN||1,g='g'+h+'x'+s;
+  const sunY=tall?150:120,sx=560-s*17%180;
+  return `<svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><linearGradient id="${g}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0910"/><stop offset=".55" stop-color="hsl(${h} 70% 18%)"/><stop offset="1" stop-color="hsl(${h} 85% 34%)"/></linearGradient>
+  <linearGradient id="${g}u" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd0e8"/><stop offset=".5" stop-color="#ff7ac4"/><stop offset="1" stop-color="#ff2e9a"/></linearGradient>
+  <linearGradient id="${g}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(${h} 60% 16%)"/><stop offset="1" stop-color="#0c0910"/></linearGradient>
+  <clipPath id="${g}c"><rect width="800" height="${sunY+62}"/></clipPath></defs>
+  <rect width="800" height="300" fill="url(#${g}s)"/>
+  ${[0,1,2,3,4,5,6,7,8].map(i=>`<circle cx="${(i*97+s*53)%800}" cy="${(i*37+s*29)%110+10}" r="${i%3?1.2:1.8}" fill="#ffd6ec" opacity=".55"/>`).join('')}
+  <g clip-path="url(#${g}c)"><circle cx="${sx}" cy="${sunY+60}" r="104" fill="url(#${g}u)"/>
+  ${[0,1,2,3].map(i=>`<rect x="0" y="${sunY+18+i*12}" width="800" height="${2+i*1.6}" fill="hsl(${h} 70% 22%)"/>`).join('')}</g>
+  <path d="M0 ${sunY+62} H800 V300 H0Z" fill="url(#${g}w)"/>
+  <rect x="${sx-90}" y="${sunY+64}" width="180" height="3" rx="1.5" fill="#ff8fcd" opacity=".8"/>
+  <rect x="${sx-60}" y="${sunY+76}" width="120" height="3" rx="1.5" fill="#ff8fcd" opacity=".55"/>
+  <rect x="${sx-35}" y="${sunY+88}" width="70" height="3" rx="1.5" fill="#ff8fcd" opacity=".35"/>
+  <path d="M0 ${sunY+110} q50 -14 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0" fill="none" stroke="#ff2e9a" stroke-width="2" opacity=".5"/>
+  <path d="M-50 ${sunY+132} q50 -12 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0" fill="none" stroke="#ff8fcd" stroke-width="1.5" opacity=".28"/>
+  </svg>`;
+}
+
+const IC={
+  feed:'<svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>',
+  discover:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>',
+  events:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+  gigs:'<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5h6v2M3 13h18"/></svg>',
+  network:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.7-3.6 3.3-5.5 6.5-5.5s5.8 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14.5c2.4 0 4 1.5 4.5 4"/></svg>',
+  me:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.3 4-6.5 8-6.5s7 2.2 8 6.5"/></svg>'
+};
+const NAV=()=>[['feed',L('Feed','Inicio')],['discover',L('Discover','Descubrir')],['events',L('Events','Eventos')],['gigs',L('Gigs','Trabajos')],['network',L('Network','Red')],['me',L('Profile','Perfil')]];
+
+function chrome(view){
+  document.documentElement.lang=lang;
+  const pend=S.reqs.filter(r=>r.to===S.me&&r.status==='pending').length;
+  const href=k=>k==='me'?'#profile-'+S.me:'#'+k;
+  const act=k=>k===view?'act':'';
+  $('#side').innerHTML=NAV().map(([k,l])=>`<a href="${href(k)}" class="${act(k)}">${IC[k]}${l}${k==='network'&&pend?`<span class="badge">${pend}</span>`:''}</a>`).join('')+
+    `<h4>${L('Browse by category','Explorar por categoría')}</h4>`+CATS.map(c=>`<a class="cat ${view==='discover'&&F.cat===c?'act':''}" href="#discover-${slug(c)}">${esc(cn(c))}</a>`).join('');
+  $('#tabbar').innerHTML=NAV().filter(n=>n[0]!=='gigs').map(([k,l])=>`<a href="${href(k)}" class="${act(k)}">${IC[k]}<span>${l}</span></a>`).join('');
+  const me=ME();
+  $('#meb').innerHTML=`<div class="seg lang" role="group" aria-label="${L('Language','Idioma')}"><button type="button" class="${lang==='es'?'on':''}" data-act="lang" data-id="es" aria-pressed="${lang==='es'}">ES</button><button type="button" class="${lang==='en'?'on':''}" data-act="lang" data-id="en" aria-pressed="${lang==='en'}">EN</button></div><button type="button" class="btn p sm" data-act="newevent">+ ${L('Event','Evento')}</button><a href="#profile-${me.id}" aria-label="${L('Your profile','Tu perfil')}">${av(me,'sm')}</a>`;
+  $('#q').placeholder=L('Search names, stage names, roles, cities…','Busca nombres, nombres artísticos, roles, ciudades…');
+  $('#q').setAttribute('aria-label',L('Search Oceansun','Buscar en Oceansun'));
+  $('#foot').innerHTML=`<b class="pink">oceansun</b><span>${L('The network for creators and the people who build with them.','La red para creadores y las personas que construyen con ellos.')}</span><span class="sp"></span><span>${L('Sample profiles and events; your changes are kept in this browser.','Perfiles y eventos de ejemplo; tus cambios se guardan en este navegador.')}</span><button class="btn sm" data-act="reset" type="button">${L('Reset sample data','Restablecer datos de ejemplo')}</button>`;
+}
+
+function rail(){
+  const t=todayStr();
+  const up=S.events.filter(e=>e.date>=t).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,3);
+  const sug=S.people.filter(p=>p.id!==S.me&&!isF(p.id)).sort((a,b)=>b.fol-a.fol).slice(0,4);
+  const gigs=S.gigs.filter(g=>g.by!==S.me).slice(0,2);
+  $('#rail').innerHTML=`
+  <section class="card"><h3>${L('Coming up','Próximamente')}</h3><div class="list">${up.map(e=>`<a class="who" href="#event-${e.id}"><span class="dblk" style="width:52px;padding:4px 0"><small>${esc(mon(e.date))}</small><b style="font-size:19px">${pd(e.date).getDate()}</b></span><span><b>${X(e.title)}</b><span class="mute">${esc(e.city)} · ${going(e)} ${L('going','asistentes')}</span></span></a>`).join('')}</div></section>
+  <section class="card"><h3>${L('People to follow','Personas para seguir')}</h3><div class="list">${sug.map(p=>`<div class="who">${av(p)}<span class="sp">${nm(p)}<span class="mute">${esc(cn(p.cats[0]))} · ${esc(p.city)}</span></span>${fbtn(p.id,1)}</div>`).join('')}</div></section>
+  <section class="card"><h3>${L('Open gigs','Trabajos abiertos')}</h3><div class="list">${gigs.map(g=>`<a href="#gigs" class="inset"><span class="chip hot" style="justify-self:start">${esc(cn(g.cat))}</span><b>${X(g.title)}</b><span class="mute small">${X(g.budget)} · ${X(g.city)}</span></a>`).join('')}</div></section>`;
+}
+
+/* ---------- feed ---------- */
+function feedItems(){
+  const scope=feedScope==='following'?new Set([...S.follow,S.me]):null;
+  const ok=id=>!scope||scope.has(id);
+  const it=[];
+  S.posts.forEach(p=>ok(p.by)&&it.push({ts:p.ts,k:'post',d:p}));
+  S.events.forEach(e=>ok(e.host)&&e.date>=todayStr()&&it.push({ts:e.ts,k:'event',d:e}));
+  S.credits.forEach(c=>ok(c.by)&&it.push({ts:c.ts,k:'credit',d:c}));
+  S.collabs.forEach(c=>c.ok&&(ok(c.a)||ok(c.b))&&c.ts>Date.now()-45*D&&it.push({ts:c.ts,k:'collab',d:c}));
+  S.reviews.forEach(r=>(ok(r.to)||ok(r.from))&&r.ts>Date.now()-30*D&&it.push({ts:r.ts,k:'review',d:r}));
+  return it.sort((a,b)=>b.ts-a.ts).slice(0,40);
+}
+function evMini(e){
+  const lu=e.lineup.map(l=>ppl(l.p)).filter(Boolean);
+  return `<a class="inset ev" href="#event-${e.id}"><span class="dblk"><small>${esc(mon(e.date))}</small><b>${pd(e.date).getDate()}</b></span><span style="display:grid;gap:6px"><b>${X(e.title)}</b><span class="mute small">${esc(etn(e.type))} · ${esc(e.venue)}, ${esc(e.city)} · ${fmtT(e.start)} · ${money(e.price)}</span><span class="row"><span class="stack">${lu.slice(0,5).map(p=>av(p,'sm')).join('')}</span><span class="mute small">${going(e)} ${L('going','asistentes')}</span></span></span></a>`;
+}
+const withLine=w=>w.length?`<span class="row small mute"><span class="stack">${w.map(q=>av(q,'sm')).join('')}</span>${L('with','con')} ${w.map(q=>`<a class="pink" href="#profile-${q.id}">${esc(q.name)}</a>`).join(', ')}</span>`:'';
+function feedItem(x){
+  const d=x.d;
+  if(x.k==='post'){const p=ppl(d.by);if(!p)return'';const l=S.liked.includes(d.id);
+    return `<article class="card item"><div class="who">${av(p)}<span class="sp">${nm(p)}<span class="mute">${handle(p)} · ${esc(p.cats.map(cn).join(', '))} · ${ago(d.ts)}</span></span></div><p class="txt">${X(d.text)}</p><div class="acts"><button type="button" class="ghost ${l?'on':''}" data-act="like" data-id="${d.id}" aria-pressed="${l}">${l?'♥':'♡'} ${num(d.likes+(l?1:0))}</button>${d.by!==S.me?`<button type="button" class="ghost" data-act="collab" data-id="${p.id}">${L('Request collab','Proponer colaboración')}</button>`:`<button type="button" class="ghost" data-act="delpost" data-id="${d.id}">${L('Delete','Eliminar')}</button>`}</div></article>`}
+  if(x.k==='event'){const p=ppl(d.host);if(!p)return'';
+    return `<article class="card item"><div class="who">${av(p)}<span class="sp">${nm(p)}<span class="mute">${L('is hosting an event','organiza un evento')} · ${ago(d.ts)}</span></span></div>${evMini(d)}</article>`}
+  if(x.k==='credit'){const p=ppl(d.by);if(!p)return'';
+    return `<article class="card item"><div class="who">${av(p)}<span class="sp">${nm(p)}<span class="mute">${L('added a credit','agregó un crédito')} · ${ago(d.ts)}</span></span></div><div class="inset credit"><span class="thumb" style="background:linear-gradient(135deg,hsl(${p.hue} 80% 45%),#2a0b1e)">${esc(d.year)}</span><span style="display:grid;gap:6px"><span class="row"><b>${X(d.title)}</b><span class="chip">${esc(ctn(d.type))}</span></span><span class="mute small">${X(d.desc)}</span>${withLine(d.with.map(ppl).filter(Boolean))}</span></div></article>`}
+  if(x.k==='collab'){const a=ppl(d.a),b=ppl(d.b);if(!a||!b)return'';
+    return `<article class="card item"><div class="row"><span class="stack">${av(a)}${av(b)}</span><span class="sp"><b><a href="#profile-${a.id}">${esc(a.name)}</a> ${L('is working with','trabaja con')} <a href="#profile-${b.id}">${esc(b.name)}</a></b><span class="mute small" style="display:block">${X(d.rb)} ${L('on','en')} ${X(d.project)} · ${ago(d.ts)}</span></span></div></article>`}
+  if(x.k==='review'){const a=ppl(d.from),b=ppl(d.to);if(!a||!b)return'';
+    return `<article class="card item"><div class="who">${av(a)}<span class="sp"><b><a href="#profile-${a.id}">${esc(a.name)}</a> ${L('reviewed','reseñó a')} <a href="#profile-${b.id}">${esc(b.name)}</a></b><span class="mute">${X(d.project)} · ${ago(d.ts)}</span></span></div><div class="inset"><span class="stars">${stars(d.stars)}</span><p>${X(d.text)}</p></div></article>`}
+  return '';
+}
+function vFeed(){
+  const me=ME(),t=todayStr();
+  const pend=S.reqs.filter(r=>r.to===S.me&&r.status==='pending').length;
+  const wk=S.events.filter(e=>e.date>=t&&(pd(e.date)-pd(t))/D<=21).length;
+  const items=feedItems(),recent=items.filter(i=>Date.now()-i.ts<2*D).length;
+  return `<section class="hero">${art(328,3,1)}<div><h1>${L('Good to see you','Qué bueno verte')}, ${esc(me.name.split(' ')[0])}</h1><p>${L(`Your network posted ${recent} updates in the last two days.`,`Tu red publicó ${recent} novedades en los últimos dos días.`)}</p>
+  <div class="kpis"><a class="kpi" href="#network"><b>${pend}</b><span>${L('collab requests','solicitudes de colaboración')}</span></a><a class="kpi" href="#events"><b>${wk}</b><span>${L('events in 3 weeks','eventos en 3 semanas')}</span></a><a class="kpi" href="#gigs"><b>${S.gigs.filter(g=>g.by!==S.me).length}</b><span>${L('open gigs','trabajos abiertos')}</span></a><a class="kpi" href="#profile-${me.id}"><b>${S.follow.length}</b><span>${L('following','siguiendo')}</span></a></div></div></section>
+  <section class="card compose"><div class="who">${av(me)}<b>${L('Share an update','Comparte una novedad')}</b></div><textarea id="compose" aria-label="${L('Post text','Texto de la publicación')}" placeholder="${L('New release, open slots, looking for a stylist…','Nuevo lanzamiento, cupos abiertos, busco estilista…')}" maxlength="600"></textarea><div class="row"><span class="mute small sp">${L('Posts go to everyone who follows you.','Tus publicaciones llegan a todos tus seguidores.')}</span><button type="button" class="btn" data-act="newevent">${L('Add event','Agregar evento')}</button><button type="button" class="btn p" data-act="post">${L('Post','Publicar')}</button></div></section>
+  <div class="row"><div class="seg"><button type="button" class="${feedScope==='following'?'on':''}" data-act="scope" data-id="following">${L('Following','Siguiendo')}</button><button type="button" class="${feedScope==='all'?'on':''}" data-act="scope" data-id="all">${L('Everyone','Todos')}</button></div><span class="mute small">${L('Posts, events, credits, new collabs and reviews','Publicaciones, eventos, créditos, colaboraciones y reseñas')}</span></div>
+  ${items.map(feedItem).join('')||`<p class="empty">${L('Follow people to fill your feed.','Sigue a personas para llenar tu inicio.')}</p>`}`;
+}
+
+/* ---------- discover ---------- */
+function matchP(p,q){
+  if(!q)return 1;q=q.toLowerCase();
+  if(p.name.toLowerCase().includes(q))return 4;
+  if(p.aka.some(a=>a.toLowerCase().includes(q)))return 3;
+  if(p.cats.some(c=>(c+' '+CATES[c][1]).toLowerCase().includes(q)))return 2;
+  const sk=p.skills.map(s=>typeof s==='object'?s.en+' '+s.es:s).join(' ');
+  const bio=typeof p.bio==='object'?p.bio.en+' '+p.bio.es:p.bio;
+  if((p.city+' '+sk+' '+bio).toLowerCase().includes(q))return 1;
+  return 0;
+}
+function pcard(p){
+  const r=rating(p.id),c=collabsOf(p.id).length;
+  const akaHit=F.q&&p.aka.find(a=>a.toLowerCase().includes(F.q.toLowerCase()));
+  return `<article class="card pc"><div class="who">${av(p)}<span>${nm(p)}<span class="mute">${p.aka.length?L('aka','alias')+' '+esc(akaHit||p.aka[0]):esc(p.city)}</span></span></div>
+  <div class="chips">${p.cats.map(x=>`<span class="chip">${esc(cn(x))}</span>`).join('')}</div>
+  <p class="small mute" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${X(p.bio)}</p>
+  <div class="meta"><span>${esc(p.city)}</span><span>${kfmt(followers(p))} ${L('followers','seguidores')}</span><span>${c} ${L('collabs','colaboraciones')}</span>${r.n?`<span class="stars">★ ${r.avg.toFixed(1)}</span><span>${r.n} ${L('reviews','reseñas')}</span>`:''}</div>
+  ${p.open?`<span class="open">${L('Open to collaborate','Abierto a colaborar')}</span>`:''}
+  <div class="row">${fbtn(p.id,1)}<a class="btn sm" href="#profile-${p.id}">${L('View profile','Ver perfil')}</a></div></article>`;
+}
+function vDiscover(){
+  const cities=[...new Set(S.people.map(p=>p.city))].sort();
+  let list=S.people.filter(p=>p.id!==S.me).map(p=>({p,s:matchP(p,F.q)})).filter(x=>x.s);
+  if(F.cat)list=list.filter(x=>x.p.cats.includes(F.cat));
+  if(F.city)list=list.filter(x=>x.p.city===F.city);
+  if(F.open)list=list.filter(x=>x.p.open);
+  if(F.rate)list=list.filter(x=>rating(x.p.id).avg>=F.rate);
+  const so={relevance:(a,b)=>b.s-a.s||followers(b.p)-followers(a.p),rating:(a,b)=>rating(b.p.id).avg-rating(a.p.id).avg,followers:(a,b)=>followers(b.p)-followers(a.p),name:(a,b)=>a.p.name.localeCompare(b.p.name)};
+  list.sort(so[F.sort]);
+  const cnt=c=>S.people.filter(p=>p.id!==S.me&&p.cats.includes(c)).length;
+  return `<div style="display:grid;gap:8px"><h1>${F.cat?esc(cp(F.cat)):L('Find your people','Encuentra a tu gente')}</h1><p class="mute">${L('Filter the network by what people do, where they are and who is open to new work. Search matches real names and stage names.','Filtra la red por lo que hace cada persona, dónde está y quién acepta trabajos nuevos. La búsqueda encuentra nombres reales y nombres artísticos.')}</p></div>
+  <section class="card filters">
+   <div class="chips"><button type="button" class="chip ${!F.cat?'on':''}" data-act="cat" data-id="">${L('All','Todos')} · ${S.people.length-1}</button>${CATS.map(c=>`<button type="button" class="chip ${F.cat===c?'on':''}" data-act="cat" data-id="${esc(c)}">${esc(cn(c))} · ${cnt(c)}</button>`).join('')}</div>
+   <div class="fgrid">
+    <label>${L('Name or stage name','Nombre o nombre artístico')}<input id="fq" type="search" value="${esc(F.q)}" placeholder="${L('e.g.','ej.')} DXO, Studio Mara"></label>
+    <label>${L('City','Ciudad')}<select id="fcity"><option value="">${L('Anywhere','Cualquier lugar')}</option>${cities.map(c=>`<option ${F.city===c?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
+    <label>${L('Rating','Calificación')}<select id="frate"><option value="0">${L('Any rating','Cualquiera')}</option><option value="4" ${F.rate==4?'selected':''}>${L('4★ and up','4★ o más')}</option><option value="4.5" ${F.rate==4.5?'selected':''}>${L('4.5★ and up','4.5★ o más')}</option><option value="5" ${F.rate==5?'selected':''}>${L('5★ only','Solo 5★')}</option></select></label>
+    <label>${L('Sort by','Ordenar por')}<select id="fsort">${[['relevance',L('Best match','Mejor coincidencia')],['rating',L('Top rated','Mejor calificados')],['followers',L('Most followed','Más seguidos')],['name',L('Name A–Z','Nombre A–Z')]].map(([v,l])=>`<option value="${v}" ${F.sort===v?'selected':''}>${l}</option>`).join('')}</select></label>
+   </div>
+   <div class="row"><label class="check"><input id="fopen" type="checkbox" ${F.open?'checked':''}> ${L('Open to collaborate only','Solo abiertos a colaborar')}</label><span class="sp"></span><span class="mute small">${list.length} ${list.length===1?L('person','persona'):L('people','personas')}</span><button type="button" class="btn sm" data-act="clearf">${L('Clear filters','Limpiar filtros')}</button></div>
+  </section>
+  ${list.length?`<div class="grid">${list.map(x=>pcard(x.p)).join('')}</div>`:`<p class="empty">${L('No one matches these filters yet. Try another city or category.','Nadie coincide con estos filtros. Prueba otra ciudad o categoría.')}</p>`}`;
+}
+
+/* ---------- profile ---------- */
+function creditRow(c){
+  const p=ppl(c.by);
+  return `<div class="inset credit"><span class="thumb" style="background:linear-gradient(135deg,hsl(${p.hue} 80% 45%),#2a0b1e)">${esc(c.year)}</span><span style="display:grid;gap:6px"><span class="row"><b>${X(c.title)}</b><span class="chip">${esc(ctn(c.type))}</span>${c.by===S.me?`<button type="button" class="ghost" data-act="delcredit" data-id="${c.id}">${L('Remove','Quitar')}</button>`:''}</span><span class="mute small">${X(c.desc)}</span>${c.link?`<a class="pink small" href="${esc(/^https?:\/\//.test(c.link)?c.link:'https://'+c.link)}" target="_blank" rel="noopener">${esc(c.link)}</a>`:''}${withLine(c.with.map(ppl).filter(Boolean))}</span></div>`;
+}
+function vProfile(id){
+  const p=ppl(id);if(!p)return `<p class="empty">${L('This profile does not exist.','Este perfil no existe.')}</p>`;
+  const mine=id===S.me,r=rating(id),cl=collabsOf(id),cr=S.credits.filter(c=>c.by===id).sort((a,b)=>b.year-a.year||b.ts-a.ts);
+  const rv=S.reviews.filter(x=>x.to===id).sort((a,b)=>b.ts-a.ts);
+  const evs=S.events.filter(e=>e.host===id||e.lineup.some(l=>l.p===id)).sort((a,b)=>a.date.localeCompare(b.date));
+  const first=esc(p.name.split(' ')[0]);
+  const tabs=[['overview',L('Overview','Resumen')],['credits',L('Credits','Créditos')+' · '+cr.length],['network',L('Works with','Trabaja con')+' · '+cl.length],['reviews',L('Reviews','Reseñas')+' · '+r.n],['events',L('Events','Eventos')+' · '+evs.length]];
+  const collabCard=x=>{const o=ppl(x.other);return`<a class="lu" href="#profile-${o.id}">${av(o)}<span><b>${esc(o.name)}</b><span class="mute small" style="display:block">${X(x.role)} · ${X(x.c.project)}</span></span></a>`};
+  const addCreditBtn=mine?`<button type="button" class="btn sm p" data-act="addcredit">${L('Add credit','Agregar crédito')}</button>`:'';
+  let body='';
+  if(ptab==='overview'){
+    body=`<section class="card"><h3>${L('About','Acerca de')}</h3><p>${X(p.bio)}</p><div class="chips" style="margin-top:12px">${p.skills.map(s=>`<span class="chip">${X(s)}</span>`).join('')}</div></section>
+    <section class="card"><div class="row" style="margin-bottom:12px"><h3 class="sp">${L('Works with','Trabaja con')}</h3><button type="button" class="ghost" data-act="ptab" data-id="network">${L('See all','Ver todo')}</button></div><div class="lineup">${cl.slice(0,6).map(collabCard).join('')||`<p class="mute">${L('No collaborators yet.','Aún no hay colaboradores.')}</p>`}</div></section>
+    <section class="card"><div class="row" style="margin-bottom:12px"><h3 class="sp">${L('Latest credits','Últimos créditos')}</h3>${addCreditBtn}</div><div class="list">${cr.slice(0,3).map(creditRow).join('')||`<p class="mute">${L('No credits yet.','Aún no hay créditos.')}</p>`}</div></section>`;
+  }
+  if(ptab==='credits')body=`<section class="card"><div class="row" style="margin-bottom:12px"><h3 class="sp">${mine?L('What you have made','Lo que has hecho'):L(`What ${first} has made`,`Lo que ha hecho ${first}`)}</h3>${addCreditBtn}</div><div class="list">${cr.map(creditRow).join('')||`<p class="empty">${L('No credits yet.','Aún no hay créditos.')}</p>`}</div></section>`;
+  if(ptab==='network')body=`<section class="card"><div class="row" style="margin-bottom:12px"><h3 class="sp">${L('Works with','Trabaja con')}</h3>${mine?`<button type="button" class="btn sm p" data-act="addcollab">${L('Add collaborator','Agregar colaborador')}</button>`:''}</div><div class="list">${cl.map(x=>{const o=ppl(x.other);return`<div class="inset"><div class="who">${av(o)}<span class="sp">${nm(o)}<span class="mute">${X(x.role)} · ${X(x.c.project)} · ${esc(x.c.year)}</span></span>${x.c.ok?`<span class="chip hot">${L('Confirmed','Confirmado')}</span>`:`<span class="chip">${L('Awaiting confirmation','Pendiente de confirmar')}</span>`}${mine?`<button type="button" class="ghost" data-act="delcollab" data-id="${x.c.id}">${L('Remove','Quitar')}</button>`:''}</div></div>`}).join('')||`<p class="empty">${L('No collaborators yet.','Aún no hay colaboradores.')}</p>`}</div></section>`;
+  if(ptab==='reviews'){
+    const dist=[5,4,3,2,1].map(s=>[s,rv.filter(x=>x.stars===s).length]);
+    body=`<section class="card"><div class="row" style="align-items:flex-start;gap:28px"><div><div style="font-family:Unbounded;font-size:46px;line-height:1">${r.n?r.avg.toFixed(1):'–'}</div><div class="stars">${stars(r.avg)}</div><div class="mute small">${L(`${r.n} reviews from collaborators`,`${r.n} reseñas de colaboradores`)}</div></div><div class="sp" style="display:grid;gap:6px;min-width:200px">${dist.map(([s,c])=>`<div class="rbar"><span>${s}★</span><i><b style="width:${r.n?c/r.n*100:0}%"></b></i><span>${c}</span></div>`).join('')}</div></div>${mine?'':`<div class="row" style="margin-top:14px"><button type="button" class="btn p" data-act="review" data-id="${id}">${L('Write a review','Escribir reseña')}</button><span class="mute small">${L('Only people who have worked together should review.','Solo deberían reseñar quienes han trabajado juntos.')}</span></div>`}</section>
+    <div class="list">${rv.map(x=>{const f=ppl(x.from);if(!f)return'';return`<article class="card item"><div class="who">${av(f)}<span class="sp">${nm(f)}<span class="mute">${X(x.project)} · ${ago(x.ts)}</span></span><span class="stars">${stars(x.stars)}</span></div><p>${X(x.text)}</p>${x.from===S.me?`<div class="acts"><button type="button" class="ghost" data-act="delreview" data-id="${x.id}">${L('Delete my review','Eliminar mi reseña')}</button></div>`:''}</article>`}).join('')||`<p class="empty">${L('No reviews yet.','Aún no hay reseñas.')}</p>`}</div>`;
+  }
+  if(ptab==='events')body=`<div class="list">${mine?`<div class="row"><span class="sp"></span><button type="button" class="btn p" data-act="newevent">${L('Publish an event','Publicar un evento')}</button></div>`:''}${evs.map(e=>`<article class="card">${evMini(e)}<p class="mute small" style="margin-top:8px">${e.host===id?L('Hosting','Organiza'):L('In the lineup as','En el cartel como')+' '+X(e.lineup.find(l=>l.p===id).role)}${e.date<todayStr()?' · '+L('Past event','Evento pasado'):''}</p></article>`).join('')||`<p class="empty">${L('No events yet.','Aún no hay eventos.')}</p>`}</div>`;
+  return `<div><div class="cover">${art(p.hue,p.id.length+p.name.length)}</div>
+  <section class="phead">
+   <div class="row" style="align-items:flex-end">${av(p,'lg')}<span class="sp"></span>${mine?`<button type="button" class="btn" data-act="editme">${L('Edit profile','Editar perfil')}</button><button type="button" class="btn p" data-act="addcredit">${L('Add credit','Agregar crédito')}</button>`:`${fbtn(id)}<button type="button" class="btn" data-act="collab" data-id="${id}">${L('Request collab','Proponer colaboración')}</button><button type="button" class="btn" data-act="review" data-id="${id}">${L('Review','Reseñar')}</button>`}</div>
+   <div style="display:grid;gap:6px"><h2>${esc(p.name)}${p.ver?`<span class="ver" title="${L('Verified','Verificado')}">✓</span>`:''}</h2>${p.aka.length?`<p class="mute">${L('Also known as','También conocido como')} ${p.aka.map(a=>`<b class="pink">${esc(a)}</b>`).join(', ')}</p>`:''}<p>${esc(p.cats.map(cn).join(' · '))} · <span class="mute">${esc(p.city)}</span></p></div>
+   ${p.open?`<span class="open">${L('Open to collaborate','Abierto a colaborar')}</span>`:''}
+   <div class="pstats"><div><b>${kfmt(followers(p))}</b><span>${L('followers','seguidores')}</span></div><div><b>${cl.length}</b><span>${L('collaborators','colaboradores')}</span></div><div><b>${cr.length}</b><span>${L('credits','créditos')}</span></div><div><b>${r.n?r.avg.toFixed(1):'–'}</b><span>${r.n} ${L('reviews','reseñas')}</span></div><div><b>${evs.filter(e=>e.date>=todayStr()).length}</b><span>${L('upcoming events','próximos eventos')}</span></div></div>
+   <div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button type="button" role="tab" aria-selected="${ptab===k}" class="${ptab===k?'on':''}" data-act="ptab" data-id="${k}">${l}</button>`).join('')}</div>
+  </section></div>${body}`;
+}
+
+/* ---------- events ---------- */
+function vEvents(){
+  const t=todayStr();
+  let l=S.events.slice();
+  if(etab==='upcoming')l=l.filter(e=>e.date>=t);
+  if(etab==='going')l=l.filter(e=>S.going.includes(e.id)||e.host===S.me||e.lineup.some(x=>x.p===S.me));
+  if(etab==='past')l=l.filter(e=>e.date<t);
+  const ec=$('#ecity')?.value||'',et=$('#etype')?.value||'';
+  if(ec)l=l.filter(e=>e.city===ec);if(et)l=l.filter(e=>e.type===et);
+  l.sort((a,b)=>etab==='past'?b.date.localeCompare(a.date):a.date.localeCompare(b.date));
+  const cities=[...new Set(S.events.map(e=>e.city))].sort();
+  return `<div class="row"><div style="display:grid;gap:8px" class="sp"><h1>${L('Events','Eventos')}</h1><p class="mute">${L('Listening parties, showcases, workshops and meetups hosted by people in the network.','Fiestas de escucha, showcases, talleres y encuentros organizados por personas de la red.')}</p></div><button type="button" class="btn p" data-act="newevent">${L('Publish an event','Publicar un evento')}</button></div>
+  <div class="row"><div class="seg">${[['upcoming',L('Upcoming','Próximos')],['going',L('Mine & going','Míos y asistiré')],['past',L('Past','Pasados')]].map(([k,lb])=>`<button type="button" class="${etab===k?'on':''}" data-act="etab" data-id="${k}">${lb}</button>`).join('')}</div>
+  <span class="sp"></span><select id="ecity" style="width:auto" aria-label="${L('City','Ciudad')}"><option value="">${L('All cities','Todas las ciudades')}</option>${cities.map(c=>`<option value="${esc(c)}" ${ec===c?'selected':''}>${esc(c)}</option>`).join('')}</select><select id="etype" style="width:auto" aria-label="${L('Event type','Tipo de evento')}"><option value="">${L('All types','Todos los tipos')}</option>${ETYPES.map(c=>`<option value="${esc(c)}" ${et===c?'selected':''}>${esc(etn(c))}</option>`).join('')}</select></div>
+  <div class="list">${l.map(e=>{const h=ppl(e.host);return`<article class="card" style="display:grid;gap:10px">${evMini(e)}<div class="row small mute">${h?av(h,'sm')+' '+L('Hosted by','Organiza')+' '+`<a class="pink" href="#profile-${h.id}">${esc(h.name)}</a>`:''}<span class="sp"></span>${e.tags.map(x=>`<span class="chip">${X(x)}</span>`).join('')}</div></article>`}).join('')||`<p class="empty">${L('No events here yet. Publish the first one.','Aún no hay eventos aquí. Publica el primero.')}</p>`}</div>`;
+}
+function vEvent(id){
+  const e=S.events.find(x=>x.id===id);if(!e)return `<p class="empty">${L('This event was removed.','Este evento fue eliminado.')}</p>`;
+  const h=ppl(e.host),g=going(e),past=e.date<todayStr(),mine=e.host===S.me,me=S.going.includes(e.id);
+  const pct=Math.min(100,g/Math.max(1,e.cap)*100);
+  return `<a class="ghost" href="#events">← ${L('All events','Todos los eventos')}</a>
+  <section class="ehero">${art(h?h.hue:330,tx(e.title).length,1)}<div><div class="chips"><span class="chip hot">${esc(etn(e.type))}</span>${past?`<span class="chip">${L('Past event','Evento pasado')}</span>`:''}</div><h1>${X(e.title)}</h1><p style="color:#f3d9ea">${fmtD(e.date)} · ${fmtT(e.start)}${e.end?'–'+fmtT(e.end):''} · ${esc(e.venue)}, ${esc(e.city)}</p>
+  <div class="row">${past?'':`<button type="button" class="btn ${me?'on':'p'}" data-act="rsvp" data-id="${e.id}">${me?L('You’re going','Vas a ir'):L('RSVP','Confirmar asistencia')+' · '+money(e.price)}</button>`}<button type="button" class="btn" data-act="copyev" data-id="${e.id}">${L('Copy details','Copiar detalles')}</button>${mine?`<button type="button" class="btn" data-act="editevent" data-id="${e.id}">${L('Edit','Editar')}</button><button type="button" class="btn" data-act="delevent" data-id="${e.id}">${L('Delete','Eliminar')}</button>`:''}</div></div></section>
+  <section class="facts">
+   <div class="fact"><span>${L('Date','Fecha')}</span><b>${fmtD(e.date)}</b></div>
+   <div class="fact"><span>${L('Time','Hora')}</span><b>${fmtT(e.start)}${e.end?' – '+fmtT(e.end):''}</b></div>
+   <div class="fact"><span>${L('Venue','Lugar')}</span><b>${esc(e.venue)}</b><span>${esc(e.addr)}</span></div>
+   <div class="fact"><span>${L('City','Ciudad')}</span><b>${esc(e.city)}</b></div>
+   <div class="fact"><span>${L('Tickets','Entradas')}</span><b>${money(e.price)}</b></div>
+   <div class="fact"><span>${L('Capacity','Aforo')}</span><b>${L(`${g} of ${e.cap} going`,`${g} de ${e.cap} asistentes`)}</b><div class="cap"><b style="width:${pct}%"></b></div></div>
+  </section>
+  <section class="card"><h3>${L('About this event','Sobre este evento')}</h3><p style="white-space:pre-wrap">${X(e.desc)}</p>${e.tags.length?`<div class="chips" style="margin-top:12px">${e.tags.map(x=>`<span class="chip">${X(x)}</span>`).join('')}</div>`:''}</section>
+  <section class="card"><h3>${L('Lineup and team','Cartel y equipo')} · ${e.lineup.length}</h3><div class="lineup">${e.lineup.map(l=>{const p=ppl(l.p);return p?`<a class="lu" href="#profile-${p.id}">${av(p)}<span><b>${esc(p.name)}</b><span class="pink small" style="display:block">${X(l.role)}</span></span></a>`:''}).join('')}</div></section>
+  ${h?`<section class="card"><h3>${L('Host','Organiza')}</h3><div class="who">${av(h)}<span class="sp">${nm(h)}<span class="mute">${esc(h.cats.map(cn).join(' · '))} · ${esc(h.city)}</span></span>${fbtn(h.id,1)}</div></section>`:''}`;
+}
+
+/* ---------- gigs ---------- */
+function vGigs(){
+  const l=S.gigs.filter(g=>!gcat||g.cat===gcat).sort((a,b)=>b.ts-a.ts);
+  return `<div class="row"><div style="display:grid;gap:8px" class="sp"><h1>${L('Gigs','Trabajos')}</h1><p class="mute">${L('Paid work posted by creators, labels, venues and managers.','Trabajos pagados publicados por creadores, sellos, locales y mánagers.')}</p></div><button type="button" class="btn p" data-act="newgig">${L('Post a gig','Publicar trabajo')}</button></div>
+  <div class="chips"><button type="button" class="chip ${!gcat?'on':''}" data-act="gcat" data-id="">${L('All','Todos')}</button>${[...new Set(S.gigs.map(g=>g.cat))].map(c=>`<button type="button" class="chip ${gcat===c?'on':''}" data-act="gcat" data-id="${esc(c)}">${esc(cn(c))}</button>`).join('')}</div>
+  <div class="list">${l.map(g=>{const p=ppl(g.by);if(!p)return'';const ap=S.applied.includes(g.id);return`<article class="card item"><div class="who">${av(p)}<span class="sp">${nm(p)}<span class="mute">${ago(g.ts)}</span></span><span class="chip hot">${esc(cn(g.cat))}</span></div><h3 style="font-size:19px">${X(g.title)}</h3><p class="mute">${X(g.desc)}</p><div class="facts"><div class="fact"><span>${L('Budget','Presupuesto')}</span><b>${X(g.budget)}</b></div><div class="fact"><span>${L('Where','Dónde')}</span><b>${X(g.city)}</b></div><div class="fact"><span>${L('Apply by','Postula antes del')}</span><b>${g.due?fmtD(g.due):L('Open','Abierto')}</b></div></div><div class="row">${g.by===S.me?`<button type="button" class="btn" data-act="delgig" data-id="${g.id}">${L('Close gig','Cerrar trabajo')}</button>`:`<button type="button" class="btn ${ap?'on':'p'}" data-act="apply" data-id="${g.id}">${ap?L('Applied','Postulado'):L('Apply with my profile','Postular con mi perfil')}</button>`}</div></article>`}).join('')||`<p class="empty">${L('No gigs in this category.','No hay trabajos en esta categoría.')}</p>`}</div>`;
+}
+
+/* ---------- network ---------- */
+function vNetwork(){
+  const inc=S.reqs.filter(r=>r.to===S.me),out=S.reqs.filter(r=>r.from===S.me);
+  const fl=S.follow.map(ppl).filter(Boolean);
+  const st={pending:L('Pending','Pendiente'),accepted:L('Accepted','Aceptada'),declined:L('Declined','Rechazada')};
+  const rq=(r,dir)=>{const p=ppl(dir==='in'?r.from:r.to);if(!p)return'';const msg=r.gid?L('Applied to “','Postulé a “')+tx((S.gigs.find(g=>g.id===r.gid)||{title:''}).title)+L('” with my Oceansun profile.','” con mi perfil de Oceansun.'):tx(r.msg);return`<article class="card item"><div class="who">${av(p)}<span class="sp">${nm(p)}<span class="mute">${dir==='in'?L('wants to work with you as','quiere trabajar contigo como'):L('you asked for','solicitaste')} ${esc(cn(r.kind))} · ${ago(r.ts)}</span></span><span class="chip ${r.status==='accepted'?'hot':''}">${st[r.status]}</span></div><p class="txt">${esc(msg)}</p>${dir==='in'&&r.status==='pending'?`<div class="row"><button type="button" class="btn p sm" data-act="accept" data-id="${r.id}">${L('Accept and add to Works with','Aceptar y agregar a Trabaja con')}</button><button type="button" class="btn sm" data-act="decline" data-id="${r.id}">${L('Decline','Rechazar')}</button></div>`:''}</article>`};
+  return `<div style="display:grid;gap:8px"><h1>${L('Your network','Tu red')}</h1><p class="mute">${L('Collab requests, people you follow and who you work with.','Solicitudes de colaboración, personas que sigues y con quién trabajas.')}</p></div>
+  <h3>${L('Requests for you','Solicitudes para ti')}</h3><div class="list">${inc.map(r=>rq(r,'in')).join('')||`<p class="empty">${L('No requests right now.','No hay solicitudes por ahora.')}</p>`}</div>
+  <h3>${L('Requests you sent','Solicitudes enviadas')}</h3><div class="list">${out.map(r=>rq(r,'out')).join('')||`<p class="empty">${L('Send a collab request from anyone’s profile.','Envía una solicitud de colaboración desde cualquier perfil.')}</p>`}</div>
+  <h3>${L('Following','Siguiendo')} · ${fl.length}</h3><div class="grid">${fl.map(pcard).join('')}</div>`;
+}
+
+/* ---------- router ---------- */
+let lastView='';
+function route(){
+  const h=(location.hash||'#feed').slice(1);
+  let view='feed',html='';
+  if(h.startsWith('profile-')){const id=h.slice(8);view=id===S.me?'me':'';if(lastView!==h)ptab='overview';html=vProfile(id)}
+  else if(h.startsWith('event-')){view='events';html=vEvent(h.slice(6))}
+  else if(h.startsWith('discover')){view='discover';const c=h.slice(9);if(lastView!==h){F.cat=c?(CATS.find(x=>slug(x)===c)||''):F.cat;if(!c&&lastView.startsWith('discover-'))F.cat=''}html=vDiscover()}
+  else if(h==='events'){view='events';html=vEvents()}
+  else if(h==='gigs'){view='gigs';html=vGigs()}
+  else if(h==='network'){view='network';html=vNetwork()}
+  else html=vFeed();
+  const keep=lastView===h?scrollY:0;
+  $('#view').innerHTML=html;chrome(view);rail();
+  window.scrollTo(0,keep);
+  lastView=h;
+}
+const rerender=()=>{save();route()};
+addEventListener('hashchange',route);
+
+let tt;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2200)}
+
+/* ---------- dialog forms ---------- */
+const dlg=$('#dlg'),frm=$('#frm');let onSub=null;
+function form(title,inner,cb,submit){
+  frm.innerHTML=`<div class="row"><h2 class="sp" style="font-size:22px">${title}</h2><button type="button" class="x" data-act="close" aria-label="${L('Close','Cerrar')}">✕</button></div>${inner}<div class="row"><span class="sp"></span><button type="button" class="btn" data-act="close">${L('Cancel','Cancelar')}</button><button class="btn p" type="submit">${submit||L('Save','Guardar')}</button></div>`;
+  onSub=cb;dlg.showModal();
+  const f=frm.querySelector('input,textarea,select');if(f)f.focus();
+}
+frm.addEventListener('submit',ev=>{ev.preventDefault();const fd=new FormData(frm);if(onSub&&onSub(fd)!==false){dlg.close();rerender()}});
+const peopleOpts=(sel,excl)=>S.people.filter(p=>p.id!==excl).sort((a,b)=>a.name.localeCompare(b.name)).map(p=>`<option value="${p.id}" ${p.id===sel?'selected':''}>${esc(p.name)}${p.aka[0]?' ('+esc(p.aka[0])+')':''}</option>`).join('');
+const lrow=(p='',role='')=>`<div class="lrow"><select name="lp" aria-label="${L('Person','Persona')}">${peopleOpts(p)}</select><input name="lr" placeholder="${L('Role, e.g. DJ','Rol, ej. DJ')}" value="${esc(role)}" aria-label="${L('Role','Rol')}"><button type="button" class="x" data-act="rmrow" aria-label="${L('Remove','Quitar')}">✕</button></div>`;
+const split=s=>String(s||'').split(',').map(x=>x.trim()).filter(Boolean);
+const yr=()=>new Date().getFullYear();
+
+function eventForm(e){
+  const ed=!!e;e=e||{title:'',type:'Showcase',date:'',start:'19:00',end:'22:00',venue:'',addr:'',city:ME().city,price:0,cap:100,desc:'',tags:[],lineup:[{p:S.me,role:L('Host','Anfitrión')}]};
+  form(ed?L('Edit event','Editar evento'):L('Publish an event','Publicar un evento'),`
+   <label>${L('Event name','Nombre del evento')}<input name="title" required maxlength="90" value="${X(e.title)}" placeholder="${L('e.g. Velvet Tide listening session','ej. Sesión de escucha de Velvet Tide')}"></label>
+   <div class="two"><label>${L('Type','Tipo')}<select name="type">${ETYPES.map(t=>`<option value="${t}" ${t===e.type?'selected':''}>${esc(etn(t))}</option>`).join('')}</select></label><label>${L('Date','Fecha')}<input name="date" type="date" required value="${esc(e.date)}"></label></div>
+   <div class="two"><label>${L('Starts','Empieza')}<input name="start" type="time" required value="${esc(e.start)}"></label><label>${L('Ends','Termina')}<input name="end" type="time" value="${esc(e.end)}"></label></div>
+   <div class="two"><label>${L('Venue','Lugar')}<input name="venue" required maxlength="80" value="${esc(e.venue)}"></label><label>${L('City','Ciudad')}<input name="city" required maxlength="40" value="${esc(e.city)}"></label></div>
+   <label>${L('Address','Dirección')}<input name="addr" maxlength="120" value="${esc(e.addr)}"></label>
+   <div class="two"><label>${L('Ticket price in USD (0 is free)','Precio de entrada en USD (0 es gratis)')}<input name="price" type="number" min="0" step="1" value="${esc(e.price)}"></label><label>${L('Capacity','Aforo')}<input name="cap" type="number" min="1" step="1" required value="${esc(e.cap)}"></label></div>
+   <label>${L('Description','Descripción')}<textarea name="desc" maxlength="1500" placeholder="${L('What happens, who it is for, what to bring','Qué pasa, para quién es, qué traer')}">${X(e.desc)}</textarea></label>
+   <label>${L('Tags, separated by commas','Etiquetas, separadas por comas')}<input name="tags" value="${esc(e.tags.map(tx).join(', '))}" placeholder="R&B, Live set"></label>
+   <div style="display:grid;gap:8px"><b>${L('Lineup and team','Cartel y equipo')}</b><div id="lrows" style="display:grid;gap:8px">${e.lineup.map(l=>lrow(l.p,tx(l.role))).join('')}</div><button type="button" class="btn sm" style="justify-self:start" data-act="addrow">+ ${L('Add person','Agregar persona')}</button></div>`,
+  fd=>{
+    const ps=fd.getAll('lp'),rs=fd.getAll('lr');
+    const o={title:fd.get('title').trim(),type:fd.get('type'),date:fd.get('date'),start:fd.get('start'),end:fd.get('end'),venue:fd.get('venue').trim(),addr:fd.get('addr').trim(),city:fd.get('city').trim(),price:Math.max(0,+fd.get('price')||0),cap:Math.max(1,+fd.get('cap')||1),desc:fd.get('desc').trim(),tags:split(fd.get('tags')),lineup:ps.map((p,i)=>({p,role:(rs[i]||'').trim()||L('Guest','Invitado')})).filter((x,i,a)=>a.findIndex(y=>y.p===x.p)===i)};
+    if(ed){Object.assign(e,o);toast(L('Event updated','Evento actualizado'))}
+    else{const id=uid('e');S.events.push({id,host:S.me,going:0,ts:Date.now(),...o});toast(L('Event published','Evento publicado'));setTimeout(()=>location.hash='event-'+id)}
+  },ed?L('Save changes','Guardar cambios'):L('Publish event','Publicar evento'));
+}
+
+const handlers={
+  lang:id=>{lang=id;try{localStorage.setItem(LKEY,id)}catch(e){}},
+  follow:id=>{const i=S.follow.indexOf(id);i<0?S.follow.push(id):S.follow.splice(i,1);toast(i<0?L('Following ','Siguiendo a ')+ppl(id).name:L('Unfollowed','Dejaste de seguir'))},
+  like:id=>{const i=S.liked.indexOf(id);i<0?S.liked.push(id):S.liked.splice(i,1)},
+  scope:id=>{feedScope=id},
+  post:()=>{const t=$('#compose').value.trim();if(!t){toast(L('Write something first','Escribe algo primero'));return false}S.posts.push({id:uid('p'),by:S.me,text:t,ts:Date.now(),likes:0});feedScope='following';toast(L('Posted','Publicado'))},
+  delpost:id=>{S.posts=S.posts.filter(p=>p.id!==id)},
+  cat:id=>{F.cat=id;const h=id?'discover-'+slug(id):'discover';if(location.hash!=='#'+h){location.hash=h;return false}},
+  clearf:()=>{F={q:'',cat:'',city:'',open:false,rate:0,sort:'relevance'};if(location.hash!=='#discover'){location.hash='discover';return false}},
+  ptab:id=>{ptab=id},
+  etab:id=>{etab=id},
+  gcat:id=>{gcat=id},
+  rsvp:id=>{const i=S.going.indexOf(id);i<0?S.going.push(id):S.going.splice(i,1);toast(i<0?L('You’re on the list','Estás en la lista'):L('RSVP cancelled','Asistencia cancelada'))},
+  apply:id=>{const g=S.gigs.find(x=>x.id===id);const i=S.applied.indexOf(id);if(i<0){S.applied.push(id);S.reqs.push({id:uid('q'),from:S.me,to:g.by,kind:g.cat,gid:g.id,msg:'',ts:Date.now(),status:'pending'});toast(L('Application sent','Postulación enviada'))}else{S.applied.splice(i,1);S.reqs=S.reqs.filter(r=>r.gid!==g.id);toast(L('Application withdrawn','Postulación retirada'))}},
+  delgig:id=>{S.gigs=S.gigs.filter(g=>g.id!==id);toast(L('Gig closed','Trabajo cerrado'))},
+  accept:id=>{const r=S.reqs.find(x=>x.id===id);r.status='accepted';S.collabs.push({id:uid('c'),a:S.me,b:r.from,ra:B('Creator','Creador'),rb:CATES[r.kind]?B(r.kind,CATES[r.kind][1]):r.kind,project:B('New collaboration','Nueva colaboración'),year:yr(),ok:true,ts:Date.now()});toast(L('Added to Works with','Agregado a Trabaja con'))},
+  decline:id=>{S.reqs.find(x=>x.id===id).status='declined'},
+  delcollab:id=>{S.collabs=S.collabs.filter(c=>c.id!==id)},
+  delcredit:id=>{S.credits=S.credits.filter(c=>c.id!==id)},
+  delreview:id=>{S.reviews=S.reviews.filter(r=>r.id!==id)},
+  delevent:(id,b)=>{if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent=L('Tap again to delete','Toca otra vez para eliminar');return false}S.events=S.events.filter(e=>e.id!==id);save();toast(L('Event deleted','Evento eliminado'));location.hash='events';return false},
+  copyev:id=>{const e=S.events.find(x=>x.id===id);const txt=`${tx(e.title)}\n${fmtD(e.date)}, ${fmtT(e.start)}${e.end?'–'+fmtT(e.end):''}\n${e.venue}, ${e.addr}, ${e.city}\n${L('Tickets','Entradas')}: ${money(e.price)}\n${L('Lineup','Cartel')}: ${e.lineup.map(l=>(ppl(l.p)||{}).name+' ('+tx(l.role)+')').join(', ')}\n\n${tx(e.desc)}`;navigator.clipboard.writeText(txt).then(()=>toast(L('Details copied','Detalles copiados')),()=>toast(L('Copy is blocked here','Aquí no se puede copiar')));return false},
+  newevent:()=>{eventForm();return false},
+  editevent:id=>{eventForm(S.events.find(e=>e.id===id));return false},
+  addrow:()=>{$('#lrows').insertAdjacentHTML('beforeend',lrow('',''));return false},
+  rmrow:(id,el)=>{el.closest('.lrow').remove();return false},
+  close:()=>{dlg.close();return false},
+  reset:(id,b)=>{if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent=L('Tap again to reset','Toca otra vez para restablecer');return false}S=seed();toast(L('Sample data restored','Datos de ejemplo restablecidos'))},
+  editme:()=>{const p=ME();form(L('Edit profile','Editar perfil'),`
+    <div class="two"><label>${L('Name','Nombre')}<input name="name" required maxlength="60" value="${esc(p.name)}"></label><label>${L('City','Ciudad')}<input name="city" required maxlength="40" value="${esc(p.city)}"></label></div>
+    <label>${L('Stage names and handles, separated by commas','Nombres artísticos y usuarios, separados por comas')}<input name="aka" value="${esc(p.aka.join(', '))}" placeholder="${L('the names people search for you by','los nombres con los que te buscan')}"></label>
+    <div style="display:grid;gap:6px"><span class="mute small">${L('What you do','Lo que haces')}</span><div class="pick" style="max-height:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${CATS.map(c=>`<label class="check"><input type="checkbox" name="cats" value="${esc(c)}" ${p.cats.includes(c)?'checked':''}>${esc(cn(c))}</label>`).join('')}</div></div>
+    <label>${L('Bio','Biografía')}<textarea name="bio" maxlength="400">${X(p.bio)}</textarea></label>
+    <label>${L('Skills, separated by commas','Habilidades, separadas por comas')}<input name="skills" value="${esc(p.skills.map(tx).join(', '))}"></label>
+    <label class="check"><input type="checkbox" name="open" ${p.open?'checked':''}> ${L('Show “Open to collaborate” on my profile','Mostrar “Abierto a colaborar” en mi perfil')}</label>`,
+    fd=>{const cats=fd.getAll('cats');if(!cats.length){toast(L('Pick at least one category','Elige al menos una categoría'));return false}Object.assign(p,{name:fd.get('name').trim(),city:fd.get('city').trim(),aka:split(fd.get('aka')),cats,bio:fd.get('bio').trim(),skills:split(fd.get('skills')),open:!!fd.get('open')});toast(L('Profile saved','Perfil guardado'))});return false},
+  addcredit:()=>{form(L('Add a credit','Agregar un crédito'),`
+    <label>${L('Title','Título')}<input name="title" required maxlength="90" placeholder="${L('e.g. Miami After Dark, episode 2','ej. Miami After Dark, episodio 2')}"></label>
+    <div class="two"><label>${L('Type','Tipo')}<select name="type">${CTYPES.map(t=>`<option value="${esc(t)}">${esc(ctn(t))}</option>`).join('')}</select></label><label>${L('Year','Año')}<input name="year" type="number" min="1950" max="2100" value="${yr()}" required></label></div>
+    <label>${L('What you did and the result','Qué hiciste y el resultado')}<textarea name="desc" maxlength="400" placeholder="${L('Your role, numbers, where it ran','Tu rol, cifras, dónde se publicó')}"></textarea></label>
+    <label>${L('Link (optional)','Enlace (opcional)')}<input name="link" maxlength="200" placeholder="youtube.com/…"></label>
+    <div style="display:grid;gap:6px"><span class="mute small">${L('Who worked on it with you','Quién trabajó contigo')}</span><div class="pick">${S.people.filter(p=>p.id!==S.me).map(p=>`<label class="check"><input type="checkbox" name="with" value="${p.id}">${esc(p.name)} <span class="mute small">${esc(cn(p.cats[0]))}</span></label>`).join('')}</div></div>`,
+    fd=>{S.credits.push({id:uid('k'),by:S.me,title:fd.get('title').trim(),type:fd.get('type'),year:+fd.get('year'),desc:fd.get('desc').trim(),link:fd.get('link').trim(),with:fd.getAll('with'),ts:Date.now()});ptab='credits';toast(L('Credit added','Crédito agregado'))},L('Add credit','Agregar crédito'));return false},
+  addcollab:()=>{form(L('Add a collaborator','Agregar un colaborador'),`
+    <label>${L('Person','Persona')}<select name="b">${peopleOpts('',S.me)}</select></label>
+    <div class="two"><label>${L('Their role','Su rol')}<input name="rb" required maxlength="40" placeholder="${L('Producer, Manager…','Productor, Mánager…')}"></label><label>${L('Your role','Tu rol')}<input name="ra" required maxlength="40" value="${esc(cn(ME().cats[0]))}"></label></div>
+    <div class="two"><label>${L('Project','Proyecto')}<input name="project" required maxlength="80"></label><label>${L('Year','Año')}<input name="year" type="number" min="1950" max="2100" value="${yr()}"></label></div>
+    <p class="mute small">${L('They’ll be asked to confirm. Until then it shows as awaiting confirmation.','Se le pedirá confirmar. Hasta entonces aparece como pendiente de confirmar.')}</p>`,
+    fd=>{S.collabs.push({id:uid('c'),a:S.me,b:fd.get('b'),ra:fd.get('ra').trim(),rb:fd.get('rb').trim(),project:fd.get('project').trim(),year:+fd.get('year'),ok:false,ts:Date.now()});ptab='network';toast(L('Collaborator added','Colaborador agregado'))},L('Add','Agregar'));return false},
+  collab:id=>{const p=ppl(id);form(L('Work with ','Trabajar con ')+esc(p.name),`
+    <label>${L('What do you need them for?','¿Para qué lo necesitas?')}<select name="kind">${p.cats.concat(['Feature','Event booking','Brand partnership']).map(c=>`<option value="${esc(c)}">${esc(cn(c))}</option>`).join('')}</select></label>
+    <label>${L('Message','Mensaje')}<textarea name="msg" required maxlength="600" placeholder="${L('The project, dates, budget and links','El proyecto, fechas, presupuesto y enlaces')}"></textarea></label>`,
+    fd=>{S.reqs.push({id:uid('q'),from:S.me,to:id,kind:fd.get('kind'),msg:fd.get('msg').trim(),ts:Date.now(),status:'pending'});toast(L('Request sent to ','Solicitud enviada a ')+p.name)},L('Send request','Enviar solicitud'));return false},
+  review:id=>{const p=ppl(id);form(L('Review ','Reseñar a ')+esc(p.name),`
+    <div style="display:grid;gap:6px"><span class="mute small">${L('Rating','Calificación')}</span><div class="starsel">${[5,4,3,2,1].map(n=>`<input type="radio" id="st${n}" name="stars" value="${n}" ${n===5?'checked':''}><label for="st${n}" aria-label="${n} ${L('stars','estrellas')}">★</label>`).join('')}</div></div>
+    <label>${L('Project you worked on together','Proyecto en el que trabajaron juntos')}<input name="project" required maxlength="80"></label>
+    <label>${L('Your review','Tu reseña')}<textarea name="text" required maxlength="600" placeholder="${L('What it was like to work together','Cómo fue trabajar juntos')}"></textarea></label>`,
+    fd=>{S.reviews.push({id:uid('r'),to:id,from:S.me,stars:+fd.get('stars'),project:fd.get('project').trim(),text:fd.get('text').trim(),ts:Date.now()});ptab='reviews';toast(L('Review posted','Reseña publicada'))},L('Post review','Publicar reseña'));return false},
+  newgig:()=>{form(L('Post a gig','Publicar un trabajo'),`
+    <label>${L('Title','Título')}<input name="title" required maxlength="90" placeholder="${L('e.g. Editor for a 6-episode series','ej. Editor para una serie de 6 episodios')}"></label>
+    <div class="two"><label>${L('Who you need','A quién buscas')}<select name="cat">${CATS.map(c=>`<option value="${esc(c)}">${esc(cn(c))}</option>`).join('')}</select></label><label>${L('Where','Dónde')}<input name="city" required maxlength="40" value="${esc(ME().city)} ${L('or remote','o remoto')}"></label></div>
+    <div class="two"><label>${L('Budget','Presupuesto')}<input name="budget" required maxlength="40" placeholder="$1,500"></label><label>${L('Apply by','Postular antes del')}<input name="due" type="date"></label></div>
+    <label>${L('Details','Detalles')}<textarea name="desc" required maxlength="800"></textarea></label>`,
+    fd=>{S.gigs.push({id:uid('g'),by:S.me,title:fd.get('title').trim(),cat:fd.get('cat'),city:fd.get('city').trim(),budget:fd.get('budget').trim(),due:fd.get('due'),desc:fd.get('desc').trim(),ts:Date.now()});gcat='';toast(L('Gig posted','Trabajo publicado'))},L('Post gig','Publicar trabajo'));return false}
+};
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-act]');if(!b)return;
+  const f=handlers[b.dataset.act];if(!f)return;
+  ev.preventDefault();
+  if(f(b.dataset.id,b)!==false)rerender();
+});
+
+document.addEventListener('input',ev=>{
+  const t=ev.target;
+  if(t.id==='fq'){F.q=t.value;const pos=t.selectionStart;route();const n=$('#fq');n.focus();n.setSelectionRange(pos,pos)}
+});
+document.addEventListener('change',ev=>{
+  const t=ev.target;
+  if(t.id==='fcity'){F.city=t.value;route()}
+  if(t.id==='frate'){F.rate=+t.value;route()}
+  if(t.id==='fsort'){F.sort=t.value;route()}
+  if(t.id==='fopen'){F.open=t.checked;route()}
+  if(t.id==='ecity'||t.id==='etype')route();
+});
+
+/* global search */
+const q=$('#q'),res=$('#res');
+function search(){
+  const v=q.value.trim().toLowerCase();
+  if(!v){res.hidden=true;return}
+  const ps=S.people.map(p=>({p,s:matchP(p,v)})).filter(x=>x.s).sort((a,b)=>b.s-a.s).slice(0,6);
+  const es=S.events.filter(e=>[e.title.en||e.title,e.title.es||'',e.city,e.venue,e.type,etn(e.type)].join(' ').toLowerCase().includes(v)).slice(0,4);
+  res.innerHTML=(ps.length?`<h4>${L('People','Personas')}</h4>`+ps.map(({p})=>{const a=p.aka.find(x=>x.toLowerCase().includes(v));return`<a href="#profile-${p.id}">${av(p,'sm')}<span><b>${esc(p.name)}</b> <span class="mute small">${a?L('aka','alias')+' '+esc(a)+' · ':''}${esc(cn(p.cats[0]))} · ${esc(p.city)}</span></span></a>`}).join(''):'')+
+    (es.length?`<h4>${L('Events','Eventos')}</h4>`+es.map(e=>`<a href="#event-${e.id}"><span class="av sm" style="background:var(--deep)">${pd(e.date).getDate()}</span><span><b>${X(e.title)}</b> <span class="mute small">${esc(e.city)} · ${fmtD(e.date)}</span></span></a>`).join(''):'')+
+    `<a href="#discover" data-all="1"><span class="av sm" style="background:var(--pink);color:#17040e">→</span><span>${L('See everyone matching','Ver a todos los que coinciden con')} “${esc(q.value.trim())}”</span></a>`;
+  res.hidden=false;
+}
+q.addEventListener('input',search);
+q.addEventListener('focus',search);
+q.addEventListener('keydown',ev=>{if(ev.key==='Enter'){F.q=q.value.trim();res.hidden=true;location.hash==='#discover'?route():location.hash='discover'}if(ev.key==='Escape')res.hidden=true});
+res.addEventListener('click',ev=>{const a=ev.target.closest('a');if(!a)return;if(a.dataset.all){F.q=q.value.trim();F.cat='';if(location.hash==='#discover')route()}res.hidden=true;q.value=''});
+document.addEventListener('pointerdown',ev=>{if(!ev.target.closest('.search'))res.hidden=true});
+
+const start=d=>{if(d&&d.people)S=d;if(!S||!S.people)S=seed();route()};
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
