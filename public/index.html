@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -225,7 +225,7 @@ footer div{max-width:1240px;margin:0 auto;display:flex;gap:16px;flex-wrap:wrap;a
   </a>
   <div class="search">
     <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-    <input id="q" type="search" placeholder="Search names, stage names, roles, cities…" autocomplete="off" aria-label="Search">
+    <input id="q" type="search" placeholder="Busca nombres, nombres artísticos, roles, ciudades…" autocomplete="off" aria-label="Buscar">
     <div class="results" id="res" hidden></div>
   </div>
   <div class="meb" id="meb"></div>
@@ -244,8 +244,8 @@ footer div{max-width:1240px;margin:0 auto;display:flex;gap:16px;flex-wrap:wrap;a
 <script>
 {
 const KEY='oceansun-v2',LKEY='oceansun-lang';
-let lang='en';
-try{lang=localStorage.getItem(LKEY)||((navigator.language||'').toLowerCase().startsWith('es')?'es':'en')}catch(e){}
+let lang='es';
+try{const v=localStorage.getItem(LKEY);if(v==='en'||v==='es')lang=v}catch(e){}
 const L=(en,es)=>lang==='es'?es:en;
 const loc=()=>lang==='es'?'es-ES':'en-US';
 const tx=v=>v&&typeof v==='object'&&!Array.isArray(v)?(v[lang]??v.en):v;
