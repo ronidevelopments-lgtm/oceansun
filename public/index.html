@@ -290,28 +290,17 @@ body.out .top,body.out .layout,body.out .tabbar,body.out>footer{display:none}
 .lband .btn{background:#fff;border-color:#fff;color:var(--ink)}
 @media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}.srow{grid-template-columns:minmax(0,1fr);gap:4px}}
 .lin{position:relative}
-.fl{position:absolute;z-index:3;display:flex;align-items:center;gap:8px;background:var(--s1);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;white-space:nowrap;box-shadow:0 12px 28px rgba(20,18,20,.12);pointer-events:none;animation:fl 6s ease-in-out infinite;transform:rotate(var(--fr,0deg))}
-.fl b{font-weight:700}
-.fl.pk{background:var(--pink);color:#fff;border-color:var(--pink)}
-.fl.dk{background:var(--ink);color:#fff;border-color:var(--ink)}
-.fl .dot{width:8px;height:8px;border-radius:50%;background:var(--pink)}
-.lwrap{position:relative}
-.f1{top:-26px;left:-34px;--fr:-3deg;animation-delay:-1s}
-.f2{top:50%;left:-150px;--fr:2deg;animation-duration:7s;animation-delay:-3s}
-.f3{bottom:-22px;right:-18px;--fr:-2deg;animation-duration:6.5s;animation-delay:-2s}
-.f4{top:-10px;left:46%;--fr:4deg;animation-duration:5.5s;animation-delay:-4s}
-@keyframes fl{0%,100%{transform:translateY(0) rotate(var(--fr,0deg))}50%{transform:translateY(-12px) rotate(var(--fr,0deg))}}
-@keyframes bob{0%,100%{transform:rotate(var(--r,-1.5deg)) translateY(0)}50%{transform:rotate(var(--r,-1.5deg)) translateY(-8px)}}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.track article>.ex{animation:bob 5s ease-in-out infinite}
-.track article:nth-child(2n)>.ex{animation-duration:6s;animation-delay:-2s}
-.track article:nth-child(3n)>.ex{animation-delay:-3.5s}
 .lin h1,.lin .lead,.lin .car,.login{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
 .lin .lead{animation-delay:.08s}.lin .car{animation-delay:.16s}.login{animation-delay:.12s}
-.sample{animation:fl 7s ease-in-out infinite;--fr:-.6deg}
-@media(max-width:1100px){.f4{display:none}}
-@media(max-width:860px){.f1,.f2{display:none}.f3{right:8px}}
-@media(prefers-reduced-motion:reduce){.fl,.track article>.ex,.sample,.lin h1,.lin .lead,.lin .car,.login{animation:none!important}}
+.lhero{overflow:hidden;isolation:isolate}
+.lhero::before,.lhero::after{content:"";position:absolute;z-index:-1;inset:-420px 0 0 -420px;background-image:var(--tile);background-size:420px 420px;animation:drift 70s linear infinite;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent);will-change:transform}
+.lhero::after{background-image:var(--tile2);background-size:300px 300px;inset:0 -300px -300px 0;animation:drift2 55s linear infinite;opacity:.9}
+@keyframes drift{to{transform:translate(420px,420px)}}
+@keyframes drift2{to{transform:translate(-300px,-300px)}}
+.lin{z-index:1}
+.login{position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){.lhero::before,.lhero::after,.lin h1,.lin .lead,.lin .car,.login{animation:none!important}}
 .lcta{text-align:center;justify-items:center}
 .lfoot{padding:28px max(16px,4vw);color:var(--mute);font-size:14px}
 .lfoot div{max-width:1240px;margin:0 auto;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
@@ -799,6 +788,27 @@ let entered=false;
 try{entered=localStorage.getItem(SKEY)==='guest'}catch(e){}
 const langSeg=()=>`<div class="seg lang" role="group" aria-label="${L('Language','Idioma')}"><button type="button" class="${lang==='es'?'on':''}" data-act="lang" data-id="es" aria-pressed="${lang==='es'}">ES</button><button type="button" class="${lang==='en'?'on':''}" data-act="lang" data-id="en" aria-pressed="${lang==='en'}">EN</button></div>`;
 let carMove=()=>{};
+const ICONS={
+  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/>',
+  cam:'<rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3z"/>',
+  hp:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',
+  note:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+  vinyl:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.5"/>',
+  star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+  chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+  cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  pen:'<path d="m4 20 4-1L19 8l-3-3L5 16z"/><path d="m14 7 3 3"/>',
+  play:'<circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/>',
+  clap:'<path d="M3 10h18v10H3z"/><path d="m3 10 2.5-5 15 2.6L21 10M8 5.5 7 10M13 6.5 12 10M18 7.3 17 10"/>'
+};
+function tile(size,items,color,op){
+  const g=items.map(([k,x,y,sc,r])=>`<g transform="translate(${x} ${y}) rotate(${r} ${12*sc} ${12*sc}) scale(${sc})">${ICONS[k]}</g>`).join('');
+  return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><g fill="none" stroke="${color}" stroke-opacity="${op}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">${g}</g></svg>`)}")`;
+}
+const TILE1=tile(420,[['mic',30,40,1.9,-12],['vinyl',230,20,2.2,0],['cam',330,170,1.8,8],['note',120,190,2,10],['hp',20,300,1.9,-6],['star',250,320,1.5,14],['clap',170,90,1.6,-8]],'#f0168a',.17);
+document.documentElement.style.setProperty('--tile',TILE1);
+const TILE2=tile(300,[['chat',40,30,1.5,6],['cal',190,60,1.4,-10],['pen',100,170,1.5,12],['play',220,210,1.4,0],['star',20,230,1.1,-18]],'#141214',.08);
+document.documentElement.style.setProperty('--tile2',TILE2);
 function vLanding(){
   const P=id=>ppl(id)||{name:id,hue:320,aka:[],cats:['Creator'],city:''};
   const dex=P('dex'),luna=P('luna'),bea=P('bea'),isla=P('isla');
@@ -825,7 +835,6 @@ function vLanding(){
   const r=rating('dex');
   return `<nav class="lnav"><a class="logo" href="#welcome"><svg viewBox="0 0 40 40" aria-hidden="true" style="width:30px;height:30px"><defs><clipPath id="lc2"><rect width="40" height="23"/></clipPath></defs><circle cx="20" cy="22" r="14" fill="#f0168a" clip-path="url(#lc2)"/><path d="M3 27q4.25-3 8.5 0t8.5 0 8.5 0 8.5 0" fill="none" stroke="#f0168a" stroke-width="2.6" stroke-linecap="round"/><path d="M7 33q3.25-2.4 6.5 0t6.5 0 6.5 0 6.5 0" fill="none" stroke="#f0168a" stroke-width="2.2" stroke-linecap="round" opacity=".5"/></svg><span style="display:inline">oceansun</span></a><span class="sp"></span>${langSeg()}<a class="btn sm" href="#login-box">${L('Log in','Iniciar sesión')}</a></nav>
   <section class="lhero"><div class="lin">
-   <div class="fl f4" aria-hidden="true"><span class="stack">${['luna','bea','isla'].map(x=>av(P(x),'sm')).join('')}</span>${L('+164 going','+164 asistentes')}</div>
    <div style="display:grid;gap:22px;min-width:0">
     <h1>${L('Find the people for your next project.','Encontrá con quién hacer tu próximo proyecto.')}</h1>
     <p class="lead">${L('Oceansun is a network for people who make content and the people who make it possible: producers, managers, designers, editors and venues. Each profile shows what someone made, who they made it with, and what collaborators say about them.','Oceansun es una red para quienes hacen contenido y para quienes lo hacen posible: productores, mánagers, diseñadores, editores y locales. Cada perfil muestra qué hizo esa persona, con quién y qué opinan quienes trabajaron con ella.')}</p>
@@ -835,9 +844,6 @@ function vLanding(){
     </div>
    </div>
    <div class="lwrap">
-   <div class="fl f1" aria-hidden="true">${av(dex,'sm')}<span><b>${esc(dex.name)}</b> <span class="mute">★ ${r.avg.toFixed(1)}</span></span></div>
-   <div class="fl f2 dk" aria-hidden="true"><span class="dot"></span>${L('New message from Isla','Nuevo mensaje de Isla')}</div>
-   <div class="fl f3 pk" aria-hidden="true">${L('Collab confirmed','Colaboración confirmada')}</div>
    <form class="login" id="login-box" novalidate>
     <h2 style="font-size:22px">${L('Log in','Iniciar sesión')}</h2>
     <label>${L('Email','Correo electrónico')}<input id="lemail" name="email" type="email" autocomplete="email" placeholder="${L('you@example.com','vos@correo.com')}"></label>
