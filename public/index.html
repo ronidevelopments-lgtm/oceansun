@@ -141,6 +141,28 @@ button.chip.on{background:var(--pink);color:#fff;border-color:var(--pink);font-w
 .nc{font-size:18px;color:var(--mute)}
 .nrow.hot .nic{background:var(--deep);color:var(--pink2)}.nrow.hot .nc{color:var(--pink2)}
 .ppost{display:grid;gap:14px}
+.av.img{background:#f3f0e6;overflow:hidden;padding:0}.av.img img{width:100%;height:100%;object-fit:contain;display:block}
+.pimg{display:block;width:100%;max-width:420px;margin-top:14px;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:zoom-in;background:var(--s2)}
+.pimg img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 30%}
+.hls{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;padding:4px 2px}
+.hl{flex:none;display:grid;justify-items:center;gap:6px;width:76px;background:none;border:0;padding:0;cursor:pointer;font:600 13px Archivo,sans-serif;color:var(--ink)}
+.hlc{width:68px;height:68px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--s3)}
+.hl:hover .hlc{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--pink)}
+.hlc img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.poc{font-size:13px;color:var(--mute);border-left:3px solid var(--pink);padding:2px 0 2px 10px}
+#story{position:fixed;inset:0;z-index:80;background:rgba(10,8,12,.92);display:grid;place-items:center}
+.stbox{position:relative;height:min(92dvh,calc(100vw*16/9));aspect-ratio:9/16;max-width:100vw;border-radius:14px;overflow:hidden;background:#000}
+.stbox>img{width:100%;height:100%;object-fit:cover}
+.stbars{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:4px;z-index:2}
+.stbars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden;position:relative}
+.stbars i.done{background:#fff}
+.stbars i.on::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:stbar 6s linear forwards}
+@keyframes stbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.sthead{position:absolute;top:20px;left:12px;right:8px;display:flex;align-items:center;color:#fff;z-index:3;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.stx{background:none;border:0;color:#fff;font-size:22px;width:44px;height:44px;cursor:pointer}
+.stnav{position:absolute;top:0;bottom:0;width:40%;background:none;border:0;cursor:pointer;z-index:1}
+.stnav.prev{left:0}.stnav.next{right:0}
+@media(prefers-reduced-motion:reduce){.stbars i.on::after{animation:none;transform:none}}
 .dotb{width:8px;height:8px;border-radius:50%;background:var(--pink);margin-left:auto}
 .mav{position:relative;display:inline-flex}
 .mdot{position:absolute;top:-8px;right:-12px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--pink);color:#fff;font:700 11px/18px Archivo,sans-serif;font-style:normal;text-align:center;border:2px solid #fff;box-sizing:content-box}
@@ -584,6 +606,17 @@ function openMenu(){
    <button type="button" class="btn" data-act="logout">${L('Exit','Salir')}</button></div>`;
   document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add('in'));
 }
+let stT=null;
+function openStory(imgs,i){
+  closeStory();const d=document.createElement('div');d.id='story';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+  const draw=()=>{const [src,label]=imgs[i];d.innerHTML=`<div class="stbox"><div class="stbars">${imgs.map((_,k)=>`<i class="${k<i?'done':k===i?'on':''}"></i>`).join('')}</div><div class="sthead">${label?`<b>${label}</b>`:''}<span class="sp"></span><button type="button" class="stx" data-act="closestory" aria-label="${L('Close','Cerrar')}">✕</button></div><img src="${src}" alt=""><button type="button" class="stnav prev" data-act="stprev" aria-label="${L('Previous','Anterior')}"></button><button type="button" class="stnav next" data-act="stnext" aria-label="${L('Next','Siguiente')}"></button></div>`;
+    clearTimeout(stT);if(imgs.length>1)stT=setTimeout(()=>step(1),6000)};
+  const step=k=>{i+=k;if(i<0)i=0;if(i>=imgs.length){closeStory();return}draw()};
+  d._step=step;draw();document.body.appendChild(d);
+}
+function closeStory(){clearTimeout(stT);const d=$('#story');if(d)d.remove()}
+document.addEventListener('keydown',e=>{const d=$('#story');if(!d)return;if(e.key==='Escape')closeStory();if(e.key==='ArrowRight')d._step(1);if(e.key==='ArrowLeft')d._step(-1)});
+addEventListener('hashchange',closeStory);
 function closeMenu(){const d=$('#sheet');if(d)d.remove()}
 addEventListener('hashchange',closeMenu);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
@@ -596,7 +629,7 @@ const rating=id=>{const r=S.reviews.filter(x=>x.to===id);return{n:r.length,avg:r
 const followers=p=>p.fol+(isF(p.id)?1:0);
 const collabsOf=id=>S.collabs.filter(c=>c.a===id||c.b===id).map(c=>c.a===id?{c,other:c.b,role:c.rb,mine:c.ra}:{c,other:c.a,role:c.ra,mine:c.rb}).filter(x=>ppl(x.other));
 const initials=n=>n.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
-const av=(p,cls='')=>`<span class="av ${cls}" style="background:hsl(${p.hue} 52% 46%)" aria-hidden="true">${esc(initials(p.name))}</span>`;
+const av=(p,cls='')=>p.img?`<span class="av img ${cls}" aria-hidden="true"><img src="${p.img}" alt="" loading="lazy"></span>`:`<span class="av ${cls}" style="background:hsl(${p.hue} 52% 46%)" aria-hidden="true">${esc(initials(p.name))}</span>`;
 const nm=p=>`<a href="#profile-${p.id}"><b>${esc(p.name)}${p.ver?`<span class="ver" title="${L('Verified','Verificado')}">✓</span>`:''}</b></a>`;
 const handle=p=>p.aka&&p.aka[0]?'@'+esc(p.aka[0].replace(/\s+/g,'').toLowerCase()):'';
 const stars=n=>'★'.repeat(Math.round(n))+'☆'.repeat(5-Math.round(n));
@@ -664,7 +697,7 @@ const withLine=w=>w.length?`<span class="row small mute"><span class="stack">${w
 function feedItem(x){
   const d=x.d;
   if(x.k==='post'){const p=ppl(d.by);if(!p)return'';const l=S.liked.includes(d.id);
-    return `<article class="card item"><div class="who">${av(p)}<span class="sp">${nm(p)}<span class="mute">${handle(p)} · ${esc(p.cats.map(cn).join(', '))} · ${ago(d.ts)}</span></span></div><p class="txt">${X(d.text)}</p><div class="acts"><button type="button" class="ghost ${l?'on':''}" data-act="like" data-id="${d.id}" aria-pressed="${l}">${l?'♥':'♡'} ${num(d.likes+(l?1:0))}</button>${d.by!==S.me?`<button type="button" class="ghost" data-act="collab" data-id="${p.id}">${L('Request collab','Proponer colaboración')}</button>`:`<button type="button" class="ghost" data-act="delpost" data-id="${d.id}">${L('Delete','Eliminar')}</button>`}</div></article>`}
+    return `<article class="card item"><div class="who">${av(p)}<span class="sp">${nm(p)}<span class="mute">${handle(p)} · ${esc(p.cats.map(cn).join(', '))} · ${ago(d.ts)}</span></span></div><p class="txt">${X(d.text)}</p>${d.img?`<button type="button" class="pimg" data-act="viewimg" data-id="${d.img}" aria-label="${L('View image','Ver imagen')}"><img src="${d.img}" alt="" loading="lazy"></button>`:''}<div class="acts"><button type="button" class="ghost ${l?'on':''}" data-act="like" data-id="${d.id}" aria-pressed="${l}">${l?'♥':'♡'} ${num(d.likes+(l?1:0))}</button>${d.by!==S.me?`<button type="button" class="ghost" data-act="collab" data-id="${p.id}">${L('Request collab','Proponer colaboración')}</button>`:`<button type="button" class="ghost" data-act="delpost" data-id="${d.id}">${L('Delete','Eliminar')}</button>`}</div></article>`}
   if(x.k==='event'){const p=ppl(d.host);if(!p)return'';
     return `<article class="card item"><div class="who">${av(p)}<span class="sp">${nm(p)}<span class="mute">${L('is hosting an event','organiza un evento')} · ${ago(d.ts)}</span></span></div>${evMini(d)}</article>`}
   if(x.k==='credit'){const p=ppl(d.by);if(!p)return'';
@@ -678,7 +711,7 @@ function feedItem(x){
 function vFeed(){
   const me=ME(),items=feedItems();
   const fresh=id=>S.posts.some(x=>x.by===id&&Date.now()-x.ts<3*D)||S.credits.some(x=>x.by===id&&Date.now()-x.ts<3*D)||S.events.some(x=>x.host===id&&Date.now()-x.ts<3*D);
-  const fl=S.follow.map(ppl).filter(Boolean).sort((a,b)=>fresh(b.id)-fresh(a.id));
+  const fl=S.follow.map(ppl).filter(Boolean).sort((a,b)=>(b.poc?2:0)+fresh(b.id)-(a.poc?2:0)-fresh(a.id));
   return `<h1 class="vh">${L('Feed','Inicio')}</h1>
   <section class="stories" aria-label="${L('People you follow','Personas que seguís')}">
    <button type="button" class="story mine" data-act="compose">${av(me)}<i aria-hidden="true">+</i><span>${L('Post','Publicar')}</span></button>
@@ -736,7 +769,7 @@ function pcard(p){
   <div class="row">${fbtn(p.id,1)}<a class="btn sm" href="#profile-${p.id}">${L('View profile','Ver perfil')}</a></div></article>`;
 }
 function vDiscover(){
-  const cities=[...new Set(S.people.map(p=>p.city))].sort();
+  const cities=[...new Set(S.people.map(p=>p.city).filter(Boolean))].sort();
   let list=S.people.filter(p=>p.id!==S.me).map(p=>({p,s:matchP(p,F.q)})).filter(x=>x.s);
   if(F.cat)list=list.filter(x=>x.p.cats.includes(F.cat));
   if(F.city)list=list.filter(x=>x.p.city===F.city);
@@ -794,15 +827,15 @@ function vProfile(id){
     <div class="list">${rv.map(x=>{const f=ppl(x.from);if(!f)return'';return`<article class="card item"><div class="who">${av(f)}<span class="sp">${nm(f)}<span class="mute">${X(x.project)} · ${ago(x.ts)}</span></span><span class="stars">${stars(x.stars)}</span></div><p>${X(x.text)}</p>${x.from===S.me?`<div class="acts"><button type="button" class="ghost" data-act="delreview" data-id="${x.id}">${L('Delete my review','Eliminar mi reseña')}</button></div>`:''}</article>`}).join('')||`<p class="empty">${L('No reviews yet.','Todavía no hay reseñas.')}</p>`}</div>`;
   }
   if(ptab==='events')body=`<div class="list">${mine?`<div class="row"><span class="sp"></span><button type="button" class="btn p" data-act="newevent">${L('Publish an event','Publicar un evento')}</button></div>`:''}${evs.map(e=>`<article class="card">${evMini(e)}<p class="mute small" style="margin-top:8px">${e.host===id?L('Hosting','Organiza'):L('In the lineup as','En el cartel como')+' '+X(e.lineup.find(l=>l.p===id).role)}${e.date<todayStr()?' · '+L('Past event','Evento pasado'):''}</p></article>`).join('')||`<p class="empty">${L('No events yet.','Todavía no hay eventos.')}</p>`}</div>`;
-  return `<div><div class="cover" style="background:hsl(${p.hue} 60% 90%)"></div>
+  return `<div><div class="cover" style="background:${p.cover||`hsl(${p.hue} 60% 90%)`}"></div>
   <section class="phead">
    <div class="pav">${av(p,'lg')}</div>
-   <div style="display:grid;gap:6px"><h2>${esc(p.name)}${p.ver?`<span class="ver" title="${L('Verified','Verificado')}">✓</span>`:''}</h2>${p.aka.length?`<p class="mute">${L('Also known as','También conocido como')} ${p.aka.map(a=>`<b class="pink">${esc(a)}</b>`).join(', ')}</p>`:''}<p>${esc(p.cats.map(cn).join(' · '))} · <span class="mute">${esc(p.city)}</span></p></div>
+   <div style="display:grid;gap:6px"><h2>${esc(p.name)}${p.ver?`<span class="ver" title="${L('Verified','Verificado')}">✓</span>`:''}</h2>${p.aka.length?`<p class="mute">${L('Also known as','También conocido como')} ${p.aka.map(a=>`<b class="pink">${esc(a)}</b>`).join(', ')}</p>`:''}<p>${esc(p.cats.map(cn).join(' · '))}${p.city?` · <span class="mute">${esc(p.city)}</span>`:''}</p></div>
    ${p.open?`<span class="open">${L('Open to collaborate','Abierto a colaborar')}</span>`:''}
    <div class="pacts">${mine?`<button type="button" class="btn" data-act="editme">${L('Edit profile','Editar perfil')}</button><button type="button" class="btn p" data-act="addcredit">${L('Add credit','Agregar crédito')}</button>`:`${fbtn(id)}<a class="btn" href="#messages-${id}">${L('Message','Mensaje')}</a><button type="button" class="btn" data-act="collab" data-id="${id}">${L('Request collab','Proponer colaboración')}</button><button type="button" class="btn" data-act="review" data-id="${id}">${L('Review','Reseñar')}</button>`}</div>
    <div class="pstats"><div><b>${kfmt(followers(p))}</b><span>${L('followers','seguidores')}</span></div><div><b>${cl.length}</b><span>${L('collaborators','colaboradores')}</span></div><div><b>${cr.length}</b><span>${L('credits','créditos')}</span></div><div><b>${r.n?r.avg.toFixed(1):'–'}</b><span>${r.n} ${L('reviews','reseñas')}</span></div><div><b>${evs.filter(e=>e.date>=todayStr()).length}</b><span>${L('upcoming events','próximos eventos')}</span></div></div>
    <div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button type="button" role="tab" aria-selected="${ptab===k}" class="${ptab===k?'on':''}" data-act="ptab" data-id="${k}">${l}</button>`).join('')}</div>
-  </section></div>${mine?vNews():''}${body}`;
+  </section></div>${p.hl?`<section class="hls" aria-label="${L('Highlights','Historias destacadas')}">${p.hl.map((h,i)=>`<button type="button" class="hl" data-act="story" data-id="${p.id}:${i}"><span class="hlc"><img src="${h[0]}" alt="" loading="lazy"></span><span>${X(h[1])}</span></button>`).join('')}</section>`:''}${p.poc?`<p class="poc">${L('Proof-of-concept profile built with public material from @maluco.produ.','Perfil de prueba de concepto armado con material público de @maluco.produ.')}</p>`:''}${mine?vNews():''}${body}`;
 }
 
 /* ---------- events ---------- */
@@ -1061,6 +1094,11 @@ function eventForm(e){
 
 const handlers={
   menu:()=>{openMenu();return false},
+  story:id=>{const [pid,i]=id.split(':');const p=ppl(pid);if(p&&p.hl)openStory(p.hl.map(h=>[h[0],X(h[1])]),+i);return false},
+  viewimg:id=>{openStory([[id,'']],0);return false},
+  stnext:()=>{const d=$('#story');d&&d._step(1);return false},
+  stprev:()=>{const d=$('#story');d&&d._step(-1);return false},
+  closestory:()=>{closeStory();return false},
   closemenu:()=>{closeMenu();return false},
   tologin:()=>{const l=$('#login-box');l.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('#lemail')&&$('#lemail').focus({preventScroll:true}),450);return false},
   lang:id=>{lang=id;try{localStorage.setItem(LKEY,id)}catch(e){}},
@@ -1175,7 +1213,19 @@ document.addEventListener('pointerdown',ev=>{if(!ev.target.closest('.search'))re
 document.addEventListener('toggle',ev=>{if(ev.target.id==='fmore')fMoreOpen=ev.target.open},true);
 document.addEventListener('pointerdown',ev=>{const d=$('#fmore');if(d&&d.open&&!ev.target.closest('#fmore')){d.open=false;fMoreOpen=false}});
 
-const start=d=>{if(d&&d.people)S=d;if(!S||!S.people)S=seed();if(!S.threads)S.threads=seedThreads(Date.now());route()};
+const MALUCO=()=>({id:'maluco',name:'Maluco',aka:['maluco.produ','Maluco Estudio'],cats:['Designer','Videographer','Photographer'],city:'',hue:228,fol:0,open:true,ver:false,poc:true,
+  img:'img/maluco/logo.jpg',cover:'linear-gradient(180deg,#ff4fa0 0 50%,#2340ff 50% 100%)',
+  bio:B('Creative studio focused on audiovisual production and graphic design for artists and music projects. Every artist has their own essence: we combine our knowledge and creative vision with each artist’s identity to build unique, made-to-measure proposals.','Estudio creativo enfocado en la producción audiovisual y el diseño gráfico para artistas y proyectos musicales. Cada artista tiene su esencia: combinamos nuestros conocimientos y visión creativa con la identidad de cada artista para desarrollar propuestas únicas y hechas a medida.'),
+  skills:[B('Music videos','Videoclips'),B('Photo sessions','Sesiones fotográficas'),B('Visual identity & logos','Identidad visual y logos'),B('Cover art','Portadas musicales'),B('Flyers & promo pieces','Flyers y piezas promocionales'),B('Social media content','Historias y publicaciones para redes')],
+  hl:[['img/maluco/estudio.webp',B('Studio','Estudio')],['img/maluco/servicios.webp',B('Services','Servicios')],['img/maluco/esencia.webp',B('Essence','Esencia')],['img/maluco/diseno.webp',B('Design','Diseño')]]});
+function addMaluco(){
+  const m=MALUCO(),i=S.people.findIndex(p=>p.id==='maluco');
+  if(i<0)S.people.push(m);else S.people[i]=Object.assign(S.people[i],{img:m.img,cover:m.cover,hl:m.hl,poc:true,bio:m.bio,skills:m.skills,cats:m.cats});
+  if(!S.follow.includes('maluco'))S.follow.push('maluco');
+  if(!S.posts.some(x=>x.id==='p-maluco1'))S.posts.push({id:'p-maluco1',by:'maluco',ts:Date.now()-50*60*1000,likes:0,img:'img/maluco/esencia.webp',text:B('Every artist has their own essence. We combine our knowledge and creative vision with each artist’s identity to build unique, made-to-measure proposals.','Cada artista tiene su esencia. Combinamos nuestros conocimientos y visión creativa con la identidad de cada artista para desarrollar propuestas únicas y hechas a medida.')});
+  if(!S.posts.some(x=>x.id==='p-maluco2'))S.posts.push({id:'p-maluco2',by:'maluco',ts:Date.now()-26*60*60*1000,likes:0,img:'img/maluco/diseno.webp',text:B('What do we design? Visual identity and logos, stories and posts for social media, flyers and promo pieces, and cover art for music releases.','¿Qué diseñamos? Identidad visual y diseño de logos, historias y publicaciones para redes sociales, flyers y piezas promocionales, y portadas y material gráfico para lanzamientos musicales.')});
+}
+const start=d=>{if(d&&d.people)S=d;if(!S||!S.people)S=seed();if(!S.threads)S.threads=seedThreads(Date.now());addMaluco();route()};
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }
