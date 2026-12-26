@@ -57,6 +57,15 @@ label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
 .side svg,.tabbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .side h4{margin:18px 14px 6px;font-size:13px;color:var(--mute);font-weight:500}
 .side .cat{min-height:36px;font-size:14px}
+.sgigs{display:grid;gap:8px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.sgigs .row{padding:0 6px}.sgigs h4{margin:0;font-size:14px;color:var(--ink);font-weight:700}
+.side a.sgall{min-height:0;padding:0;font-size:13px;color:var(--pink2);font-weight:600;border-radius:0}
+.side a.sgall:hover{background:none;text-decoration:underline}
+.side a.sg{display:grid;gap:4px;min-height:0;padding:12px 14px;background:var(--s1);border:1px solid var(--line);border-radius:12px;color:var(--ink);font-weight:400}
+.side a.sg:hover{border-color:var(--ink)}
+.sg b{font-size:14px;line-height:1.3}.sg .small{font-size:12.5px}
+@media(max-height:860px){.side a.sg:nth-of-type(3){display:none}}
+.sgc{font-size:11.5px;font-weight:700;color:var(--pink2);text-transform:uppercase;letter-spacing:.04em}
 .badge{margin-left:auto;background:var(--pink);color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:1px 8px}
 .rail{display:grid;gap:26px;align-self:start;position:sticky;top:96px}
 main{display:grid;gap:30px;align-content:start}
@@ -656,7 +665,7 @@ function chrome(view){
   const href=k=>k==='me'?'#profile-'+S.me:'#'+k;
   const act=k=>k===view?'act':'';
   $('#side').innerHTML=NAV().map(([k,l])=>`<a href="${href(k)}" class="${act(k)}">${IC[k]}${l}${k==='network'&&pend?`<span class="badge">${pend}</span>`:''}${k==='messages'&&unread()?`<span class="badge">${unread()}</span>`:''}${k==='me'&&newsCount()?`<span class="dotb" title="${L('Updates','Novedades')}"></span>`:''}</a>`).join('')+
-    '';
+    (()=>{const gs=S.gigs.filter(g=>g.by!==S.me).sort((a,b)=>b.ts-a.ts).slice(0,3);return gs.length?`<section class="sgigs"><div class="row"><h4 class="sp">${L('Open gigs','Trabajos abiertos')}</h4><a class="sgall" href="#gigs">${L('See all','Ver todos')}</a></div>${gs.map(g=>`<a class="sg" href="#gigs"><span class="sgc">${esc(cn(g.cat))}</span><b>${X(g.title)}</b><span class="mute small">${X(g.budget)} · ${X(g.city)}</span></a>`).join('')}</section>`:''})();
   const moreOn=['gigs','network','me'].some(k=>act(k));const nreq=S.reqs.filter(r=>r.to===S.me&&r.status==='pending').length;
   $('#tabbar').innerHTML=NAV().filter(n=>!['gigs','network','me'].includes(n[0])).map(([k,l])=>`<a href="${href(k)}" class="${act(k)}">${IC[k]}<span>${l}</span>${k==='messages'&&unread()?`<i class="tb">${unread()}</i>`:''}</a>`).join('')+`<button type="button" class="${moreOn?'on':''}" data-act="menu" aria-haspopup="dialog">${IC.more}<span>${L('More','Más')}</span>${nreq?`<i class="tb">${nreq}</i>`:''}</button>`;
   const me=ME();
@@ -670,11 +679,10 @@ function rail(){
   const t=todayStr();
   const up=S.events.filter(e=>e.date>=t).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,3);
   const sug=S.people.filter(p=>p.id!==S.me&&!isF(p.id)).sort((a,b)=>b.fol-a.fol).slice(0,4);
-  const gigs=S.gigs.filter(g=>g.by!==S.me).slice(0,2);
   $('#rail').innerHTML=`
   <section class="card"><h3>${L('Coming up','Próximamente')}</h3><div class="list">${up.map(e=>`<a class="who" href="#event-${e.id}"><span class="dblk" style="width:52px;padding:4px 0"><small>${esc(mon(e.date))}</small><b style="font-size:19px">${pd(e.date).getDate()}</b></span><span><b>${X(e.title)}</b><span class="mute">${esc(e.city)} · ${going(e)} ${L('going','asistentes')}</span></span></a>`).join('')}</div></section>
   <section class="card"><h3>${L('People to follow','Personas para seguir')}</h3><div class="list">${sug.map(p=>`<div class="who">${av(p)}<span class="sp">${nm(p)}<span class="mute">${esc(cn(p.cats[0]))} · ${esc(p.city)}</span></span>${fbtn(p.id,1)}</div>`).join('')}</div></section>
-  <section class="card"><h3>${L('Open gigs','Trabajos abiertos')}</h3><div class="list">${gigs.map(g=>`<a href="#gigs" class="inset"><span class="chip hot" style="justify-self:start">${esc(cn(g.cat))}</span><b>${X(g.title)}</b><span class="mute small">${X(g.budget)} · ${X(g.city)}</span></a>`).join('')}</div></section>`;
+`;
 }
 
 /* ---------- feed ---------- */
