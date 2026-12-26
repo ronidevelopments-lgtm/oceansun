@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Oceansun</title>
-<meta name="claude:search" content="Oceansun is a professional network for content creators and the people they work with: producers, music producers, managers, designers, editors, venues and brands. Browse profiles with stage names, collaborators, credits and reviews, follow people in a feed, filter contacts by category, post gigs and publish events with full details and lineups. Clean light interface with neon pink accents, like a LinkedIn for the creator economy. Light interface with soft cards and hot pink accents. A landing page explains what it is and who it is for, with a feature carousel beside a login form and a guest entry. The whole site switches between English and Spanish.">
+<meta name="claude:search" content="Oceansun is a professional network for content creators and the people they work with: producers, music producers, managers, designers, editors, venues and brands. Browse profiles with stage names, collaborators, credits and reviews, follow people in a feed, filter contacts by category, post gigs and publish events with full details and lineups, and send direct messages. Clean light interface with neon pink accents, like a LinkedIn for the creator economy. Light interface with soft cards and hot pink accents. A landing page explains what it is and who it is for, with a feature carousel beside a login form and a guest entry. The whole site switches between English and Spanish.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -171,6 +171,29 @@ dialog .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr)
 .starsel label{font-size:30px;color:var(--s3);cursor:pointer;display:block;line-height:1;padding:4px}
 .starsel input:checked~label,.starsel label:hover,.starsel label:hover~label{color:var(--pink)}
 .starsel input:focus-visible+label{outline:2px solid var(--pink2)}
+.msgs{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:20px;height:min(740px,calc(100dvh - 230px));min-height:480px}
+.msgs>.card{padding:0;display:flex;flex-direction:column;overflow:hidden}
+.mhead{padding:18px 18px 14px;border-bottom:1px solid var(--line);display:grid;gap:12px}
+.mitems{overflow:auto;flex:1;padding:8px;display:grid;align-content:start;gap:2px}
+.mitem{display:flex;gap:12px;align-items:center;padding:12px;border-radius:16px}
+.mitem:hover{background:var(--s2)}.mitem.on{background:var(--deep)}
+.mitem[hidden]{display:none}
+.mitem .prev{font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;line-height:1.4}
+.mitem.unr .prev{color:var(--ink);font-weight:600}
+.un{min-width:22px;height:22px;border-radius:11px;background:var(--pink);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 6px;flex:none}
+.thead{display:flex;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.tbody{flex:1;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:8px;background:linear-gradient(var(--s1),var(--bg))}
+.bub{max-width:78%;padding:10px 15px;border-radius:20px 20px 20px 6px;background:var(--s2);white-space:pre-wrap;overflow-wrap:anywhere;align-self:flex-start;line-height:1.5}
+.bub.me{align-self:flex-end;background:var(--pink);color:#fff;border-radius:20px 20px 6px 20px}
+.bub small{display:block;font-size:12px;opacity:.7;margin-top:2px;text-align:end}
+.dsep{align-self:center;font-size:13px;color:var(--mute);margin:10px 0 4px;background:var(--s1);padding:2px 12px;border-radius:99px;border:1px solid var(--line)}
+.tfoot{display:flex;gap:10px;padding:14px;border-top:1px solid var(--line);align-items:flex-end;background:var(--s1)}
+.tfoot textarea{min-height:46px;max-height:140px;resize:none;border-radius:22px;padding:11px 16px}
+.mempty{flex:1;display:grid;place-items:center;align-content:center;gap:12px;text-align:center;color:var(--mute);padding:30px}
+.mback{display:none}.tsub{display:block}
+body.wide .layout{grid-template-columns:220px minmax(0,1fr)}body.wide .rail{display:none}
+@media(max-width:780px){body.wide .layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:780px){.msgs{grid-template-columns:minmax(0,1fr);height:calc(100dvh - 210px)}.mtop.hassel{display:none}.msgs.sel{height:calc(100dvh - 190px);min-height:420px}.msgs.sel .mlist{display:none}.msgs:not(.sel) .mthread{display:none}.mback{display:inline-flex}.thead .tsub,.thead .tprof{display:none}}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--pink);color:#fff;font-weight:700;padding:12px 20px;border-radius:999px;box-shadow:var(--glow);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.show{opacity:1}
 body.out .top,body.out .layout,body.out .tabbar,body.out>footer{display:none}
@@ -294,6 +317,15 @@ const kfmt=n=>n>=1e6?(n/1e6).toFixed(1).replace('.0','')+'M':n>=1e3?(n/1e3).toFi
 const money=n=>+n?'$'+(+n).toLocaleString('en-US'):L('Free','Gratis');
 const num=n=>n.toLocaleString(loc());
 
+function seedThreads(n){
+  const m=(from,text,ts)=>({from,text,ts});
+  return [
+    {id:'t1',with:'luna',unread:1,msgs:[m('luna',B('Hey Kai, would you host the Velvet Tide session on the 9th?','Hola Kai, ¿te animas a presentar la sesión de Velvet Tide el 9?'),n-26*H),m('kai',B('Of course, I’d love to. What time should I be there?','Claro, me encanta. ¿A qué hora tengo que estar?'),n-25*H),m('luna',B('Soundcheck at 4. I already added you to the lineup as host.','Prueba de sonido a las 4. Ya te agregué al cartel como presentador.'),n-3*H)]},
+    {id:'t2',with:'tide',unread:1,msgs:[m('tide',B('We have Feb 13 and Feb 27 open for a Friday session. Which one works for you?','Tenemos libres el 13 y el 27 de febrero para una sesión de viernes. ¿Cuál te sirve?'),n-8*H)]},
+    {id:'t3',with:'isla',unread:0,msgs:[m('isla',B('Kai! The pilot numbers are wild. Want to lock dates for episode 2?','¡Kai! Los números del piloto son una locura. ¿Cerramos fechas para el episodio 2?'),n-3*D),m('kai',B('Yes! Thinking the second week of January, two nights.','¡Sí! Pienso en la segunda semana de enero, dos noches.'),n-3*D+20*60e3),m('isla',B('Perfect. Same 3-person crew. Can you send me the locations?','Perfecto. Mismo equipo de 3. ¿Me pasas las locaciones?'),n-2*D)]},
+    {id:'t4',with:'theo',unread:0,msgs:[m('kai',B('Hi Theo, loved your episode on ZEDTALKS. Are you taking on new creators?','Hola Theo, me encantó tu episodio en ZEDTALKS. ¿Estás tomando nuevos creadores?'),n-6*D),m('theo',B('Thanks Kai. Send me your media kit and let’s set up a call next week.','Gracias Kai. Mándame tu media kit y agendemos una llamada la semana que viene.'),n-5*D)]}
+  ];
+}
 function seed(){
   const n=Date.now();
   const P=(id,name,aka,cats,city,hue,fol,open,ver,bio,skills)=>({id,name,aka,cats,city,hue,fol,open,ver,bio,skills});
@@ -402,6 +434,7 @@ function seed(){
       {id:'q1',from:'sam',to:'kai',kind:'Editor',msg:B('Saw your docu-series gig. I edit long-form for ZEDTALKS and Phone Films; happy to cut a test scene from the pilot.','Vi tu oferta para la docuserie. Edito formato largo para ZEDTALKS y Phone Films; puedo editar una escena de prueba del piloto.'),ts:n-6*H,status:'pending'},
       {id:'q2',from:'nyx',to:'kai',kind:'Sound engineer',msg:B('Running FOH at Luna’s session on the 9th. Want clean audio for your recap videos? I can send you a board mix.','Llevo el sonido de sala en la sesión de Luna el día 9. ¿Quieres audio limpio para tus videos resumen? Te puedo pasar la mezcla de consola.'),ts:n-22*H,status:'pending'}
     ],
+    threads:seedThreads(n),
     follow:['luna','dex','isla','tide','bea','mara','zed'],
     liked:[],going:[],applied:[]
   };
@@ -454,18 +487,19 @@ const IC={
   events:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
   gigs:'<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5h6v2M3 13h18"/></svg>',
   network:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.7-3.6 3.3-5.5 6.5-5.5s5.8 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14.5c2.4 0 4 1.5 4.5 4"/></svg>',
+  messages:'<svg viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17A2.5 2.5 0 0 1 4 14.5z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></svg>',
   me:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.3 4-6.5 8-6.5s7 2.2 8 6.5"/></svg>'
 };
-const NAV=()=>[['feed',L('Feed','Inicio')],['discover',L('Discover','Descubrir')],['events',L('Events','Eventos')],['gigs',L('Gigs','Trabajos')],['network',L('Network','Red')],['me',L('Profile','Perfil')]];
+const NAV=()=>[['feed',L('Feed','Inicio')],['discover',L('Discover','Descubrir')],['events',L('Events','Eventos')],['gigs',L('Gigs','Trabajos')],['messages',L('Messages','Mensajes')],['network',L('Network','Red')],['me',L('Profile','Perfil')]];
 
 function chrome(view){
   document.documentElement.lang=lang;
   const pend=S.reqs.filter(r=>r.to===S.me&&r.status==='pending').length;
   const href=k=>k==='me'?'#profile-'+S.me:'#'+k;
   const act=k=>k===view?'act':'';
-  $('#side').innerHTML=NAV().map(([k,l])=>`<a href="${href(k)}" class="${act(k)}">${IC[k]}${l}${k==='network'&&pend?`<span class="badge">${pend}</span>`:''}</a>`).join('')+
+  $('#side').innerHTML=NAV().map(([k,l])=>`<a href="${href(k)}" class="${act(k)}">${IC[k]}${l}${k==='network'&&pend?`<span class="badge">${pend}</span>`:''}${k==='messages'&&unread()?`<span class="badge">${unread()}</span>`:''}</a>`).join('')+
     `<h4>${L('Browse by category','Explorar por categoría')}</h4>`+CATS.map(c=>`<a class="cat ${view==='discover'&&F.cat===c?'act':''}" href="#discover-${slug(c)}">${esc(cn(c))}</a>`).join('');
-  $('#tabbar').innerHTML=NAV().filter(n=>n[0]!=='gigs').map(([k,l])=>`<a href="${href(k)}" class="${act(k)}">${IC[k]}<span>${l}</span></a>`).join('');
+  $('#tabbar').innerHTML=NAV().filter(n=>n[0]!=='gigs'&&n[0]!=='network').map(([k,l])=>`<a href="${href(k)}" class="${act(k)}">${IC[k]}<span>${l}</span></a>`).join('');
   const me=ME();
   $('#meb').innerHTML=`<div class="seg lang" role="group" aria-label="${L('Language','Idioma')}"><button type="button" class="${lang==='es'?'on':''}" data-act="lang" data-id="es" aria-pressed="${lang==='es'}">ES</button><button type="button" class="${lang==='en'?'on':''}" data-act="lang" data-id="en" aria-pressed="${lang==='en'}">EN</button></div><button type="button" class="btn p sm" data-act="newevent">+ ${L('Event','Evento')}</button><a href="#profile-${me.id}" aria-label="${L('Your profile','Tu perfil')}">${av(me,'sm')}</a><button type="button" class="btn sm" data-act="logout">${L('Exit','Salir')}</button>`;
   $('#q').placeholder=L('Search names, stage names, roles, cities…','Busca nombres, nombres artísticos, roles, ciudades…');
@@ -602,7 +636,7 @@ function vProfile(id){
   if(ptab==='events')body=`<div class="list">${mine?`<div class="row"><span class="sp"></span><button type="button" class="btn p" data-act="newevent">${L('Publish an event','Publicar un evento')}</button></div>`:''}${evs.map(e=>`<article class="card">${evMini(e)}<p class="mute small" style="margin-top:8px">${e.host===id?L('Hosting','Organiza'):L('In the lineup as','En el cartel como')+' '+X(e.lineup.find(l=>l.p===id).role)}${e.date<todayStr()?' · '+L('Past event','Evento pasado'):''}</p></article>`).join('')||`<p class="empty">${L('No events yet.','Aún no hay eventos.')}</p>`}</div>`;
   return `<div><div class="cover">${art(p.hue,p.id.length+p.name.length)}</div>
   <section class="phead">
-   <div class="row" style="align-items:flex-end">${av(p,'lg')}<span class="sp"></span>${mine?`<button type="button" class="btn" data-act="editme">${L('Edit profile','Editar perfil')}</button><button type="button" class="btn p" data-act="addcredit">${L('Add credit','Agregar crédito')}</button>`:`${fbtn(id)}<button type="button" class="btn" data-act="collab" data-id="${id}">${L('Request collab','Proponer colaboración')}</button><button type="button" class="btn" data-act="review" data-id="${id}">${L('Review','Reseñar')}</button>`}</div>
+   <div class="row" style="align-items:flex-end">${av(p,'lg')}<span class="sp"></span>${mine?`<button type="button" class="btn" data-act="editme">${L('Edit profile','Editar perfil')}</button><button type="button" class="btn p" data-act="addcredit">${L('Add credit','Agregar crédito')}</button>`:`${fbtn(id)}<a class="btn" href="#messages-${id}">${L('Message','Mensaje')}</a><button type="button" class="btn" data-act="collab" data-id="${id}">${L('Request collab','Proponer colaboración')}</button><button type="button" class="btn" data-act="review" data-id="${id}">${L('Review','Reseñar')}</button>`}</div>
    <div style="display:grid;gap:6px"><h2>${esc(p.name)}${p.ver?`<span class="ver" title="${L('Verified','Verificado')}">✓</span>`:''}</h2>${p.aka.length?`<p class="mute">${L('Also known as','También conocido como')} ${p.aka.map(a=>`<b class="pink">${esc(a)}</b>`).join(', ')}</p>`:''}<p>${esc(p.cats.map(cn).join(' · '))} · <span class="mute">${esc(p.city)}</span></p></div>
    ${p.open?`<span class="open">${L('Open to collaborate','Abierto a colaborar')}</span>`:''}
    <div class="pstats"><div><b>${kfmt(followers(p))}</b><span>${L('followers','seguidores')}</span></div><div><b>${cl.length}</b><span>${L('collaborators','colaboradores')}</span></div><div><b>${cr.length}</b><span>${L('credits','créditos')}</span></div><div><b>${r.n?r.avg.toFixed(1):'–'}</b><span>${r.n} ${L('reviews','reseñas')}</span></div><div><b>${evs.filter(e=>e.date>=todayStr()).length}</b><span>${L('upcoming events','próximos eventos')}</span></div></div>
@@ -659,12 +693,47 @@ function vNetwork(){
   const inc=S.reqs.filter(r=>r.to===S.me),out=S.reqs.filter(r=>r.from===S.me);
   const fl=S.follow.map(ppl).filter(Boolean);
   const st={pending:L('Pending','Pendiente'),accepted:L('Accepted','Aceptada'),declined:L('Declined','Rechazada')};
-  const rq=(r,dir)=>{const p=ppl(dir==='in'?r.from:r.to);if(!p)return'';const msg=r.gid?L('Applied to “','Postulé a “')+tx((S.gigs.find(g=>g.id===r.gid)||{title:''}).title)+L('” with my Oceansun profile.','” con mi perfil de Oceansun.'):tx(r.msg);return`<article class="card item"><div class="who">${av(p)}<span class="sp">${nm(p)}<span class="mute">${dir==='in'?L('wants to work with you as','quiere trabajar contigo como'):L('you asked for','solicitaste')} ${esc(cn(r.kind))} · ${ago(r.ts)}</span></span><span class="chip ${r.status==='accepted'?'hot':''}">${st[r.status]}</span></div><p class="txt">${esc(msg)}</p>${dir==='in'&&r.status==='pending'?`<div class="row"><button type="button" class="btn p sm" data-act="accept" data-id="${r.id}">${L('Accept and add to Works with','Aceptar y agregar a Trabaja con')}</button><button type="button" class="btn sm" data-act="decline" data-id="${r.id}">${L('Decline','Rechazar')}</button></div>`:''}</article>`};
+  const rq=(r,dir)=>{const p=ppl(dir==='in'?r.from:r.to);if(!p)return'';const msg=r.gid?L('Applied to “','Postulé a “')+tx((S.gigs.find(g=>g.id===r.gid)||{title:''}).title)+L('” with my Oceansun profile.','” con mi perfil de Oceansun.'):tx(r.msg);return`<article class="card item"><div class="who">${av(p)}<span class="sp">${nm(p)}<span class="mute">${dir==='in'?L('wants to work with you as','quiere trabajar contigo como'):L('you asked for','solicitaste')} ${esc(cn(r.kind))} · ${ago(r.ts)}</span></span><span class="chip ${r.status==='accepted'?'hot':''}">${st[r.status]}</span></div><p class="txt">${esc(msg)}</p><div class="row">${dir==='in'&&r.status==='pending'?`<button type="button" class="btn p sm" data-act="accept" data-id="${r.id}">${L('Accept and add to Works with','Aceptar y agregar a Trabaja con')}</button><button type="button" class="btn sm" data-act="decline" data-id="${r.id}">${L('Decline','Rechazar')}</button>`:''}<a class="btn sm" href="#messages-${p.id}">${L('Message','Mensaje')}</a></div></article>`};
   return `<div style="display:grid;gap:8px"><h1>${L('Your network','Tu red')}</h1><p class="mute">${L('Collab requests, people you follow and who you work with.','Solicitudes de colaboración, personas que sigues y con quién trabajas.')}</p></div>
   <h3>${L('Requests for you','Solicitudes para ti')}</h3><div class="list">${inc.map(r=>rq(r,'in')).join('')||`<p class="empty">${L('No requests right now.','No hay solicitudes por ahora.')}</p>`}</div>
   <h3>${L('Requests you sent','Solicitudes enviadas')}</h3><div class="list">${out.map(r=>rq(r,'out')).join('')||`<p class="empty">${L('Send a collab request from anyone’s profile.','Envía una solicitud de colaboración desde cualquier perfil.')}</p>`}</div>
   <h3>${L('Following','Siguiendo')} · ${fl.length}</h3><div class="grid">${fl.map(pcard).join('')}</div>`;
 }
+
+/* ---------- messages ---------- */
+const unread=()=>(S.threads||[]).reduce((a,t)=>a+(t.unread||0),0);
+const lastMsg=t=>t.msgs[t.msgs.length-1];
+const tm=ts=>new Date(ts).toLocaleTimeString(loc(),{hour:'numeric',minute:'2-digit'});
+const dayLabel=ts=>{const d=new Date(ts),t=new Date();const k=x=>x.toDateString();if(k(d)===k(t))return L('Today','Hoy');const y=new Date(t);y.setDate(t.getDate()-1);if(k(d)===k(y))return L('Yesterday','Ayer');return d.toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long'})};
+function vMessages(sel){
+  if(sel&&!ppl(sel))sel='';
+  let cur=sel?S.threads.find(t=>t.with===sel):null;
+  if(cur&&cur.unread){cur.unread=0;save()}
+  const list=S.threads.filter(t=>ppl(t.with)&&t.msgs.length).sort((a,b)=>lastMsg(b).ts-lastMsg(a).ts);
+  const items=(sel&&!cur?[{with:sel,msgs:[],unread:0,fresh:1}]:[]).concat(list);
+  const li=t=>{const p=ppl(t.with),l=lastMsg(t);return`<a class="mitem ${t.with===sel?'on':''} ${t.unread?'unr':''}" href="#messages-${p.id}" data-name="${esc((p.name+' '+p.aka.join(' ')).toLowerCase())}">${av(p)}<span class="sp" style="min-width:0"><span class="row" style="gap:8px;flex-wrap:nowrap"><b class="sp" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.name)}</b><span class="mute small">${l?ago(l.ts):''}</span></span><span class="prev">${t.fresh?L('New conversation','Nueva conversación'):(l.from===S.me?L('You: ','Tú: '):'')+X(l.text)}</span></span>${t.unread?`<span class="un">${t.unread}</span>`:''}</a>`};
+  let thread;
+  if(sel){
+    const p=ppl(sel),msgs=cur?cur.msgs:[];let lastDay='';
+    const body=msgs.map(m=>{const dl=dayLabel(m.ts);const sep=dl!==lastDay?`<span class="dsep">${esc(dl)}</span>`:'';lastDay=dl;return sep+`<div class="bub ${m.from===S.me?'me':''}">${X(m.text)}<small>${tm(m.ts)}</small></div>`}).join('');
+    thread=`<div class="thead"><a class="btn sm mback" href="#messages" aria-label="${L('Back to conversations','Volver a conversaciones')}">←</a>${av(p)}<span class="sp" style="min-width:0">${nm(p)}<span class="mute small tsub">${esc(p.cats.map(cn).join(' · '))} · ${esc(p.city)}</span></span><a class="btn sm tprof" href="#profile-${p.id}">${L('View profile','Ver perfil')}</a></div>
+    <div class="tbody" id="tbody">${body||`<div class="mempty">${av(p,'lg')}<b style="color:var(--ink)">${esc(p.name)}</b><span>${L('Say hi and tell them about your project.','Salúdalo y cuéntale de tu proyecto.')}</span></div>`}</div>
+    <form class="tfoot" id="mform"><textarea id="mtext" rows="1" maxlength="1000" aria-label="${L('Message','Mensaje')}" placeholder="${L('Write a message…','Escribe un mensaje…')}"></textarea><button class="btn p" type="submit">${L('Send','Enviar')}</button></form>`;
+  }else thread=`<div class="mempty">${IC.messages.replace('<svg','<svg style="width:56px;height:56px;stroke:var(--pink);fill:none;stroke-width:1.5"')}<h3 style="color:var(--ink)">${L('Your messages','Tus mensajes')}</h3><span>${L('Pick a conversation or start a new one with anyone in the network.','Elige una conversación o empieza una nueva con cualquier persona de la red.')}</span><button type="button" class="btn p" data-act="newmsg">${L('New message','Nuevo mensaje')}</button></div>`;
+  return `<div class="row mtop ${sel?'hassel':''}"><div class="sp" style="display:grid;gap:8px"><h1>${L('Messages','Mensajes')}</h1><p class="mute">${L('Talk directly with creators, producers and managers.','Habla directo con creadores, productores y mánagers.')}</p></div><button type="button" class="btn p" data-act="newmsg">${L('New message','Nuevo mensaje')}</button></div>
+  <div class="msgs ${sel?'sel':''}"><aside class="card mlist"><div class="mhead"><b>${L('Conversations','Conversaciones')}</b><input id="mq" type="search" placeholder="${L('Search conversations','Buscar conversaciones')}" aria-label="${L('Search conversations','Buscar conversaciones')}"></div><div class="mitems">${items.map(li).join('')||`<p class="mute small" style="padding:12px">${L('No conversations yet.','Aún no hay conversaciones.')}</p>`}</div></aside><section class="card mthread">${thread}</section></div>`;
+}
+function sendMsg(){
+  const ta=$('#mtext'),txt=ta?ta.value.trim():'';const sel=(location.hash.match(/^#messages-(.+)$/)||[])[1];
+  if(!txt||!sel)return;
+  let t=S.threads.find(x=>x.with===sel);
+  if(!t){t={id:uid('t'),with:sel,unread:0,msgs:[]};S.threads.push(t)}
+  t.msgs.push({from:S.me,text:txt,ts:Date.now()});
+  save();route();const n=$('#mtext');if(n)n.focus();
+}
+document.addEventListener('submit',ev=>{if(ev.target.id==='mform'){ev.preventDefault();sendMsg()}});
+document.addEventListener('keydown',ev=>{if(ev.target.id==='mtext'&&ev.key==='Enter'&&!ev.shiftKey&&!ev.isComposing){ev.preventDefault();sendMsg()}});
+document.addEventListener('input',ev=>{const t=ev.target;if(t.id==='mtext'){t.style.height='auto';t.style.height=Math.min(140,t.scrollHeight)+'px'}if(t.id==='mq'){const v=t.value.trim().toLowerCase();document.querySelectorAll('.mitem').forEach(a=>a.hidden=!!v&&!a.dataset.name.includes(v))}});
 
 /* ---------- router ---------- */
 const SKEY='oceansun-session';
@@ -766,9 +835,10 @@ function route(){
   else if(h==='events'){view='events';html=vEvents()}
   else if(h==='gigs'){view='gigs';html=vGigs()}
   else if(h==='network'){view='network';html=vNetwork()}
+  else if(h==='messages'||h.startsWith('messages-')){view='messages';html=vMessages(h.slice(9))}
   else html=vFeed();
   const keep=lastView===h?scrollY:0;
-  $('#view').innerHTML=html;chrome(view);rail();
+  document.body.classList.toggle('wide',view==='messages');$('#view').innerHTML=html;chrome(view);rail();const tb=$('#tbody');if(tb)tb.scrollTop=tb.scrollHeight;
   window.scrollTo(0,keep);
   lastView=h;
 }
@@ -814,6 +884,7 @@ function eventForm(e){
 const handlers={
   lang:id=>{lang=id;try{localStorage.setItem(LKEY,id)}catch(e){}},
   guest:()=>{entered=true;try{localStorage.setItem(SKEY,'guest')}catch(e){}if(location.hash===''||location.hash==='#feed'||location.hash==='#welcome'){history.replaceState(null,'','#feed');route()}else route();toast(L('Exploring as a guest','Explorando como invitado'));return false},
+  newmsg:()=>{form(L('New message','Nuevo mensaje'),`<label>${L('To','Para')}<select name="to">${peopleOpts('',S.me)}</select></label>`,fd=>{const to=fd.get('to');dlg.close();location.hash='messages-'+to;return false},L('Start conversation','Empezar conversación'));return false},
   carprev:()=>{carMove(-1);return false},
   carnext:()=>{carMove(1);return false},
   signup:()=>{$('#lnote').hidden=false;return false},
@@ -919,7 +990,7 @@ q.addEventListener('keydown',ev=>{if(ev.key==='Enter'){F.q=q.value.trim();res.hi
 res.addEventListener('click',ev=>{const a=ev.target.closest('a');if(!a)return;if(a.dataset.all){F.q=q.value.trim();F.cat='';if(location.hash==='#discover')route()}res.hidden=true;q.value=''});
 document.addEventListener('pointerdown',ev=>{if(!ev.target.closest('.search'))res.hidden=true});
 
-const start=d=>{if(d&&d.people)S=d;if(!S||!S.people)S=seed();route()};
+const start=d=>{if(d&&d.people)S=d;if(!S||!S.people)S=seed();if(!S.threads)S.threads=seedThreads(Date.now());route()};
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }

@@ -13,6 +13,7 @@ Una red para creadores de contenido y quienes trabajan con ellos: productores, p
 - Search by real name or stage name
 - Events with date, venue, tickets, capacity and lineup
 - Gigs board and collab requests
+- Direct messages: inbox with unread badges, conversations, "Mensaje" button on profiles
 - Spanish / English switch
 
 ## Run with Docker / Ejecutar con Docker
