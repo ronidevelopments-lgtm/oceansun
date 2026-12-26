@@ -14,12 +14,30 @@ Una red para creadores de contenido y quienes trabajan con ellos: productores, p
 - Gigs board and collab requests
 - Spanish / English switch
 
-## Run / Ejecutar
-
-It is a single static page. Open `index.html` in a browser, or serve the folder:
+## Run with Docker / Ejecutar con Docker
 
 ```bash
-python3 -m http.server 8000
+docker compose up -d --build
+```
+
+Then open / Luego abre http://localhost:8080
+
+Without Compose / Sin Compose:
+
+```bash
+docker build -t oceansun .
+```
+
+```bash
+docker run -d -p 8080:8080 --name oceansun oceansun
+```
+
+The image is `nginx:1.27-alpine` serving `public/` on port 8080, with a health check at `/healthz`.
+
+## Run without Docker / Sin Docker
+
+```bash
+python3 -m http.server 8000 --directory public
 ```
 
 Sample data only; changes are saved in the browser's localStorage. There is no backend yet.
