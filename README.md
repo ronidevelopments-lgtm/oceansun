@@ -6,7 +6,7 @@ Una red para creadores de contenido y quienes trabajan con ellos: productores, p
 
 ## Features / Funciones
 
-- Landing page with login form and guest entry ("Entrar sin cuenta")
+- Landing page with a feature carousel, login form and guest entry ("Entrar sin cuenta")
 - Feed of the people you follow (posts, events, credits, collaborations, reviews)
 - Profiles with stage names, "works with", credits and reviews
 - Discover page filtered by category, city, rating and "open to collaborate"
