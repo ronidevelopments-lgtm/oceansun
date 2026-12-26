@@ -128,7 +128,25 @@ button.chip.on{background:var(--pink);color:#fff;border-color:var(--pink);font-w
 .pc .meta{display:flex;gap:14px;font-size:14px;color:var(--mute);flex-wrap:wrap}
 .open{font-size:13px;color:var(--pink2);display:inline-flex;align-items:center;gap:6px}
 .open::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pink)}
-.filters{display:grid;gap:22px}
+.fbar{display:grid;gap:12px;padding-bottom:4px}
+.cscroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.cscroll::-webkit-scrollbar{display:none}
+.fchip{flex:none;min-height:38px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--s1);cursor:pointer;font-size:14px;font-weight:600;white-space:nowrap}
+.fchip span{color:var(--mute);font-weight:500;margin-left:2px}
+.fchip:hover{border-color:var(--ink)}
+.fchip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fchip.on span{color:rgba(255,255,255,.7)}
+.frow{display:flex;gap:8px;align-items:center;position:relative}
+.fmore summary{list-style:none;min-height:40px}.fmore summary::-webkit-details-marker{display:none}
+.fmore[open] summary{border-color:var(--ink)}
+.fmore .un{margin-left:2px}
+.pop{position:absolute;right:0;top:48px;z-index:15;width:min(320px,calc(100vw - 32px));background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px;box-shadow:0 18px 40px rgba(20,18,20,.14)}
+.pop select{width:100%}
+.frow select,.frow input{min-height:40px;padding:6px 12px;background:var(--s1)}
+.fsearch{flex:1 1 200px;display:block}
+.ftog{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--s1);color:var(--ink);font-size:14px;cursor:pointer}
+.ftog input{width:18px;height:18px;min-height:0;accent-color:var(--pink)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px}
 .check{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:15px;min-height:44px}
 .check input{width:20px;height:20px;min-height:0;accent-color:var(--pink)}
@@ -239,10 +257,14 @@ body.out .top,body.out .layout,body.out .tabbar,body.out>footer{display:none}
 .track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 4px 14px;margin:0 -4px;scroll-behavior:smooth}
 .track::-webkit-scrollbar{display:none}
 .track:focus-visible{outline:2px solid var(--pink2);outline-offset:4px;border-radius:24px}
-.track article{flex:0 0 min(290px,84%);scroll-snap-align:start;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:12px;align-content:start}
-.track svg{width:38px;height:38px;fill:none;stroke:var(--pink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.track h3{font-size:17px}
-.track p{font-size:15px}
+.track article{flex:0 0 min(320px,86%);scroll-snap-align:start;min-height:390px;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px;background:var(--cb);color:var(--cf);border:1px solid var(--cl,transparent)}
+.track .tw{--cb:#f0168a;--cf:#fff}.track .tk{--cb:#141214;--cf:#fff}.track .ts{--cb:#fde3f0;--cf:#141214}.track .tl{--cb:#fff;--cf:#141214;--cl:var(--line)}
+.track .tw .mute,.track .tk .mute{color:rgba(255,255,255,.82)}
+.track article>.ex{margin-top:auto;background:#fff;color:var(--ink);box-shadow:0 14px 30px rgba(20,18,20,.18);transform:rotate(var(--r,-1.5deg))}
+.track article>.ex .mute{color:var(--mute)}
+.track .ts>.ex,.track .tl>.ex{box-shadow:0 10px 24px rgba(20,18,20,.1)}
+.track h3{font-size:clamp(23px,2.2vw,27px);line-height:1.05;font-stretch:118%;font-weight:800}
+.track p{font-size:16px;line-height:1.5}
 .carnav{display:flex;align-items:center;gap:10px}
 .arrow{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--s1);cursor:pointer;font-size:18px;box-shadow:var(--sh);display:grid;place-items:center}
 .arrow:hover{border-color:var(--pink)}
@@ -470,6 +492,7 @@ let S;
 try{const raw=localStorage.getItem(KEY);if(raw)S=JSON.parse(raw)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let F={q:'',cat:'',city:'',open:false,rate:0,sort:'relevance'};
+let fMoreOpen=false;
 let feedScope='following',ptab='overview',etab='upcoming',gcat='';
 
 const ppl=id=>S.people.find(p=>p.id===id);
@@ -598,16 +621,22 @@ function vDiscover(){
   const so={relevance:(a,b)=>b.s-a.s||followers(b.p)-followers(a.p),rating:(a,b)=>rating(b.p.id).avg-rating(a.p.id).avg,followers:(a,b)=>followers(b.p)-followers(a.p),name:(a,b)=>a.p.name.localeCompare(b.p.name)};
   list.sort(so[F.sort]);
   const cnt=c=>S.people.filter(p=>p.id!==S.me&&p.cats.includes(c)).length;
-  return `<div style="display:grid;gap:8px"><h1>${F.cat?esc(cp(F.cat)):L('Find people','Encontrá a tu gente')}</h1><p class="mute">${L('Filter the network by what people do, where they are and who is open to new work. Search matches real names and stage names.','Filtrá por lo que hace cada persona, dónde está y si acepta trabajos nuevos. La búsqueda encuentra nombres reales y artísticos.')}</p></div>
-  <section class="card filters">
-   <div class="chips"><button type="button" class="chip ${!F.cat?'on':''}" data-act="cat" data-id="">${L('All','Todos')} · ${S.people.length-1}</button>${CATS.map(c=>`<button type="button" class="chip ${F.cat===c?'on':''}" data-act="cat" data-id="${esc(c)}">${esc(cn(c))} · ${cnt(c)}</button>`).join('')}</div>
-   <div class="fgrid">
-    <label>${L('Name or stage name','Nombre o nombre artístico')}<input id="fq" type="search" value="${esc(F.q)}" placeholder="${L('e.g.','ej.')} DXO, Studio Mara"></label>
-    <label>${L('City','Ciudad')}<select id="fcity"><option value="">${L('Anywhere','Cualquier lugar')}</option>${cities.map(c=>`<option ${F.city===c?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
-    <label>${L('Rating','Calificación')}<select id="frate"><option value="0">${L('Any rating','Cualquiera')}</option><option value="4" ${F.rate==4?'selected':''}>${L('4★ and up','4★ o más')}</option><option value="4.5" ${F.rate==4.5?'selected':''}>${L('4.5★ and up','4.5★ o más')}</option><option value="5" ${F.rate==5?'selected':''}>${L('5★ only','Solo 5★')}</option></select></label>
-    <label>${L('Sort by','Ordenar por')}<select id="fsort">${[['relevance',L('Best match','Mejor coincidencia')],['rating',L('Top rated','Mejor calificados')],['followers',L('Most followed','Más seguidos')],['name',L('Name A–Z','Nombre A–Z')]].map(([v,l])=>`<option value="${v}" ${F.sort===v?'selected':''}>${l}</option>`).join('')}</select></label>
+  const nAct=(F.city?1:0)+(F.rate?1:0)+(F.open?1:0)+(F.sort!=='relevance'?1:0);
+  return `<div style="display:grid;gap:8px"><h1>${F.cat?esc(cp(F.cat)):L('Find people','Encontrá a tu gente')}</h1><p class="mute">${L('Search by real name or stage name.','Buscá por nombre real o artístico.')}</p></div>
+  <section class="fbar">
+   <div class="cscroll" role="group" aria-label="${L('Category','Categoría')}"><button type="button" class="fchip ${!F.cat?'on':''}" data-act="cat" data-id="">${L('All','Todos')} <span>${S.people.length-1}</span></button>${CATS.map(c=>`<button type="button" class="fchip ${F.cat===c?'on':''}" data-act="cat" data-id="${esc(c)}">${esc(cn(c))} <span>${cnt(c)}</span></button>`).join('')}</div>
+   <div class="frow">
+    <label class="fsearch"><span class="vh">${L('Name or stage name','Nombre o nombre artístico')}</span><input id="fq" type="search" value="${esc(F.q)}" placeholder="${L('Name or stage name','Nombre o nombre artístico')}"></label>
+    <details class="fmore" id="fmore" ${fMoreOpen?'open':''}><summary class="btn">${L('Filters','Filtros')}${nAct?` <span class="un">${nAct}</span>`:''}</summary>
+     <div class="pop">
+      <label>${L('City','Ciudad')}<select id="fcity"><option value="">${L('Any','Cualquiera')}</option>${cities.map(c=>`<option value="${esc(c)}" ${F.city===c?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
+      <label>${L('Rating','Calificación')}<select id="frate"><option value="0">${L('Any','Cualquiera')}</option><option value="4" ${F.rate==4?'selected':''}>4★ +</option><option value="4.5" ${F.rate==4.5?'selected':''}>4.5★ +</option><option value="5" ${F.rate==5?'selected':''}>5★</option></select></label>
+      <label>${L('Sort by','Ordenar por')}<select id="fsort">${[['relevance',L('Best match','Relevancia')],['rating',L('Top rated','Mejor calificados')],['followers',L('Most followed','Más seguidos')],['name',L('Name A–Z','Nombre A–Z')]].map(([v,l])=>`<option value="${v}" ${F.sort===v?'selected':''}>${l}</option>`).join('')}</select></label>
+      <label class="ftog"><input id="fopen" type="checkbox" ${F.open?'checked':''}> ${L('Open to collab only','Solo abiertos a colaborar')}</label>
+     </div>
+    </details>
    </div>
-   <div class="row"><label class="check"><input id="fopen" type="checkbox" ${F.open?'checked':''}> ${L('Open to collaborate only','Solo abiertos a colaborar')}</label><span class="sp"></span><span class="mute small">${list.length} ${list.length===1?L('person','persona'):L('people','personas')}</span><button type="button" class="btn sm" data-act="clearf">${L('Clear filters','Limpiar filtros')}</button></div>
+   <div class="row small mute"><span>${list.length} ${list.length===1?L('person','persona'):L('people','personas')}</span>${F.q||F.cat||F.city||F.open||F.rate?`<button type="button" class="ghost" data-act="clearf">${L('Clear filters','Limpiar filtros')}</button>`:''}</div>
   </section>
   ${list.length?`<div class="grid">${list.map(x=>pcard(x.p)).join('')}</div>`:`<p class="empty">${L('No one matches these filters yet. Try another city or category.','Nadie coincide con estos filtros. Probá con otra ciudad o categoría.')}</p>`}`;
 }
@@ -777,7 +806,7 @@ function vLanding(){
     <h1>${L('Find the people for your next project.','Encontrá con quién hacer tu próximo proyecto.')}</h1>
     <p class="lead">${L('Oceansun is a network for people who make content and the people who make it possible: producers, managers, designers, editors and venues. Each profile shows what someone made, who they made it with, and what collaborators say about them.','Oceansun es una red para quienes hacen contenido y para quienes lo hacen posible: productores, mánagers, diseñadores, editores y locales. Cada perfil muestra qué hizo esa persona, con quién y qué opinan quienes trabajaron con ella.')}</p>
     <div class="car" role="region" aria-roledescription="${L('carousel','carrusel')}" aria-label="${L('What you can do','Qué podés hacer')}">
-     <div class="track" id="track" tabindex="0">${feats.map((f,i)=>`<article aria-label="${i+1} / ${feats.length}">${f[2]}<h3>${f[0]}</h3><p class="mute">${f[1]}</p></article>`).join('')}</div>
+     <div class="track" id="track" tabindex="0">${feats.map((f,i)=>`<article class="${['tw','tk','ts','tl','tk','tw'][i%6]}" style="--r:${i%2?'1.5deg':'-1.5deg'}" aria-label="${i+1} / ${feats.length}"><h3>${f[0]}</h3><p class="mute">${f[1]}</p>${f[2]}</article>`).join('')}</div>
      <div class="carnav"><button type="button" class="arrow" data-act="carprev" aria-label="${L('Previous','Anterior')}">←</button><button type="button" class="arrow" data-act="carnext" aria-label="${L('Next','Siguiente')}">→</button><span class="dots" id="dots" aria-hidden="true">${feats.map((f,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</span></div>
     </div>
    </div>
@@ -830,14 +859,14 @@ function route(){
   let view='feed',html='';
   if(h.startsWith('profile-')){const id=h.slice(8);view=id===S.me?'me':'';if(lastView!==h)ptab='overview';html=vProfile(id)}
   else if(h.startsWith('event-')){view='events';html=vEvent(h.slice(6))}
-  else if(h.startsWith('discover')){view='discover';const c=h.slice(9);if(lastView!==h){F.cat=c?(CATS.find(x=>slug(x)===c)||''):F.cat;if(!c&&lastView.startsWith('discover-'))F.cat=''}html=vDiscover()}
+  else if(h.startsWith('discover')){view='discover';{const d=$('#fmore');fMoreOpen=lastView===h&&!!(d&&d.open)}const c=h.slice(9);if(lastView!==h){F.cat=c?(CATS.find(x=>slug(x)===c)||''):F.cat;if(!c&&lastView.startsWith('discover-'))F.cat=''}html=vDiscover()}
   else if(h==='events'){view='events';html=vEvents()}
   else if(h==='gigs'){view='gigs';html=vGigs()}
   else if(h==='network'){view='network';html=vNetwork()}
   else if(h==='messages'||h.startsWith('messages-')){view='messages';html=vMessages(h.slice(9))}
   else html=vFeed();
   const keep=lastView===h?scrollY:0;
-  document.body.classList.toggle('wide',view==='messages');$('#view').innerHTML=html;chrome(view);rail();const tb=$('#tbody');if(tb)tb.scrollTop=tb.scrollHeight;
+  document.body.classList.toggle('wide',view==='messages');$('#view').innerHTML=html;{const d=$('#fmore');if(d&&fMoreOpen)d.open=true}chrome(view);rail();const tb=$('#tbody');if(tb)tb.scrollTop=tb.scrollHeight;
   window.scrollTo(0,keep);
   lastView=h;
 }
@@ -988,6 +1017,8 @@ q.addEventListener('focus',search);
 q.addEventListener('keydown',ev=>{if(ev.key==='Enter'){F.q=q.value.trim();res.hidden=true;location.hash==='#discover'?route():location.hash='discover'}if(ev.key==='Escape')res.hidden=true});
 res.addEventListener('click',ev=>{const a=ev.target.closest('a');if(!a)return;if(a.dataset.all){F.q=q.value.trim();F.cat='';if(location.hash==='#discover')route()}res.hidden=true;q.value=''});
 document.addEventListener('pointerdown',ev=>{if(!ev.target.closest('.search'))res.hidden=true});
+document.addEventListener('toggle',ev=>{if(ev.target.id==='fmore')fMoreOpen=ev.target.open},true);
+document.addEventListener('pointerdown',ev=>{const d=$('#fmore');if(d&&d.open&&!ev.target.closest('#fmore')){d.open=false;fMoreOpen=false}});
 
 const start=d=>{if(d&&d.people)S=d;if(!S||!S.people)S=seed();if(!S.threads)S.threads=seedThreads(Date.now());route()};
 window.claude?.hot?.snapshot?.(()=>S);
