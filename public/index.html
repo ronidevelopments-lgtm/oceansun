@@ -4,26 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Oceansun</title>
-<meta name="claude:search" content="Oceansun is a professional network for content creators and the people they work with: producers, music producers, managers, designers, editors, venues and brands. Browse profiles with stage names, collaborators, credits and reviews, follow people in a feed, filter contacts by category, post gigs and publish events with full details and lineups, and send direct messages. Clean light interface with neon pink accents, like a LinkedIn for the creator economy. Light interface with soft cards and hot pink accents. A landing page explains what it is and who it is for, with a feature carousel beside a login form and a guest entry. The whole site switches between English and Spanish.">
+<meta name="claude:search" content="Oceansun is a professional network for content creators and the people they work with: producers, music producers, managers, designers, editors, venues and brands. Browse profiles with stage names, collaborators, credits and reviews, follow people in a feed, filter contacts by category, post gigs and publish events with full details and lineups, and send direct messages. Flat, editorial light interface with hot pink accents, like a LinkedIn for the creator economy. A landing page explains what it is and who it is for, with a feature carousel beside a login form and a guest entry. The whole site switches between English and Spanish.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#fbf8fb;--s1:#ffffff;--s2:#f6f1f6;--s3:#ece3ec;--line:#ebe2ec;--ink:#1b1320;--mute:#6c6073;--pink:#f0168a;--pink2:#c80d72;--deep:#ffe4f2;--glow:0 6px 18px rgba(240,22,138,.28);--sh:0 1px 2px rgba(40,12,50,.05),0 10px 28px rgba(40,12,50,.06)}
+:root{color-scheme:light;--bg:#f4f3f1;--s1:#ffffff;--s2:#f4f3f1;--s3:#e6e3df;--line:#dedad5;--ink:#141214;--mute:#6b6670;--pink:#f0168a;--pink2:#c40c6e;--deep:#fde3f0;--glow:none;--sh:none}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
-body{margin:0;background:radial-gradient(1100px 520px at 85% -8%,#ffe2f1,transparent 62%) no-repeat,var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.logo{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;line-height:1.12;margin:0;font-weight:800;letter-spacing:-.025em}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{font-family:Archivo,Archivo,system-ui,sans-serif;line-height:1.05;margin:0;font-weight:800;font-stretch:118%;letter-spacing:-.01em}
 h1{font-size:clamp(32px,4.4vw,48px)}h2{font-size:clamp(23px,2.6vw,30px)}h3{font-size:18px;font-weight:700;letter-spacing:-.01em}
 p{margin:0}
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font:inherit;color:inherit}
-input,select,textarea{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--s2);padding:10px 14px;font-size:16px}
+input,select,textarea{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--s2);padding:10px 14px;font-size:16px}
 textarea{min-height:96px;resize:vertical}
 label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
 :focus-visible{outline:2px solid var(--pink2);outline-offset:2px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--s1);cursor:pointer;font-weight:700;font-size:15px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--s1);cursor:pointer;font-weight:700;font-size:15px;white-space:nowrap}
 .btn:hover{border-color:var(--pink)}
 .btn.p{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:var(--glow)}
 .btn.on{background:transparent;border-color:var(--pink);color:var(--pink2)}
@@ -35,9 +35,9 @@ label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
 /* top bar */
 .top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px;padding:10px max(16px,3vw);background:rgba(255,255,255,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .logo{display:flex;gap:10px;align-items:center;font-size:20px;letter-spacing:-.02em}
-.logo svg{width:34px;height:34px;filter:drop-shadow(0 3px 6px rgba(240,22,138,.3))}
+.logo svg{width:30px;height:30px}
 .search{flex:1;max-width:560px;position:relative}
-.search input{border-radius:999px;padding-left:44px}
+.search input{border-radius:10px;padding-left:44px}
 .search>svg{position:absolute;left:14px;top:12px;width:20px;height:20px;stroke:var(--mute)}
 .results{position:absolute;top:52px;left:0;right:0;background:var(--s1);border:1px solid var(--line);border-radius:18px;max-height:70vh;overflow:auto;box-shadow:0 24px 60px rgba(40,12,50,.14);padding:8px}
 .results[hidden]{display:none}
@@ -52,7 +52,7 @@ label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
 .side{position:sticky;top:96px;align-self:start;display:grid;gap:6px}
 .side a{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 16px;border-radius:14px;font-weight:500;color:var(--mute)}
 .side a:hover{background:var(--s1);color:var(--ink)}
-.side a.act{background:var(--s1);color:var(--ink);box-shadow:var(--sh);font-weight:700}
+.side a.act{background:var(--s1);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);font-weight:700}
 .side a.act svg{stroke:var(--pink)}
 .side svg,.tabbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .side h4{margin:18px 14px 6px;font-size:13px;color:var(--mute);font-weight:500}
@@ -67,13 +67,13 @@ main{display:grid;gap:30px;align-content:start}
 @media(max-width:780px){.layout{grid-template-columns:minmax(0,1fr)}.side{display:none}.tabbar{display:flex}}
 
 /* cards */
-.card{background:var(--s1);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,2.4vw,28px);box-shadow:var(--sh)}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,2.4vw,28px);box-shadow:var(--sh)}
 .card>h3{margin-bottom:18px}
-.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;flex:none;font-size:15px;text-shadow:0 1px 2px #0006}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;flex:none;font-size:15px}
 .av.lg{width:116px;height:116px;font-size:38px;border:5px solid var(--s1);box-shadow:var(--sh)}
 .av.sm{width:30px;height:30px;font-size:12px}
 .stack{display:flex}.stack .av{margin-left:-8px;border:2px solid var(--s1)}.stack .av:first-child{margin-left:0}
-.chip{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--s2);font-size:13px;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 10px;border-radius:6px;border:1px solid var(--line);background:var(--s2);font-size:13px;white-space:nowrap}
 .chip.hot{border-color:rgba(255,46,154,.6);color:var(--pink2);background:rgba(255,46,154,.1)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 button.chip{min-height:40px;cursor:pointer;font-size:14px}
@@ -93,14 +93,25 @@ button.chip.on{background:var(--pink);color:#fff;border-color:var(--pink);font-w
 .hero p{color:var(--ink);font-size:17px}
 .kpis{display:flex;gap:10px;flex-wrap:wrap}
 .kpi{background:rgba(255,255,255,.78);border:1px solid rgba(240,22,138,.18);box-shadow:var(--sh);border-radius:14px;padding:8px 14px;backdrop-filter:blur(6px)}
-.kpi b{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:20px;color:var(--pink2);display:block;line-height:1.2}
+.kpi b{font-family:Archivo,system-ui,sans-serif;font-weight:800;font-size:20px;color:var(--pink2);display:block;line-height:1.2}
 .kpi span{font-size:13px;color:var(--mute)}
 
 /* feed */
+.greet{display:grid;gap:18px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.gstats{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px;color:var(--mute)}
+.gstats a:hover{color:var(--ink)}
+.gstats b{color:var(--ink);font-size:18px;margin-right:2px}
+.ticket{display:grid;grid-template-columns:132px minmax(0,1fr);background:var(--s1);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stub{background:var(--pink);color:#fff;display:grid;place-content:center;justify-items:center;padding:22px 12px;border-right:2px dashed rgba(255,255,255,.7);text-align:center;gap:2px}
+.stub small{font-size:14px;font-weight:700;text-transform:capitalize}
+.stub b{font-size:54px;line-height:1;font-stretch:118%;font-weight:800}
+.stub span{font-size:14px;text-transform:capitalize}
+.tmain{padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+@media(max-width:560px){.ticket{grid-template-columns:minmax(0,1fr)}.stub{border-right:0;border-bottom:2px dashed rgba(255,255,255,.7);grid-auto-flow:column;gap:10px;align-items:baseline}.stub b{font-size:36px}}
 .compose{display:grid;gap:16px}
 .compose textarea{min-height:70px;background:var(--bg)}
-.seg{display:inline-flex;background:var(--s2);border:1px solid var(--line);border-radius:999px;padding:4px}
-.seg button{min-height:38px;border:0;background:none;padding:0 16px;border-radius:999px;cursor:pointer;color:var(--mute);font-weight:700}
+.seg{display:inline-flex;background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:4px}
+.seg button{min-height:38px;border:0;background:none;padding:0 16px;border-radius:7px;cursor:pointer;color:var(--mute);font-weight:700}
 .seg button.on{background:var(--s1);color:var(--ink);box-shadow:0 1px 3px rgba(40,12,50,.14)}
 .item{display:grid;gap:16px}
 .item .txt{white-space:pre-wrap;overflow-wrap:anywhere}
@@ -108,7 +119,7 @@ button.chip.on{background:var(--pink);color:#fff;border-color:var(--pink);font-w
 .ghost{min-height:38px;padding:0 12px;border-radius:999px;border:0;background:none;color:var(--mute);cursor:pointer;font-weight:500;display:inline-flex;gap:6px;align-items:center}
 .ghost:hover{background:var(--s2);color:var(--ink)}
 .ghost.on{color:var(--pink2)}
-.inset{background:var(--s2);border-radius:18px;padding:18px;display:grid;gap:10px;border:1px solid var(--line)}
+.inset{background:var(--s2);border-radius:10px;padding:18px;display:grid;gap:10px;border:1px solid var(--line)}
 
 /* discover */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px}
@@ -116,25 +127,25 @@ button.chip.on{background:var(--pink);color:#fff;border-color:var(--pink);font-w
 .pc .av{width:56px;height:56px;font-size:19px}
 .pc .meta{display:flex;gap:14px;font-size:14px;color:var(--mute);flex-wrap:wrap}
 .open{font-size:13px;color:var(--pink2);display:inline-flex;align-items:center;gap:6px}
-.open::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 4px rgba(240,22,138,.15)}
+.open::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pink)}
 .filters{display:grid;gap:22px}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px}
 .check{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:15px;min-height:44px}
 .check input{width:20px;height:20px;min-height:0;accent-color:var(--pink)}
 
 /* profile */
-.cover{height:190px;border-radius:24px 24px 0 0;overflow:hidden;border:1px solid var(--line);border-bottom:0}
+.cover{height:120px;border-radius:14px 14px 0 0;overflow:hidden;border:1px solid var(--line);border-bottom:0}
 .cover svg{width:100%;height:100%;display:block}
-.phead{background:var(--s1);border:1px solid var(--line);border-top:0;border-radius:0 0 24px 24px;padding:0 clamp(20px,3vw,32px) 28px;display:grid;gap:18px}
+.phead{background:var(--s1);border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;padding:0 clamp(20px,3vw,32px) 28px;display:grid;gap:18px}
 .phead .av.lg{margin-top:-58px}
 .pstats{display:flex;gap:22px;flex-wrap:wrap}
-.pstats b{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:20px;display:block;line-height:1.2}
+.pstats b{font-family:Archivo,system-ui,sans-serif;font-weight:800;font-size:20px;display:block;line-height:1.2}
 .pstats span{font-size:13px;color:var(--mute)}
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
 .tabs button{min-height:46px;border:0;background:none;padding:0 16px;cursor:pointer;color:var(--mute);font-weight:700;border-bottom:2px solid transparent;flex:none}
 .tabs button.on{color:var(--ink);border-color:var(--pink)}
 .credit{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start}
-.thumb{width:64px;height:64px;border-radius:14px;display:grid;place-items:center;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:13px;color:#fff;text-align:center;line-height:1.1;padding:4px}
+.thumb{width:64px;height:64px;border-radius:8px;display:grid;place-items:center;font-family:Archivo,system-ui,sans-serif;font-weight:800;font-size:13px;color:#fff;text-align:center;line-height:1.1;padding:4px}
 .rbar{display:grid;grid-template-columns:42px minmax(0,1fr) 30px;gap:10px;align-items:center;font-size:14px;color:var(--mute)}
 .rbar i{display:block;height:8px;border-radius:9px;background:var(--s3);overflow:hidden}
 .rbar i b{display:block;height:100%;background:var(--pink);border-radius:9px}
@@ -142,23 +153,23 @@ button.chip.on{background:var(--pink);color:#fff;border-color:var(--pink);font-w
 /* events */
 .ev{display:grid;grid-template-columns:72px minmax(0,1fr);gap:20px;align-items:start;cursor:pointer}
 .ev:hover{border-color:rgba(255,46,154,.5)}
-.dblk{width:72px;border-radius:16px;background:var(--deep);border:1px solid rgba(255,46,154,.45);text-align:center;padding:8px 0}
+.dblk{width:72px;border-radius:10px;background:var(--deep);border:1px solid rgba(255,46,154,.45);text-align:center;padding:8px 0}
 .dblk small{display:block;font-size:13px;color:var(--pink2);font-weight:700}
-.dblk b{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:26px;line-height:1.1}
+.dblk b{font-family:Archivo,system-ui,sans-serif;font-weight:800;font-size:26px;line-height:1.1}
 .ehero{position:relative;border-radius:24px;overflow:hidden;min-height:260px;display:grid;align-content:end;padding:24px;border:1px solid var(--line)}
 .ehero>svg{position:absolute;inset:0;width:100%;height:100%}
 .ehero>div{position:relative;display:grid;gap:10px}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
-.fact{background:var(--s2);border-radius:16px;padding:16px 18px;border:1px solid var(--line)}
+.fact{background:var(--s2);border-radius:10px;padding:16px 18px;border:1px solid var(--line)}
 .fact span{font-size:13px;color:var(--mute);display:block}
 .fact b{font-size:16px}
 .cap{height:10px;border-radius:9px;background:var(--s3);overflow:hidden;margin-top:8px}
-.cap b{display:block;height:100%;background:linear-gradient(90deg,#ff2e9a,#ff8fcd)}
+.cap b{display:block;height:100%;background:var(--pink)}
 .lineup{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
-.lu{display:flex;gap:12px;align-items:center;background:var(--s2);border-radius:16px;padding:12px 14px;border:1px solid var(--line)}
+.lu{display:flex;gap:12px;align-items:center;background:var(--s2);border-radius:10px;padding:12px 14px;border:1px solid var(--line)}
 
 /* dialog */
-dialog{width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:1px solid var(--line);border-radius:24px;background:var(--s1);color:var(--ink);padding:0}
+dialog{width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:1px solid var(--line);border-radius:14px;background:var(--s1);color:var(--ink);padding:0}
 dialog::backdrop{background:rgba(27,19,32,.35);backdrop-filter:blur(3px)}
 dialog form{display:grid;gap:14px;padding:22px}
 dialog .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
@@ -175,77 +186,92 @@ dialog .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr)
 .msgs>.card{padding:0;display:flex;flex-direction:column;overflow:hidden}
 .mhead{padding:18px 18px 14px;border-bottom:1px solid var(--line);display:grid;gap:12px}
 .mitems{overflow:auto;flex:1;padding:8px;display:grid;align-content:start;gap:2px}
-.mitem{display:flex;gap:12px;align-items:center;padding:12px;border-radius:16px}
+.mitem{display:flex;gap:12px;align-items:center;padding:12px;border-radius:10px}
 .mitem:hover{background:var(--s2)}.mitem.on{background:var(--deep)}
 .mitem[hidden]{display:none}
 .mitem .prev{font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;line-height:1.4}
 .mitem.unr .prev{color:var(--ink);font-weight:600}
 .un{min-width:22px;height:22px;border-radius:11px;background:var(--pink);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 6px;flex:none}
 .thead{display:flex;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
-.tbody{flex:1;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:8px;background:linear-gradient(var(--s1),var(--bg))}
-.bub{max-width:78%;padding:10px 15px;border-radius:20px 20px 20px 6px;background:var(--s2);white-space:pre-wrap;overflow-wrap:anywhere;align-self:flex-start;line-height:1.5}
-.bub.me{align-self:flex-end;background:var(--pink);color:#fff;border-radius:20px 20px 6px 20px}
+.tbody{flex:1;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:8px;background:var(--s1)}
+.bub{max-width:78%;padding:9px 14px;border-radius:14px 14px 14px 4px;background:var(--s2);white-space:pre-wrap;overflow-wrap:anywhere;align-self:flex-start;line-height:1.5}
+.bub.me{align-self:flex-end;background:var(--pink);color:#fff;border-radius:14px 14px 4px 14px}
 .bub small{display:block;font-size:12px;opacity:.7;margin-top:2px;text-align:end}
-.dsep{align-self:center;font-size:13px;color:var(--mute);margin:10px 0 4px;background:var(--s1);padding:2px 12px;border-radius:99px;border:1px solid var(--line)}
+.dsep{align-self:center;font-size:13px;color:var(--mute);margin:10px 0 4px}
 .tfoot{display:flex;gap:10px;padding:14px;border-top:1px solid var(--line);align-items:flex-end;background:var(--s1)}
-.tfoot textarea{min-height:46px;max-height:140px;resize:none;border-radius:22px;padding:11px 16px}
+.tfoot textarea{min-height:46px;max-height:140px;resize:none;border-radius:10px;padding:11px 16px}
 .mempty{flex:1;display:grid;place-items:center;align-content:center;gap:12px;text-align:center;color:var(--mute);padding:30px}
 .mback{display:none}.tsub{display:block}
 body.wide .layout{grid-template-columns:220px minmax(0,1fr)}body.wide .rail{display:none}
 @media(max-width:780px){body.wide .layout{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:780px){.msgs{grid-template-columns:minmax(0,1fr);height:calc(100dvh - 210px)}.mtop.hassel{display:none}.msgs.sel{height:calc(100dvh - 190px);min-height:420px}.msgs.sel .mlist{display:none}.msgs:not(.sel) .mthread{display:none}.mback{display:inline-flex}.thead .tsub,.thead .tprof{display:none}}
-.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--pink);color:#fff;font-weight:700;padding:12px 20px;border-radius:999px;box-shadow:var(--glow);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:600;padding:12px 18px;border-radius:10px;box-shadow:var(--glow);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.show{opacity:1}
 body.out .top,body.out .layout,body.out .tabbar,body.out>footer{display:none}
 #landing[hidden]{display:none}
 .lnav{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:12px;padding:14px max(16px,4vw)}
-.lhero{position:relative;min-height:min(820px,100svh);display:grid;align-items:center;overflow:hidden;padding:96px max(16px,4vw) 56px}
-.lhero>svg{position:absolute;inset:0;width:100%;height:100%}
-.lhero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(251,248,251,.96) 0%,rgba(251,248,251,.72) 50%,rgba(251,248,251,.05) 100%)}
-.lin{position:relative;z-index:2;max-width:1240px;width:100%;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,420px);gap:clamp(24px,5vw,72px);align-items:center}
-.lin h1{font-size:clamp(34px,4.6vw,56px);line-height:1.05}
+.lhero{position:relative;display:grid;align-items:center;padding:110px max(16px,4vw) 72px;border-bottom:1px solid var(--line)}
+.lin{position:relative;z-index:2;max-width:1240px;width:100%;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,420px);gap:clamp(24px,5vw,72px);align-items:start}
+.lin h1{font-size:clamp(36px,5vw,62px);line-height:1.02;max-width:14ch}
 .lin .lead{font-size:clamp(17px,1.6vw,20px);color:var(--ink);max-width:560px}
-.login{background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:24px;padding:24px;display:grid;gap:14px;box-shadow:0 30px 80px rgba(60,10,50,.14)}
+.login{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;gap:14px;box-shadow:none}
 .login .or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px}
 .login .or::before,.login .or::after{content:"";flex:1;height:1px;background:var(--line)}
-.note{font-size:14px;border-radius:12px;padding:10px 12px;background:rgba(255,46,154,.1);border:1px solid rgba(255,46,154,.4);color:var(--pink2)}
+.note{font-size:14px;border-radius:8px;padding:10px 12px;background:rgba(255,46,154,.1);border:1px solid rgba(255,46,154,.4);color:var(--pink2)}
 .note[hidden]{display:none}
 .btn.w{width:100%}
 .lsec{padding:clamp(48px,7vw,96px) max(16px,4vw)}
 .lsec>div{max-width:1240px;margin:0 auto;display:grid;gap:28px}
 .lsec h2{font-size:clamp(28px,3.6vw,42px);max-width:760px}
-.lsec.alt{background:var(--s1);border-block:1px solid var(--line)}
+.lsec.alt{background:var(--s1);border-bottom:1px solid var(--line)}
 .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px}
 .feat article{background:var(--s1);box-shadow:var(--sh);border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:10px;align-content:start}
 .feat svg{width:40px;height:40px;fill:none;stroke:var(--pink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .feat h3{font-size:18px}
 .who4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
 .who4 article{box-shadow:var(--sh);border-radius:20px;padding:22px;border:1px solid var(--line);display:grid;gap:8px;background:linear-gradient(160deg,var(--deep),var(--s1) 70%)}
-.who4 b{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:20px;color:var(--pink2)}
+.who4 b{font-family:Archivo,system-ui,sans-serif;font-weight:800;font-size:20px;color:var(--pink2)}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0;border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .steps div{padding:24px;display:grid;gap:8px;border-inline-end:1px solid var(--line);background:var(--s1)}
 .steps div:last-child{border:0}
-.steps i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--pink);color:#fff;font-style:normal;font-weight:700;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+.steps i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--pink);color:#fff;font-style:normal;font-weight:700;font-family:Archivo,system-ui,sans-serif}
 .car{display:grid;gap:14px;min-width:0}
 .track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 4px 14px;margin:0 -4px;scroll-behavior:smooth}
 .track::-webkit-scrollbar{display:none}
 .track:focus-visible{outline:2px solid var(--pink2);outline-offset:4px;border-radius:24px}
-.track article{flex:0 0 min(290px,84%);scroll-snap-align:start;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:22px;padding:22px;display:grid;gap:10px;align-content:start;box-shadow:var(--sh)}
+.track article{flex:0 0 min(290px,84%);scroll-snap-align:start;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:12px;align-content:start}
 .track svg{width:38px;height:38px;fill:none;stroke:var(--pink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .track h3{font-size:17px}
 .track p{font-size:15px}
 .carnav{display:flex;align-items:center;gap:10px}
-.arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--s1);cursor:pointer;font-size:18px;box-shadow:var(--sh);display:grid;place-items:center}
+.arrow{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--s1);cursor:pointer;font-size:18px;box-shadow:var(--sh);display:grid;place-items:center}
 .arrow:hover{border-color:var(--pink)}
 .dots{display:flex;gap:6px;margin-left:6px}
 .dots i{width:8px;height:8px;border-radius:9px;background:var(--s3);transition:width .2s}
 .dots i.on{width:24px;background:var(--pink)}
 @media(prefers-reduced-motion:reduce){.track{scroll-behavior:auto}}
+.ex{background:var(--s2);border-radius:8px;padding:14px;display:grid;gap:10px;min-height:118px;align-content:start}
+.exrow{display:flex;justify-content:space-between;gap:10px;font-size:14px;border-top:1px solid var(--line);padding-top:8px}
+.chip.on2{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:start;max-width:1240px;margin:0 auto}
+.sample{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:0}
+.sample .who{padding-bottom:16px}
+.srow{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line);align-items:start}
+.audl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));border-top:2px solid var(--ink)}
+.audl div{padding:20px 20px 20px 0;display:grid;gap:8px;border-bottom:1px solid var(--line)}
+.audl b{font-size:19px;font-stretch:112%}
+.lband{background:var(--pink);color:#fff;padding:clamp(44px,6vw,80px) max(16px,4vw)}
+.lband div{max-width:1240px;margin:0 auto;display:grid;gap:14px;justify-items:start}
+.lband h2{font-size:clamp(28px,3.6vw,44px)}
+.lband p{font-size:18px}
+.lband .btn{background:#fff;border-color:#fff;color:var(--ink)}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}.srow{grid-template-columns:minmax(0,1fr);gap:4px}}
 .lcta{text-align:center;justify-items:center}
-.lfoot{padding:28px max(16px,4vw);border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.lfoot{padding:28px max(16px,4vw);color:var(--mute);font-size:14px}
 .lfoot div{max-width:1240px;margin:0 auto;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
 .mock{position:relative;justify-self:start;display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.85);border:1px solid rgba(240,22,138,.25);box-shadow:var(--sh);border-radius:999px;padding:6px 16px 6px 6px;backdrop-filter:blur(6px);font-size:14px}
-@media(max-width:860px){.lin{grid-template-columns:minmax(0,1fr)}.lhero::after{background:rgba(251,248,251,.82)}.lhero{padding-top:84px}}
+@media(max-width:860px){.lin{grid-template-columns:minmax(0,1fr)}.lhero{padding-top:84px}}
 footer{border-top:1px solid var(--line);padding:26px max(16px,3vw) 110px;color:var(--mute);font-size:14px}
 footer div{max-width:1240px;margin:0 auto;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
 @media(max-width:600px){.filters>.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}}
@@ -258,12 +284,12 @@ footer div{max-width:1240px;margin:0 auto;display:flex;gap:16px;flex-wrap:wrap;a
 <div id="landing" hidden></div>
 <header class="top">
   <a class="logo" href="#feed" aria-label="Oceansun">
-    <svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7ac4"/><stop offset="1" stop-color="#f0168a"/></linearGradient><clipPath id="lc"><rect width="40" height="23"/></clipPath></defs><circle cx="20" cy="22" r="14" fill="url(#lg)" clip-path="url(#lc)"/><path d="M3 27q4.25-3 8.5 0t8.5 0 8.5 0 8.5 0" fill="none" stroke="#ff2e9a" stroke-width="2.6" stroke-linecap="round"/><path d="M7 33q3.25-2.4 6.5 0t6.5 0 6.5 0 6.5 0" fill="none" stroke="#ff8fcd" stroke-width="2.2" stroke-linecap="round" opacity=".7"/></svg>
+    <svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0168a"/><stop offset="1" stop-color="#f0168a"/></linearGradient><clipPath id="lc"><rect width="40" height="23"/></clipPath></defs><circle cx="20" cy="22" r="14" fill="url(#lg)" clip-path="url(#lc)"/><path d="M3 27q4.25-3 8.5 0t8.5 0 8.5 0 8.5 0" fill="none" stroke="#ff2e9a" stroke-width="2.6" stroke-linecap="round"/><path d="M7 33q3.25-2.4 6.5 0t6.5 0 6.5 0 6.5 0" fill="none" stroke="#ff8fcd" stroke-width="2.2" stroke-linecap="round" opacity=".7"/></svg>
     <span>oceansun</span>
   </a>
   <div class="search">
     <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-    <input id="q" type="search" placeholder="Busca nombres, nombres artísticos, roles, ciudades…" autocomplete="off" aria-label="Buscar">
+    <input id="q" type="search" placeholder="Buscá nombres, nombres artísticos, roles, ciudades…" autocomplete="off" aria-label="Buscar">
     <div class="results" id="res" hidden></div>
   </div>
   <div class="meb" id="meb"></div>
@@ -453,33 +479,13 @@ const rating=id=>{const r=S.reviews.filter(x=>x.to===id);return{n:r.length,avg:r
 const followers=p=>p.fol+(isF(p.id)?1:0);
 const collabsOf=id=>S.collabs.filter(c=>c.a===id||c.b===id).map(c=>c.a===id?{c,other:c.b,role:c.rb,mine:c.ra}:{c,other:c.a,role:c.ra,mine:c.rb}).filter(x=>ppl(x.other));
 const initials=n=>n.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
-const av=(p,cls='')=>`<span class="av ${cls}" style="background:linear-gradient(135deg,hsl(${p.hue} 92% 62%),hsl(${(p.hue+48)%360} 75% 32%))" aria-hidden="true">${esc(initials(p.name))}</span>`;
+const av=(p,cls='')=>`<span class="av ${cls}" style="background:hsl(${p.hue} 52% 46%)" aria-hidden="true">${esc(initials(p.name))}</span>`;
 const nm=p=>`<a href="#profile-${p.id}"><b>${esc(p.name)}${p.ver?`<span class="ver" title="${L('Verified','Verificado')}">✓</span>`:''}</b></a>`;
 const handle=p=>p.aka&&p.aka[0]?'@'+esc(p.aka[0].replace(/\s+/g,'').toLowerCase()):'';
 const stars=n=>'★'.repeat(Math.round(n))+'☆'.repeat(5-Math.round(n));
 const fbtn=(id,sm)=>id===S.me?'':`<button type="button" class="btn ${sm?'sm':''} ${isF(id)?'on':'p'}" data-act="follow" data-id="${id}">${isF(id)?L('Following','Siguiendo'):L('Follow','Seguir')}</button>`;
 const going=e=>e.going+(S.going.includes(e.id)?1:0);
 
-function art(h,seedN,tall){
-  const s=seedN||1,g='g'+h+'x'+s;
-  const sunY=tall?150:120,sx=560-s*17%180;
-  return `<svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <defs><linearGradient id="${g}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6fb"/><stop offset=".6" stop-color="hsl(${h} 95% 93%)"/><stop offset="1" stop-color="hsl(${(h+25)%360} 95% 85%)"/></linearGradient>
-  <linearGradient id="${g}u" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd0e8"/><stop offset=".5" stop-color="#ff7ac4"/><stop offset="1" stop-color="#ff2e9a"/></linearGradient>
-  <linearGradient id="${g}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(${h} 85% 91%)"/><stop offset="1" stop-color="#fffafd"/></linearGradient>
-  <clipPath id="${g}c"><rect width="800" height="${sunY+62}"/></clipPath></defs>
-  <rect width="800" height="300" fill="url(#${g}s)"/>
-  ${[0,1,2,3,4,5,6,7,8].map(i=>`<circle cx="${(i*97+s*53)%800}" cy="${(i*37+s*29)%110+10}" r="${i%3?1.2:1.8}" fill="#ff8fcd" opacity=".35"/>`).join('')}
-  <g clip-path="url(#${g}c)"><circle cx="${sx}" cy="${sunY+60}" r="104" fill="url(#${g}u)"/>
-  ${[0,1,2,3].map(i=>`<rect x="0" y="${sunY+18+i*12}" width="800" height="${2+i*1.6}" fill="hsl(${(h+15)%360} 95% 89%)"/>`).join('')}</g>
-  <path d="M0 ${sunY+62} H800 V300 H0Z" fill="url(#${g}w)"/>
-  <rect x="${sx-90}" y="${sunY+64}" width="180" height="3" rx="1.5" fill="#f0168a" opacity=".55"/>
-  <rect x="${sx-60}" y="${sunY+76}" width="120" height="3" rx="1.5" fill="#f0168a" opacity=".38"/>
-  <rect x="${sx-35}" y="${sunY+88}" width="70" height="3" rx="1.5" fill="#f0168a" opacity=".22"/>
-  <path d="M0 ${sunY+110} q50 -14 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0" fill="none" stroke="#ff2e9a" stroke-width="2" opacity=".5"/>
-  <path d="M-50 ${sunY+132} q50 -12 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0" fill="none" stroke="#ff8fcd" stroke-width="1.5" opacity=".28"/>
-  </svg>`;
-}
 
 const IC={
   feed:'<svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>',
@@ -502,7 +508,7 @@ function chrome(view){
   $('#tabbar').innerHTML=NAV().filter(n=>n[0]!=='gigs'&&n[0]!=='network').map(([k,l])=>`<a href="${href(k)}" class="${act(k)}">${IC[k]}<span>${l}</span></a>`).join('');
   const me=ME();
   $('#meb').innerHTML=`<div class="seg lang" role="group" aria-label="${L('Language','Idioma')}"><button type="button" class="${lang==='es'?'on':''}" data-act="lang" data-id="es" aria-pressed="${lang==='es'}">ES</button><button type="button" class="${lang==='en'?'on':''}" data-act="lang" data-id="en" aria-pressed="${lang==='en'}">EN</button></div><button type="button" class="btn p sm" data-act="newevent">+ ${L('Event','Evento')}</button><a href="#profile-${me.id}" aria-label="${L('Your profile','Tu perfil')}">${av(me,'sm')}</a><button type="button" class="btn sm" data-act="logout">${L('Exit','Salir')}</button>`;
-  $('#q').placeholder=L('Search names, stage names, roles, cities…','Busca nombres, nombres artísticos, roles, ciudades…');
+  $('#q').placeholder=L('Search names, stage names, roles, cities…','Buscá nombres, nombres artísticos, roles, ciudades…');
   $('#q').setAttribute('aria-label',L('Search Oceansun','Buscar en Oceansun'));
   $('#foot').innerHTML=`<b class="pink">oceansun</b><span>${L('The network for creators and the people who build with them.','La red para creadores y las personas que construyen con ellos.')}</span><span class="sp"></span><span>${L('Sample profiles and events; your changes are kept in this browser.','Perfiles y eventos de ejemplo; tus cambios se guardan en este navegador.')}</span><button class="btn sm" data-act="reset" type="button">${L('Reset sample data','Restablecer datos de ejemplo')}</button>`;
 }
@@ -542,7 +548,7 @@ function feedItem(x){
   if(x.k==='event'){const p=ppl(d.host);if(!p)return'';
     return `<article class="card item"><div class="who">${av(p)}<span class="sp">${nm(p)}<span class="mute">${L('is hosting an event','organiza un evento')} · ${ago(d.ts)}</span></span></div>${evMini(d)}</article>`}
   if(x.k==='credit'){const p=ppl(d.by);if(!p)return'';
-    return `<article class="card item"><div class="who">${av(p)}<span class="sp">${nm(p)}<span class="mute">${L('added a credit','agregó un crédito')} · ${ago(d.ts)}</span></span></div><div class="inset credit"><span class="thumb" style="background:linear-gradient(135deg,hsl(${p.hue} 85% 55%),hsl(${(p.hue+40)%360} 90% 72%))">${esc(d.year)}</span><span style="display:grid;gap:6px"><span class="row"><b>${X(d.title)}</b><span class="chip">${esc(ctn(d.type))}</span></span><span class="mute small">${X(d.desc)}</span>${withLine(d.with.map(ppl).filter(Boolean))}</span></div></article>`}
+    return `<article class="card item"><div class="who">${av(p)}<span class="sp">${nm(p)}<span class="mute">${L('added a credit','agregó un crédito')} · ${ago(d.ts)}</span></span></div><div class="inset credit"><span class="thumb" style="background:hsl(${p.hue} 52% 46%)">${esc(d.year)}</span><span style="display:grid;gap:6px"><span class="row"><b>${X(d.title)}</b><span class="chip">${esc(ctn(d.type))}</span></span><span class="mute small">${X(d.desc)}</span>${withLine(d.with.map(ppl).filter(Boolean))}</span></div></article>`}
   if(x.k==='collab'){const a=ppl(d.a),b=ppl(d.b);if(!a||!b)return'';
     return `<article class="card item"><div class="row"><span class="stack">${av(a)}${av(b)}</span><span class="sp"><b><a href="#profile-${a.id}">${esc(a.name)}</a> ${L('is working with','trabaja con')} <a href="#profile-${b.id}">${esc(b.name)}</a></b><span class="mute small" style="display:block">${X(d.rb)} ${L('on','en')} ${X(d.project)} · ${ago(d.ts)}</span></span></div></article>`}
   if(x.k==='review'){const a=ppl(d.from),b=ppl(d.to);if(!a||!b)return'';
@@ -554,11 +560,11 @@ function vFeed(){
   const pend=S.reqs.filter(r=>r.to===S.me&&r.status==='pending').length;
   const wk=S.events.filter(e=>e.date>=t&&(pd(e.date)-pd(t))/D<=21).length;
   const items=feedItems(),recent=items.filter(i=>Date.now()-i.ts<2*D).length;
-  return `<section class="hero">${art(328,3,1)}<div><h1>${L('Good to see you','Qué bueno verte')}, ${esc(me.name.split(' ')[0])}</h1><p>${L(`Your network posted ${recent} updates in the last two days.`,`Tu red publicó ${recent} novedades en los últimos dos días.`)}</p>
-  <div class="kpis"><a class="kpi" href="#network"><b>${pend}</b><span>${L('collab requests','solicitudes de colaboración')}</span></a><a class="kpi" href="#events"><b>${wk}</b><span>${L('events in 3 weeks','eventos en 3 semanas')}</span></a><a class="kpi" href="#gigs"><b>${S.gigs.filter(g=>g.by!==S.me).length}</b><span>${L('open gigs','trabajos abiertos')}</span></a><a class="kpi" href="#profile-${me.id}"><b>${S.follow.length}</b><span>${L('following','siguiendo')}</span></a></div></div></section>
-  <section class="card compose"><div class="who">${av(me)}<b>${L('Share an update','Comparte una novedad')}</b></div><textarea id="compose" aria-label="${L('Post text','Texto de la publicación')}" placeholder="${L('New release, open slots, looking for a stylist…','Nuevo lanzamiento, cupos abiertos, busco estilista…')}" maxlength="600"></textarea><div class="row"><span class="mute small sp">${L('Posts go to everyone who follows you.','Tus publicaciones llegan a todos tus seguidores.')}</span><button type="button" class="btn" data-act="newevent">${L('Add event','Agregar evento')}</button><button type="button" class="btn p" data-act="post">${L('Post','Publicar')}</button></div></section>
+  return `<section class="greet"><div><h1>${L('Hi','Hola')}, ${esc(me.name.split(' ')[0])}</h1><p class="mute">${L(`${recent} updates from your network in the last two days.`,`${recent} novedades de tu red en los últimos dos días.`)}</p></div>
+  <div class="gstats"><a href="#network"><b>${pend}</b> ${L('requests','solicitudes')}</a><a href="#events"><b>${wk}</b> ${L('events soon','eventos pronto')}</a><a href="#gigs"><b>${S.gigs.filter(g=>g.by!==S.me).length}</b> ${L('open gigs','trabajos abiertos')}</a><a href="#messages"><b>${unread()}</b> ${L('unread','sin leer')}</a></div></section>
+  <section class="card compose"><div class="who">${av(me)}<b>${L('Post something','Contá algo')}</b></div><textarea id="compose" aria-label="${L('Post text','Texto de la publicación')}" placeholder="${L('New release, open slots, looking for a stylist…','Un lanzamiento, cupos abiertos, si buscás estilista…')}" maxlength="600"></textarea><div class="row"><span class="mute small sp">${L('Everyone who follows you sees it.','Lo ven todas las personas que te siguen.')}</span><button type="button" class="btn" data-act="newevent">${L('Add event','Agregar evento')}</button><button type="button" class="btn p" data-act="post">${L('Post','Publicar')}</button></div></section>
   <div class="row"><div class="seg"><button type="button" class="${feedScope==='following'?'on':''}" data-act="scope" data-id="following">${L('Following','Siguiendo')}</button><button type="button" class="${feedScope==='all'?'on':''}" data-act="scope" data-id="all">${L('Everyone','Todos')}</button></div><span class="mute small">${L('Posts, events, credits, new collabs and reviews','Publicaciones, eventos, créditos, colaboraciones y reseñas')}</span></div>
-  ${items.map(feedItem).join('')||`<p class="empty">${L('Follow people to fill your feed.','Sigue a personas para llenar tu inicio.')}</p>`}`;
+  ${items.map(feedItem).join('')||`<p class="empty">${L('Follow people to fill your feed.','Seguí a otras personas para llenar tu inicio.')}</p>`}`;
 }
 
 /* ---------- discover ---------- */
@@ -592,7 +598,7 @@ function vDiscover(){
   const so={relevance:(a,b)=>b.s-a.s||followers(b.p)-followers(a.p),rating:(a,b)=>rating(b.p.id).avg-rating(a.p.id).avg,followers:(a,b)=>followers(b.p)-followers(a.p),name:(a,b)=>a.p.name.localeCompare(b.p.name)};
   list.sort(so[F.sort]);
   const cnt=c=>S.people.filter(p=>p.id!==S.me&&p.cats.includes(c)).length;
-  return `<div style="display:grid;gap:8px"><h1>${F.cat?esc(cp(F.cat)):L('Find your people','Encuentra a tu gente')}</h1><p class="mute">${L('Filter the network by what people do, where they are and who is open to new work. Search matches real names and stage names.','Filtra la red por lo que hace cada persona, dónde está y quién acepta trabajos nuevos. La búsqueda encuentra nombres reales y nombres artísticos.')}</p></div>
+  return `<div style="display:grid;gap:8px"><h1>${F.cat?esc(cp(F.cat)):L('Find people','Encontrá a tu gente')}</h1><p class="mute">${L('Filter the network by what people do, where they are and who is open to new work. Search matches real names and stage names.','Filtrá por lo que hace cada persona, dónde está y si acepta trabajos nuevos. La búsqueda encuentra nombres reales y artísticos.')}</p></div>
   <section class="card filters">
    <div class="chips"><button type="button" class="chip ${!F.cat?'on':''}" data-act="cat" data-id="">${L('All','Todos')} · ${S.people.length-1}</button>${CATS.map(c=>`<button type="button" class="chip ${F.cat===c?'on':''}" data-act="cat" data-id="${esc(c)}">${esc(cn(c))} · ${cnt(c)}</button>`).join('')}</div>
    <div class="fgrid">
@@ -603,13 +609,13 @@ function vDiscover(){
    </div>
    <div class="row"><label class="check"><input id="fopen" type="checkbox" ${F.open?'checked':''}> ${L('Open to collaborate only','Solo abiertos a colaborar')}</label><span class="sp"></span><span class="mute small">${list.length} ${list.length===1?L('person','persona'):L('people','personas')}</span><button type="button" class="btn sm" data-act="clearf">${L('Clear filters','Limpiar filtros')}</button></div>
   </section>
-  ${list.length?`<div class="grid">${list.map(x=>pcard(x.p)).join('')}</div>`:`<p class="empty">${L('No one matches these filters yet. Try another city or category.','Nadie coincide con estos filtros. Prueba otra ciudad o categoría.')}</p>`}`;
+  ${list.length?`<div class="grid">${list.map(x=>pcard(x.p)).join('')}</div>`:`<p class="empty">${L('No one matches these filters yet. Try another city or category.','Nadie coincide con estos filtros. Probá con otra ciudad o categoría.')}</p>`}`;
 }
 
 /* ---------- profile ---------- */
 function creditRow(c){
   const p=ppl(c.by);
-  return `<div class="inset credit"><span class="thumb" style="background:linear-gradient(135deg,hsl(${p.hue} 85% 55%),hsl(${(p.hue+40)%360} 90% 72%))">${esc(c.year)}</span><span style="display:grid;gap:6px"><span class="row"><b>${X(c.title)}</b><span class="chip">${esc(ctn(c.type))}</span>${c.by===S.me?`<button type="button" class="ghost" data-act="delcredit" data-id="${c.id}">${L('Remove','Quitar')}</button>`:''}</span><span class="mute small">${X(c.desc)}</span>${c.link?`<a class="pink small" href="${esc(/^https?:\/\//.test(c.link)?c.link:'https://'+c.link)}" target="_blank" rel="noopener">${esc(c.link)}</a>`:''}${withLine(c.with.map(ppl).filter(Boolean))}</span></div>`;
+  return `<div class="inset credit"><span class="thumb" style="background:hsl(${p.hue} 52% 46%)">${esc(c.year)}</span><span style="display:grid;gap:6px"><span class="row"><b>${X(c.title)}</b><span class="chip">${esc(ctn(c.type))}</span>${c.by===S.me?`<button type="button" class="ghost" data-act="delcredit" data-id="${c.id}">${L('Remove','Quitar')}</button>`:''}</span><span class="mute small">${X(c.desc)}</span>${c.link?`<a class="pink small" href="${esc(/^https?:\/\//.test(c.link)?c.link:'https://'+c.link)}" target="_blank" rel="noopener">${esc(c.link)}</a>`:''}${withLine(c.with.map(ppl).filter(Boolean))}</span></div>`;
 }
 function vProfile(id){
   const p=ppl(id);if(!p)return `<p class="empty">${L('This profile does not exist.','Este perfil no existe.')}</p>`;
@@ -623,18 +629,18 @@ function vProfile(id){
   let body='';
   if(ptab==='overview'){
     body=`<section class="card"><h3>${L('About','Acerca de')}</h3><p>${X(p.bio)}</p><div class="chips" style="margin-top:12px">${p.skills.map(s=>`<span class="chip">${X(s)}</span>`).join('')}</div></section>
-    <section class="card"><div class="row" style="margin-bottom:18px"><h3 class="sp">${L('Works with','Trabaja con')}</h3><button type="button" class="ghost" data-act="ptab" data-id="network">${L('See all','Ver todo')}</button></div><div class="lineup">${cl.slice(0,6).map(collabCard).join('')||`<p class="mute">${L('No collaborators yet.','Aún no hay colaboradores.')}</p>`}</div></section>
-    <section class="card"><div class="row" style="margin-bottom:18px"><h3 class="sp">${L('Latest credits','Últimos créditos')}</h3>${addCreditBtn}</div><div class="list">${cr.slice(0,3).map(creditRow).join('')||`<p class="mute">${L('No credits yet.','Aún no hay créditos.')}</p>`}</div></section>`;
+    <section class="card"><div class="row" style="margin-bottom:18px"><h3 class="sp">${L('Works with','Trabaja con')}</h3><button type="button" class="ghost" data-act="ptab" data-id="network">${L('See all','Ver todo')}</button></div><div class="lineup">${cl.slice(0,6).map(collabCard).join('')||`<p class="mute">${L('No collaborators yet.','Todavía no hay colaboradores.')}</p>`}</div></section>
+    <section class="card"><div class="row" style="margin-bottom:18px"><h3 class="sp">${L('Latest credits','Últimos créditos')}</h3>${addCreditBtn}</div><div class="list">${cr.slice(0,3).map(creditRow).join('')||`<p class="mute">${L('No credits yet.','Todavía no hay créditos.')}</p>`}</div></section>`;
   }
-  if(ptab==='credits')body=`<section class="card"><div class="row" style="margin-bottom:18px"><h3 class="sp">${mine?L('What you have made','Lo que has hecho'):L(`What ${first} has made`,`Lo que ha hecho ${first}`)}</h3>${addCreditBtn}</div><div class="list">${cr.map(creditRow).join('')||`<p class="empty">${L('No credits yet.','Aún no hay créditos.')}</p>`}</div></section>`;
-  if(ptab==='network')body=`<section class="card"><div class="row" style="margin-bottom:18px"><h3 class="sp">${L('Works with','Trabaja con')}</h3>${mine?`<button type="button" class="btn sm p" data-act="addcollab">${L('Add collaborator','Agregar colaborador')}</button>`:''}</div><div class="list">${cl.map(x=>{const o=ppl(x.other);return`<div class="inset"><div class="who">${av(o)}<span class="sp">${nm(o)}<span class="mute">${X(x.role)} · ${X(x.c.project)} · ${esc(x.c.year)}</span></span>${x.c.ok?`<span class="chip hot">${L('Confirmed','Confirmado')}</span>`:`<span class="chip">${L('Awaiting confirmation','Pendiente de confirmar')}</span>`}${mine?`<button type="button" class="ghost" data-act="delcollab" data-id="${x.c.id}">${L('Remove','Quitar')}</button>`:''}</div></div>`}).join('')||`<p class="empty">${L('No collaborators yet.','Aún no hay colaboradores.')}</p>`}</div></section>`;
+  if(ptab==='credits')body=`<section class="card"><div class="row" style="margin-bottom:18px"><h3 class="sp">${mine?L('What you have made','Lo que hiciste'):L(`What ${first} has made`,`Lo que ha hecho ${first}`)}</h3>${addCreditBtn}</div><div class="list">${cr.map(creditRow).join('')||`<p class="empty">${L('No credits yet.','Todavía no hay créditos.')}</p>`}</div></section>`;
+  if(ptab==='network')body=`<section class="card"><div class="row" style="margin-bottom:18px"><h3 class="sp">${L('Works with','Trabaja con')}</h3>${mine?`<button type="button" class="btn sm p" data-act="addcollab">${L('Add collaborator','Agregar colaborador')}</button>`:''}</div><div class="list">${cl.map(x=>{const o=ppl(x.other);return`<div class="inset"><div class="who">${av(o)}<span class="sp">${nm(o)}<span class="mute">${X(x.role)} · ${X(x.c.project)} · ${esc(x.c.year)}</span></span>${x.c.ok?`<span class="chip hot">${L('Confirmed','Confirmado')}</span>`:`<span class="chip">${L('Awaiting confirmation','Pendiente de confirmar')}</span>`}${mine?`<button type="button" class="ghost" data-act="delcollab" data-id="${x.c.id}">${L('Remove','Quitar')}</button>`:''}</div></div>`}).join('')||`<p class="empty">${L('No collaborators yet.','Todavía no hay colaboradores.')}</p>`}</div></section>`;
   if(ptab==='reviews'){
     const dist=[5,4,3,2,1].map(s=>[s,rv.filter(x=>x.stars===s).length]);
-    body=`<section class="card"><div class="row" style="align-items:flex-start;gap:28px"><div><div style="font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:46px;line-height:1">${r.n?r.avg.toFixed(1):'–'}</div><div class="stars">${stars(r.avg)}</div><div class="mute small">${L(`${r.n} reviews from collaborators`,`${r.n} reseñas de colaboradores`)}</div></div><div class="sp" style="display:grid;gap:6px;min-width:200px">${dist.map(([s,c])=>`<div class="rbar"><span>${s}★</span><i><b style="width:${r.n?c/r.n*100:0}%"></b></i><span>${c}</span></div>`).join('')}</div></div>${mine?'':`<div class="row" style="margin-top:14px"><button type="button" class="btn p" data-act="review" data-id="${id}">${L('Write a review','Escribir reseña')}</button><span class="mute small">${L('Only people who have worked together should review.','Solo deberían reseñar quienes han trabajado juntos.')}</span></div>`}</section>
-    <div class="list">${rv.map(x=>{const f=ppl(x.from);if(!f)return'';return`<article class="card item"><div class="who">${av(f)}<span class="sp">${nm(f)}<span class="mute">${X(x.project)} · ${ago(x.ts)}</span></span><span class="stars">${stars(x.stars)}</span></div><p>${X(x.text)}</p>${x.from===S.me?`<div class="acts"><button type="button" class="ghost" data-act="delreview" data-id="${x.id}">${L('Delete my review','Eliminar mi reseña')}</button></div>`:''}</article>`}).join('')||`<p class="empty">${L('No reviews yet.','Aún no hay reseñas.')}</p>`}</div>`;
+    body=`<section class="card"><div class="row" style="align-items:flex-start;gap:28px"><div><div style="font-family:Archivo,system-ui,sans-serif;font-weight:800;font-size:46px;line-height:1">${r.n?r.avg.toFixed(1):'–'}</div><div class="stars">${stars(r.avg)}</div><div class="mute small">${L(`${r.n} reviews from collaborators`,`${r.n} reseñas de colaboradores`)}</div></div><div class="sp" style="display:grid;gap:6px;min-width:200px">${dist.map(([s,c])=>`<div class="rbar"><span>${s}★</span><i><b style="width:${r.n?c/r.n*100:0}%"></b></i><span>${c}</span></div>`).join('')}</div></div>${mine?'':`<div class="row" style="margin-top:14px"><button type="button" class="btn p" data-act="review" data-id="${id}">${L('Write a review','Escribir reseña')}</button><span class="mute small">${L('Only people who have worked together should review.','Solo deberían reseñar quienes trabajaron juntos.')}</span></div>`}</section>
+    <div class="list">${rv.map(x=>{const f=ppl(x.from);if(!f)return'';return`<article class="card item"><div class="who">${av(f)}<span class="sp">${nm(f)}<span class="mute">${X(x.project)} · ${ago(x.ts)}</span></span><span class="stars">${stars(x.stars)}</span></div><p>${X(x.text)}</p>${x.from===S.me?`<div class="acts"><button type="button" class="ghost" data-act="delreview" data-id="${x.id}">${L('Delete my review','Eliminar mi reseña')}</button></div>`:''}</article>`}).join('')||`<p class="empty">${L('No reviews yet.','Todavía no hay reseñas.')}</p>`}</div>`;
   }
-  if(ptab==='events')body=`<div class="list">${mine?`<div class="row"><span class="sp"></span><button type="button" class="btn p" data-act="newevent">${L('Publish an event','Publicar un evento')}</button></div>`:''}${evs.map(e=>`<article class="card">${evMini(e)}<p class="mute small" style="margin-top:8px">${e.host===id?L('Hosting','Organiza'):L('In the lineup as','En el cartel como')+' '+X(e.lineup.find(l=>l.p===id).role)}${e.date<todayStr()?' · '+L('Past event','Evento pasado'):''}</p></article>`).join('')||`<p class="empty">${L('No events yet.','Aún no hay eventos.')}</p>`}</div>`;
-  return `<div><div class="cover">${art(p.hue,p.id.length+p.name.length)}</div>
+  if(ptab==='events')body=`<div class="list">${mine?`<div class="row"><span class="sp"></span><button type="button" class="btn p" data-act="newevent">${L('Publish an event','Publicar un evento')}</button></div>`:''}${evs.map(e=>`<article class="card">${evMini(e)}<p class="mute small" style="margin-top:8px">${e.host===id?L('Hosting','Organiza'):L('In the lineup as','En el cartel como')+' '+X(e.lineup.find(l=>l.p===id).role)}${e.date<todayStr()?' · '+L('Past event','Evento pasado'):''}</p></article>`).join('')||`<p class="empty">${L('No events yet.','Todavía no hay eventos.')}</p>`}</div>`;
+  return `<div><div class="cover" style="background:hsl(${p.hue} 60% 90%)"></div>
   <section class="phead">
    <div class="row" style="align-items:flex-end">${av(p,'lg')}<span class="sp"></span>${mine?`<button type="button" class="btn" data-act="editme">${L('Edit profile','Editar perfil')}</button><button type="button" class="btn p" data-act="addcredit">${L('Add credit','Agregar crédito')}</button>`:`${fbtn(id)}<a class="btn" href="#messages-${id}">${L('Message','Mensaje')}</a><button type="button" class="btn" data-act="collab" data-id="${id}">${L('Request collab','Proponer colaboración')}</button><button type="button" class="btn" data-act="review" data-id="${id}">${L('Review','Reseñar')}</button>`}</div>
    <div style="display:grid;gap:6px"><h2>${esc(p.name)}${p.ver?`<span class="ver" title="${L('Verified','Verificado')}">✓</span>`:''}</h2>${p.aka.length?`<p class="mute">${L('Also known as','También conocido como')} ${p.aka.map(a=>`<b class="pink">${esc(a)}</b>`).join(', ')}</p>`:''}<p>${esc(p.cats.map(cn).join(' · '))} · <span class="mute">${esc(p.city)}</span></p></div>
@@ -658,14 +664,14 @@ function vEvents(){
   return `<div class="row"><div style="display:grid;gap:8px" class="sp"><h1>${L('Events','Eventos')}</h1><p class="mute">${L('Listening parties, showcases, workshops and meetups hosted by people in the network.','Fiestas de escucha, showcases, talleres y encuentros organizados por personas de la red.')}</p></div><button type="button" class="btn p" data-act="newevent">${L('Publish an event','Publicar un evento')}</button></div>
   <div class="row"><div class="seg">${[['upcoming',L('Upcoming','Próximos')],['going',L('Mine & going','Míos y asistiré')],['past',L('Past','Pasados')]].map(([k,lb])=>`<button type="button" class="${etab===k?'on':''}" data-act="etab" data-id="${k}">${lb}</button>`).join('')}</div>
   <span class="sp"></span><select id="ecity" style="width:auto" aria-label="${L('City','Ciudad')}"><option value="">${L('All cities','Todas las ciudades')}</option>${cities.map(c=>`<option value="${esc(c)}" ${ec===c?'selected':''}>${esc(c)}</option>`).join('')}</select><select id="etype" style="width:auto" aria-label="${L('Event type','Tipo de evento')}"><option value="">${L('All types','Todos los tipos')}</option>${ETYPES.map(c=>`<option value="${esc(c)}" ${et===c?'selected':''}>${esc(etn(c))}</option>`).join('')}</select></div>
-  <div class="list">${l.map(e=>{const h=ppl(e.host);return`<article class="card" style="display:grid;gap:10px">${evMini(e)}<div class="row small mute">${h?av(h,'sm')+' '+L('Hosted by','Organiza')+' '+`<a class="pink" href="#profile-${h.id}">${esc(h.name)}</a>`:''}<span class="sp"></span>${e.tags.map(x=>`<span class="chip">${X(x)}</span>`).join('')}</div></article>`}).join('')||`<p class="empty">${L('No events here yet. Publish the first one.','Aún no hay eventos aquí. Publica el primero.')}</p>`}</div>`;
+  <div class="list">${l.map(e=>{const h=ppl(e.host);return`<article class="card" style="display:grid;gap:10px">${evMini(e)}<div class="row small mute">${h?av(h,'sm')+' '+L('Hosted by','Organiza')+' '+`<a class="pink" href="#profile-${h.id}">${esc(h.name)}</a>`:''}<span class="sp"></span>${e.tags.map(x=>`<span class="chip">${X(x)}</span>`).join('')}</div></article>`}).join('')||`<p class="empty">${L('No events here yet. Publish the first one.','Todavía no hay eventos acá. Publicá el primero.')}</p>`}</div>`;
 }
 function vEvent(id){
   const e=S.events.find(x=>x.id===id);if(!e)return `<p class="empty">${L('This event was removed.','Este evento fue eliminado.')}</p>`;
   const h=ppl(e.host),g=going(e),past=e.date<todayStr(),mine=e.host===S.me,me=S.going.includes(e.id);
   const pct=Math.min(100,g/Math.max(1,e.cap)*100);
   return `<a class="ghost" href="#events">← ${L('All events','Todos los eventos')}</a>
-  <section class="ehero">${art(h?h.hue:330,tx(e.title).length,1)}<div><div class="chips"><span class="chip hot">${esc(etn(e.type))}</span>${past?`<span class="chip">${L('Past event','Evento pasado')}</span>`:''}</div><h1>${X(e.title)}</h1><p style="color:var(--ink)">${fmtD(e.date)} · ${fmtT(e.start)}${e.end?'–'+fmtT(e.end):''} · ${esc(e.venue)}, ${esc(e.city)}</p>
+  <section class="ticket"><div class="stub"><small>${esc(mon(e.date))}</small><b>${pd(e.date).getDate()}</b><span>${esc(pd(e.date).toLocaleDateString(loc(),{weekday:'long'}))}</span></div><div class="tmain"><div class="chips"><span class="chip hot">${esc(etn(e.type))}</span>${past?`<span class="chip">${L('Past event','Evento pasado')}</span>`:''}</div><h1 style="font-size:clamp(28px,3.6vw,40px)">${X(e.title)}</h1><p class="mute">${fmtD(e.date)} · ${fmtT(e.start)}${e.end?'–'+fmtT(e.end):''} · ${esc(e.venue)}, ${esc(e.city)}</p>
   <div class="row">${past?'':`<button type="button" class="btn ${me?'on':'p'}" data-act="rsvp" data-id="${e.id}">${me?L('You’re going','Vas a ir'):L('RSVP','Confirmar asistencia')+' · '+money(e.price)}</button>`}<button type="button" class="btn" data-act="copyev" data-id="${e.id}">${L('Copy details','Copiar detalles')}</button>${mine?`<button type="button" class="btn" data-act="editevent" data-id="${e.id}">${L('Edit','Editar')}</button><button type="button" class="btn" data-act="delevent" data-id="${e.id}">${L('Delete','Eliminar')}</button>`:''}</div></div></section>
   <section class="facts">
    <div class="fact"><span>${L('Date','Fecha')}</span><b>${fmtD(e.date)}</b></div>
@@ -685,7 +691,7 @@ function vGigs(){
   const l=S.gigs.filter(g=>!gcat||g.cat===gcat).sort((a,b)=>b.ts-a.ts);
   return `<div class="row"><div style="display:grid;gap:8px" class="sp"><h1>${L('Gigs','Trabajos')}</h1><p class="mute">${L('Paid work posted by creators, labels, venues and managers.','Trabajos pagados publicados por creadores, sellos, locales y mánagers.')}</p></div><button type="button" class="btn p" data-act="newgig">${L('Post a gig','Publicar trabajo')}</button></div>
   <div class="chips"><button type="button" class="chip ${!gcat?'on':''}" data-act="gcat" data-id="">${L('All','Todos')}</button>${[...new Set(S.gigs.map(g=>g.cat))].map(c=>`<button type="button" class="chip ${gcat===c?'on':''}" data-act="gcat" data-id="${esc(c)}">${esc(cn(c))}</button>`).join('')}</div>
-  <div class="list">${l.map(g=>{const p=ppl(g.by);if(!p)return'';const ap=S.applied.includes(g.id);return`<article class="card item"><div class="who">${av(p)}<span class="sp">${nm(p)}<span class="mute">${ago(g.ts)}</span></span><span class="chip hot">${esc(cn(g.cat))}</span></div><h3 style="font-size:19px">${X(g.title)}</h3><p class="mute">${X(g.desc)}</p><div class="facts"><div class="fact"><span>${L('Budget','Presupuesto')}</span><b>${X(g.budget)}</b></div><div class="fact"><span>${L('Where','Dónde')}</span><b>${X(g.city)}</b></div><div class="fact"><span>${L('Apply by','Postula antes del')}</span><b>${g.due?fmtD(g.due):L('Open','Abierto')}</b></div></div><div class="row">${g.by===S.me?`<button type="button" class="btn" data-act="delgig" data-id="${g.id}">${L('Close gig','Cerrar trabajo')}</button>`:`<button type="button" class="btn ${ap?'on':'p'}" data-act="apply" data-id="${g.id}">${ap?L('Applied','Postulado'):L('Apply with my profile','Postular con mi perfil')}</button>`}</div></article>`}).join('')||`<p class="empty">${L('No gigs in this category.','No hay trabajos en esta categoría.')}</p>`}</div>`;
+  <div class="list">${l.map(g=>{const p=ppl(g.by);if(!p)return'';const ap=S.applied.includes(g.id);return`<article class="card item"><div class="who">${av(p)}<span class="sp">${nm(p)}<span class="mute">${ago(g.ts)}</span></span><span class="chip hot">${esc(cn(g.cat))}</span></div><h3 style="font-size:19px">${X(g.title)}</h3><p class="mute">${X(g.desc)}</p><div class="facts"><div class="fact"><span>${L('Budget','Presupuesto')}</span><b>${X(g.budget)}</b></div><div class="fact"><span>${L('Where','Dónde')}</span><b>${X(g.city)}</b></div><div class="fact"><span>${L('Apply by','Postulate antes del')}</span><b>${g.due?fmtD(g.due):L('Open','Abierto')}</b></div></div><div class="row">${g.by===S.me?`<button type="button" class="btn" data-act="delgig" data-id="${g.id}">${L('Close gig','Cerrar trabajo')}</button>`:`<button type="button" class="btn ${ap?'on':'p'}" data-act="apply" data-id="${g.id}">${ap?L('Applied','Postulado'):L('Apply with my profile','Postular con mi perfil')}</button>`}</div></article>`}).join('')||`<p class="empty">${L('No gigs in this category.','No hay trabajos en esta categoría.')}</p>`}</div>`;
 }
 
 /* ---------- network ---------- */
@@ -693,10 +699,10 @@ function vNetwork(){
   const inc=S.reqs.filter(r=>r.to===S.me),out=S.reqs.filter(r=>r.from===S.me);
   const fl=S.follow.map(ppl).filter(Boolean);
   const st={pending:L('Pending','Pendiente'),accepted:L('Accepted','Aceptada'),declined:L('Declined','Rechazada')};
-  const rq=(r,dir)=>{const p=ppl(dir==='in'?r.from:r.to);if(!p)return'';const msg=r.gid?L('Applied to “','Postulé a “')+tx((S.gigs.find(g=>g.id===r.gid)||{title:''}).title)+L('” with my Oceansun profile.','” con mi perfil de Oceansun.'):tx(r.msg);return`<article class="card item"><div class="who">${av(p)}<span class="sp">${nm(p)}<span class="mute">${dir==='in'?L('wants to work with you as','quiere trabajar contigo como'):L('you asked for','solicitaste')} ${esc(cn(r.kind))} · ${ago(r.ts)}</span></span><span class="chip ${r.status==='accepted'?'hot':''}">${st[r.status]}</span></div><p class="txt">${esc(msg)}</p><div class="row">${dir==='in'&&r.status==='pending'?`<button type="button" class="btn p sm" data-act="accept" data-id="${r.id}">${L('Accept and add to Works with','Aceptar y agregar a Trabaja con')}</button><button type="button" class="btn sm" data-act="decline" data-id="${r.id}">${L('Decline','Rechazar')}</button>`:''}<a class="btn sm" href="#messages-${p.id}">${L('Message','Mensaje')}</a></div></article>`};
+  const rq=(r,dir)=>{const p=ppl(dir==='in'?r.from:r.to);if(!p)return'';const msg=r.gid?L('Applied to “','Postulé a “')+tx((S.gigs.find(g=>g.id===r.gid)||{title:''}).title)+L('” with my Oceansun profile.','” con mi perfil de Oceansun.'):tx(r.msg);return`<article class="card item"><div class="who">${av(p)}<span class="sp">${nm(p)}<span class="mute">${dir==='in'?L('wants to work with you as','quiere trabajar con vos como'):L('you asked for','solicitaste')} ${esc(cn(r.kind))} · ${ago(r.ts)}</span></span><span class="chip ${r.status==='accepted'?'hot':''}">${st[r.status]}</span></div><p class="txt">${esc(msg)}</p><div class="row">${dir==='in'&&r.status==='pending'?`<button type="button" class="btn p sm" data-act="accept" data-id="${r.id}">${L('Accept and add to Works with','Aceptar y agregar a Trabaja con')}</button><button type="button" class="btn sm" data-act="decline" data-id="${r.id}">${L('Decline','Rechazar')}</button>`:''}<a class="btn sm" href="#messages-${p.id}">${L('Message','Mensaje')}</a></div></article>`};
   return `<div style="display:grid;gap:8px"><h1>${L('Your network','Tu red')}</h1><p class="mute">${L('Collab requests, people you follow and who you work with.','Solicitudes de colaboración, personas que sigues y con quién trabajas.')}</p></div>
-  <h3>${L('Requests for you','Solicitudes para ti')}</h3><div class="list">${inc.map(r=>rq(r,'in')).join('')||`<p class="empty">${L('No requests right now.','No hay solicitudes por ahora.')}</p>`}</div>
-  <h3>${L('Requests you sent','Solicitudes enviadas')}</h3><div class="list">${out.map(r=>rq(r,'out')).join('')||`<p class="empty">${L('Send a collab request from anyone’s profile.','Envía una solicitud de colaboración desde cualquier perfil.')}</p>`}</div>
+  <h3>${L('Requests for you','Solicitudes para vos')}</h3><div class="list">${inc.map(r=>rq(r,'in')).join('')||`<p class="empty">${L('No requests right now.','No hay solicitudes por ahora.')}</p>`}</div>
+  <h3>${L('Requests you sent','Solicitudes enviadas')}</h3><div class="list">${out.map(r=>rq(r,'out')).join('')||`<p class="empty">${L('Send a collab request from anyone’s profile.','Mandá una solicitud desde cualquier perfil.')}</p>`}</div>
   <h3>${L('Following','Siguiendo')} · ${fl.length}</h3><div class="grid">${fl.map(pcard).join('')}</div>`;
 }
 
@@ -711,17 +717,17 @@ function vMessages(sel){
   if(cur&&cur.unread){cur.unread=0;save()}
   const list=S.threads.filter(t=>ppl(t.with)&&t.msgs.length).sort((a,b)=>lastMsg(b).ts-lastMsg(a).ts);
   const items=(sel&&!cur?[{with:sel,msgs:[],unread:0,fresh:1}]:[]).concat(list);
-  const li=t=>{const p=ppl(t.with),l=lastMsg(t);return`<a class="mitem ${t.with===sel?'on':''} ${t.unread?'unr':''}" href="#messages-${p.id}" data-name="${esc((p.name+' '+p.aka.join(' ')).toLowerCase())}">${av(p)}<span class="sp" style="min-width:0"><span class="row" style="gap:8px;flex-wrap:nowrap"><b class="sp" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.name)}</b><span class="mute small">${l?ago(l.ts):''}</span></span><span class="prev">${t.fresh?L('New conversation','Nueva conversación'):(l.from===S.me?L('You: ','Tú: '):'')+X(l.text)}</span></span>${t.unread?`<span class="un">${t.unread}</span>`:''}</a>`};
+  const li=t=>{const p=ppl(t.with),l=lastMsg(t);return`<a class="mitem ${t.with===sel?'on':''} ${t.unread?'unr':''}" href="#messages-${p.id}" data-name="${esc((p.name+' '+p.aka.join(' ')).toLowerCase())}">${av(p)}<span class="sp" style="min-width:0"><span class="row" style="gap:8px;flex-wrap:nowrap"><b class="sp" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.name)}</b><span class="mute small">${l?ago(l.ts):''}</span></span><span class="prev">${t.fresh?L('New conversation','Nueva conversación'):(l.from===S.me?L('You: ','Vos: '):'')+X(l.text)}</span></span>${t.unread?`<span class="un">${t.unread}</span>`:''}</a>`};
   let thread;
   if(sel){
     const p=ppl(sel),msgs=cur?cur.msgs:[];let lastDay='';
     const body=msgs.map(m=>{const dl=dayLabel(m.ts);const sep=dl!==lastDay?`<span class="dsep">${esc(dl)}</span>`:'';lastDay=dl;return sep+`<div class="bub ${m.from===S.me?'me':''}">${X(m.text)}<small>${tm(m.ts)}</small></div>`}).join('');
     thread=`<div class="thead"><a class="btn sm mback" href="#messages" aria-label="${L('Back to conversations','Volver a conversaciones')}">←</a>${av(p)}<span class="sp" style="min-width:0">${nm(p)}<span class="mute small tsub">${esc(p.cats.map(cn).join(' · '))} · ${esc(p.city)}</span></span><a class="btn sm tprof" href="#profile-${p.id}">${L('View profile','Ver perfil')}</a></div>
-    <div class="tbody" id="tbody">${body||`<div class="mempty">${av(p,'lg')}<b style="color:var(--ink)">${esc(p.name)}</b><span>${L('Say hi and tell them about your project.','Salúdalo y cuéntale de tu proyecto.')}</span></div>`}</div>
-    <form class="tfoot" id="mform"><textarea id="mtext" rows="1" maxlength="1000" aria-label="${L('Message','Mensaje')}" placeholder="${L('Write a message…','Escribe un mensaje…')}"></textarea><button class="btn p" type="submit">${L('Send','Enviar')}</button></form>`;
-  }else thread=`<div class="mempty">${IC.messages.replace('<svg','<svg style="width:56px;height:56px;stroke:var(--pink);fill:none;stroke-width:1.5"')}<h3 style="color:var(--ink)">${L('Your messages','Tus mensajes')}</h3><span>${L('Pick a conversation or start a new one with anyone in the network.','Elige una conversación o empieza una nueva con cualquier persona de la red.')}</span><button type="button" class="btn p" data-act="newmsg">${L('New message','Nuevo mensaje')}</button></div>`;
-  return `<div class="row mtop ${sel?'hassel':''}"><div class="sp" style="display:grid;gap:8px"><h1>${L('Messages','Mensajes')}</h1><p class="mute">${L('Talk directly with creators, producers and managers.','Habla directo con creadores, productores y mánagers.')}</p></div><button type="button" class="btn p" data-act="newmsg">${L('New message','Nuevo mensaje')}</button></div>
-  <div class="msgs ${sel?'sel':''}"><aside class="card mlist"><div class="mhead"><b>${L('Conversations','Conversaciones')}</b><input id="mq" type="search" placeholder="${L('Search conversations','Buscar conversaciones')}" aria-label="${L('Search conversations','Buscar conversaciones')}"></div><div class="mitems">${items.map(li).join('')||`<p class="mute small" style="padding:12px">${L('No conversations yet.','Aún no hay conversaciones.')}</p>`}</div></aside><section class="card mthread">${thread}</section></div>`;
+    <div class="tbody" id="tbody">${body||`<div class="mempty">${av(p,'lg')}<b style="color:var(--ink)">${esc(p.name)}</b><span>${L('Say hi and tell them about your project.','Saludalo y contale de tu proyecto.')}</span></div>`}</div>
+    <form class="tfoot" id="mform"><textarea id="mtext" rows="1" maxlength="1000" aria-label="${L('Message','Mensaje')}" placeholder="${L('Write a message…','Escribí un mensaje…')}"></textarea><button class="btn p" type="submit">${L('Send','Enviar')}</button></form>`;
+  }else thread=`<div class="mempty">${IC.messages.replace('<svg','<svg style="width:56px;height:56px;stroke:var(--pink);fill:none;stroke-width:1.5"')}<h3 style="color:var(--ink)">${L('Your messages','Tus mensajes')}</h3><span>${L('Pick a conversation or start a new one with anyone in the network.','Elegí una conversación o empezá una nueva con cualquier persona de la red.')}</span><button type="button" class="btn p" data-act="newmsg">${L('New message','Nuevo mensaje')}</button></div>`;
+  return `<div class="row mtop ${sel?'hassel':''}"><div class="sp" style="display:grid;gap:8px"><h1>${L('Messages','Mensajes')}</h1><p class="mute">${L('Conversations with people in your network.','Conversaciones con la gente de tu red.')}</p></div><button type="button" class="btn p" data-act="newmsg">${L('New message','Nuevo mensaje')}</button></div>
+  <div class="msgs ${sel?'sel':''}"><aside class="card mlist"><div class="mhead"><b>${L('Conversations','Conversaciones')}</b><input id="mq" type="search" placeholder="${L('Search conversations','Buscar conversaciones')}" aria-label="${L('Search conversations','Buscar conversaciones')}"></div><div class="mitems">${items.map(li).join('')||`<p class="mute small" style="padding:12px">${L('No conversations yet.','Todavía no hay conversaciones.')}</p>`}</div></aside><section class="card mthread">${thread}</section></div>`;
 }
 function sendMsg(){
   const ta=$('#mtext'),txt=ta?ta.value.trim():'';const sel=(location.hash.match(/^#messages-(.+)$/)||[])[1];
@@ -740,79 +746,72 @@ const SKEY='oceansun-session';
 let entered=false;
 try{entered=localStorage.getItem(SKEY)==='guest'}catch(e){}
 const langSeg=()=>`<div class="seg lang" role="group" aria-label="${L('Language','Idioma')}"><button type="button" class="${lang==='es'?'on':''}" data-act="lang" data-id="es" aria-pressed="${lang==='es'}">ES</button><button type="button" class="${lang==='en'?'on':''}" data-act="lang" data-id="en" aria-pressed="${lang==='en'}">EN</button></div>`;
-const LI={
-  profile:'<svg viewBox="0 0 40 40"><rect x="5" y="6" width="30" height="28" rx="6"/><circle cx="15" cy="17" r="4"/><path d="M9 28c1.2-3.4 3.4-5 6-5s4.8 1.6 6 5M24 15h7M24 21h5"/></svg>',
-  link:'<svg viewBox="0 0 40 40"><circle cx="11" cy="20" r="5"/><circle cx="29" cy="11" r="5"/><circle cx="29" cy="29" r="5"/><path d="m15.5 17.6 9-4.4M15.5 22.4l9 4.4"/></svg>',
-  star:'<svg viewBox="0 0 40 40"><path d="m20 6 4.2 8.6 9.5 1.4-6.9 6.7 1.6 9.4L20 27.7l-8.4 4.4 1.6-9.4-6.9-6.7 9.5-1.4z"/></svg>',
-  feed:'<svg viewBox="0 0 40 40"><rect x="7" y="6" width="26" height="9" rx="3"/><rect x="7" y="19" width="26" height="15" rx="3"/><path d="M12 25h16M12 29h10"/></svg>',
-  filter:'<svg viewBox="0 0 40 40"><path d="M7 9h26l-10 12v9l-6 3V21z"/></svg>',
-  cal:'<svg viewBox="0 0 40 40"><rect x="6" y="9" width="28" height="25" rx="5"/><path d="M6 17h28M13 5v7M27 5v7M13 24h4M21 24h6M13 29h4"/></svg>'
-};
+let carMove=()=>{};
 function vLanding(){
+  const P=id=>ppl(id)||{name:id,hue:320,aka:[],cats:['Creator'],city:''};
+  const dex=P('dex'),luna=P('luna'),bea=P('bea'),isla=P('isla');
   const feats=[
-    [LI.profile,L('A profile that shows your work','Un perfil que muestra tu trabajo'),L('Your real name and the names people know you by, what you do, your credits and links. Your work speaks first.','Tu nombre real y los nombres con los que te conocen, lo que haces, tus créditos y enlaces. Primero habla tu trabajo.')],
-    [LI.link,L('Who you work with, confirmed','Con quién trabajas, confirmado'),L('Link the producers, managers and designers on each project. Both sides confirm, so the network stays honest.','Vincula a los productores, mánagers y diseñadores de cada proyecto. Ambos lo confirman, así la red es real.')],
-    [LI.star,L('Reviews from real collaborators','Reseñas de colaboradores reales'),L('Ratings come from people who worked with you on a named project, not from strangers.','Las calificaciones vienen de quienes trabajaron contigo en un proyecto concreto, no de desconocidos.')],
-    [LI.feed,L('A feed of the people you follow','Un inicio con quienes sigues'),L('New releases, events, credits and collaborations from your network, in one place.','Lanzamientos, eventos, créditos y colaboraciones de tu red, en un solo lugar.')],
-    [LI.filter,L('Find people by category','Encuentra gente por categoría'),L('Filter by design, producer, music producer, manager and more. Search by real name or stage name.','Filtra por diseño, productor, productor musical, mánager y más. Busca por nombre real o artístico.')],
-    [LI.cal,L('Events with the whole team','Eventos con todo el equipo'),L('Publish what you are hosting with date, venue, tickets and the full lineup, and let people RSVP.','Publica lo que organizas con fecha, lugar, entradas y el cartel completo, y recibe confirmaciones.')]
+    [L('Credits, not claims','Créditos, no promesas'),L('Every profile lists what the person actually made: records, videos, campaigns, events. With links and who worked on it.','Cada perfil lista lo que esa persona hizo: discos, videos, campañas, eventos. Con enlaces y con quién lo hizo.'),
+     `<div class="ex"><div class="who">${av(dex,'sm')}<span><b>${esc(dex.name)}</b><span class="mute small">aka DXO · ${esc(cn('Music producer'))}</span></span></div><div class="exrow"><span>Velvet Tide</span><span class="mute">EP · 2026</span></div><div class="exrow"><span>Coral Showcase vol. 3</span><span class="mute">${L('Live set','Live set')}</span></div></div>`],
+    [L('Collabs both sides confirm','Colaboraciones confirmadas'),L('If Dex produced your EP, it shows on both profiles, but only once you both confirm it.','Si Dex produjo tu EP, aparece en los dos perfiles. Pero solo cuando los dos lo confirman.'),
+     `<div class="ex"><div class="row" style="gap:10px"><span class="stack">${av(luna,'sm')}${av(dex,'sm')}</span><span class="small"><b>Luna Ray</b> + <b>Dex Okafor</b></span></div><div class="exrow"><span>Velvet Tide EP</span><span class="chip hot">${L('Confirmed','Confirmado')}</span></div></div>`],
+    [L('Reviews from people who were there','Reseñas de quien estuvo ahí'),L('Only people who worked with you on a named project can review you.','Solo te puede reseñar alguien que trabajó con vos en un proyecto concreto.'),
+     `<div class="ex"><span class="stars">★★★★★</span><p class="small">${L('“The mixes came back right the first time.”','“Las mezclas salieron bien a la primera.”')}</p><span class="mute small">Luna Ray · Velvet Tide EP</span></div>`],
+    [L('Search by role, city or stage name','Buscá por rol, ciudad o nombre artístico'),L('Music producer in Mexico City, editor in Miami. Typing DXO finds Dex Okafor.','Productor musical en CDMX, editor en Miami. Si escribís DXO, aparece Dex Okafor.'),
+     `<div class="ex"><div class="chips"><span class="chip on2">${esc(cn('Music producer'))}</span><span class="chip">Mexico City</span></div><div class="who">${av(bea,'sm')}<span><b>${esc(bea.name)}</b><span class="mute small">aka BQ Beats</span></span></div></div>`],
+    [L('Events with the full lineup','Eventos con el cartel completo'),L('Date, venue, tickets and everyone involved, each with their role. People RSVP from the event page.','Fecha, lugar, entradas y todo el equipo con su rol. La gente confirma asistencia desde el evento.'),
+     `<div class="ex"><div class="row" style="gap:12px;flex-wrap:nowrap"><span class="dblk" style="width:52px;padding:4px 0"><small>${esc(mon('2027-02-06'))}</small><b style="font-size:20px">6</b></span><span><b>Beat Lab Live</b><span class="mute small" style="display:block">Foro Norte · $15</span></span></div><span class="stack">${['bea','dex','omar'].map(x=>av(P(x),'sm')).join('')}</span></div>`],
+    [L('Talk directly','Hablá directo'),L('Message anyone in the network, without going through comments or someone’s DMs on five apps.','Escribile a cualquiera de la red, sin pasar por comentarios ni por mensajes en cinco apps distintas.'),
+     `<div class="ex"><div class="bub" style="max-width:90%">${L('Want to lock dates for episode 2?','¿Cerramos fechas para el episodio 2?')}</div><div class="bub me" style="max-width:90%">${L('Second week of January works.','La segunda semana de enero me sirve.')}</div></div>`]
   ];
   const aud=[
-    [L('Creators','Creadores'),L('Find editors, producers and managers who have done it before, and show brands what you have made.','Encuentra editores, productores y mánagers con experiencia, y muestra a las marcas lo que has hecho.')],
-    [L('Producers & music producers','Productores y productores musicales'),L('Turn your credits into new clients and open your slots to the right people.','Convierte tus créditos en nuevos clientes y abre tus cupos a las personas adecuadas.')],
-    [L('Managers & agencies','Mánagers y agencias'),L('Scout talent by category and city, and see who they already work with.','Busca talento por categoría y ciudad, y mira con quién ya trabaja.')],
-    [L('Designers, venues & brands','Diseñadores, locales y marcas'),L('Get booked for covers, shoots and nights, and fill your events with the right lineup.','Consigue proyectos de portadas, sesiones y noches, y arma eventos con el cartel adecuado.')]
+    [L('Creators','Creadores'),L('Find an editor, a producer or a manager who has already done this kind of work, and show brands what you have made.','Encontrá editor, productor o mánager que ya haya hecho este tipo de trabajo, y mostrale a las marcas lo que hiciste.')],
+    [L('Producers and music producers','Productores y productores musicales'),L('Your credits work as your portfolio. Open slots and let the right people find you.','Tus créditos funcionan como portfolio. Abrí cupos y dejá que te encuentre la gente indicada.')],
+    [L('Managers and agencies','Mánagers y agencias'),L('Scout by category and city, and see who someone already works with before you call.','Buscá talento por categoría y ciudad, y mirá con quién trabaja alguien antes de llamarlo.')],
+    [L('Designers, venues and brands','Diseñadores, locales y marcas'),L('Get hired for covers, shoots and nights, and put together events with the right lineup.','Conseguí trabajos de portadas, sesiones y noches, y armá eventos con el cartel indicado.')]
   ];
-  const steps=[
-    [L('Build your profile','Crea tu perfil'),L('Add your stage names, categories, credits and links.','Agrega tus nombres artísticos, categorías, créditos y enlaces.')],
-    [L('Connect your team','Conecta a tu equipo'),L('Follow people, send collab requests and link who you work with.','Sigue a personas, envía solicitudes y vincula a tu equipo.')],
-    [L('Get booked','Consigue trabajo'),L('Apply to gigs, publish events and collect reviews.','Postula a trabajos, publica eventos y junta reseñas.')]
-  ];
-  return `<nav class="lnav"><a class="logo" href="#welcome"><svg viewBox="0 0 40 40" aria-hidden="true" style="width:34px;height:34px"><defs><clipPath id="lc2"><rect width="40" height="23"/></clipPath></defs><circle cx="20" cy="22" r="14" fill="#ff5fb4" clip-path="url(#lc2)"/><path d="M3 27q4.25-3 8.5 0t8.5 0 8.5 0 8.5 0" fill="none" stroke="#ff2e9a" stroke-width="2.6" stroke-linecap="round"/><path d="M7 33q3.25-2.4 6.5 0t6.5 0 6.5 0 6.5 0" fill="none" stroke="#ff8fcd" stroke-width="2.2" stroke-linecap="round" opacity=".7"/></svg><span style="display:inline">oceansun</span></a><span class="sp"></span>${langSeg()}<a class="btn sm" href="#login-box">${L('Log in','Iniciar sesión')}</a></nav>
-  <section class="lhero">${art(326,7,1)}<div class="lin">
-   <div style="display:grid;gap:20px">
-    <span class="mock">${av(ppl('luna')||{name:'Luna Ray',hue:318},'sm')}<span><b>Luna Ray</b> ${L('is working with','trabaja con')} <b>Dex Okafor</b></span></span>
-    <h1>${L('The network where creators find their team','La red donde los creadores encuentran a su equipo')}</h1>
-    <p class="lead">${L('Oceansun connects content creators with the producers, music producers, managers, designers and venues they build with. Show what you have made, who you made it with, and what people say about working with you.','Oceansun conecta a creadores de contenido con los productores, productores musicales, mánagers, diseñadores y locales con los que crean. Muestra lo que has hecho, con quién lo hiciste y qué dicen de trabajar contigo.')}</p>
-    <div class="car" role="region" aria-roledescription="${L('carousel','carrusel')}" aria-label="${L('What you can do','Qué puedes hacer')}">
-     <div class="track" id="track" tabindex="0">${feats.map((f,i)=>`<article aria-label="${i+1} / ${feats.length}">${f[0]}<h3>${f[1]}</h3><p class="mute">${f[2]}</p></article>`).join('')}</div>
-     <div class="carnav"><button type="button" class="arrow" data-act="carprev" aria-label="${L('Previous','Anterior')}">←</button><button type="button" class="arrow" data-act="carnext" aria-label="${L('Next','Siguiente')}">→</button><span class="dots" id="dots" aria-hidden="true">${feats.map((f,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</span><span class="sp"></span><a class="pink small" href="#what" style="font-weight:600;white-space:nowrap">${L('What is Oceansun?','¿Qué es Oceansun?')} ↓</a></div>
+  const r=rating('dex');
+  return `<nav class="lnav"><a class="logo" href="#welcome"><svg viewBox="0 0 40 40" aria-hidden="true" style="width:30px;height:30px"><defs><clipPath id="lc2"><rect width="40" height="23"/></clipPath></defs><circle cx="20" cy="22" r="14" fill="#f0168a" clip-path="url(#lc2)"/><path d="M3 27q4.25-3 8.5 0t8.5 0 8.5 0 8.5 0" fill="none" stroke="#f0168a" stroke-width="2.6" stroke-linecap="round"/><path d="M7 33q3.25-2.4 6.5 0t6.5 0 6.5 0 6.5 0" fill="none" stroke="#f0168a" stroke-width="2.2" stroke-linecap="round" opacity=".5"/></svg><span style="display:inline">oceansun</span></a><span class="sp"></span>${langSeg()}<a class="btn sm" href="#login-box">${L('Log in','Iniciar sesión')}</a></nav>
+  <section class="lhero"><div class="lin">
+   <div style="display:grid;gap:22px;min-width:0">
+    <h1>${L('Find the people for your next project.','Encontrá con quién hacer tu próximo proyecto.')}</h1>
+    <p class="lead">${L('Oceansun is a network for people who make content and the people who make it possible: producers, managers, designers, editors and venues. Each profile shows what someone made, who they made it with, and what collaborators say about them.','Oceansun es una red para quienes hacen contenido y para quienes lo hacen posible: productores, mánagers, diseñadores, editores y locales. Cada perfil muestra qué hizo esa persona, con quién y qué opinan quienes trabajaron con ella.')}</p>
+    <div class="car" role="region" aria-roledescription="${L('carousel','carrusel')}" aria-label="${L('What you can do','Qué podés hacer')}">
+     <div class="track" id="track" tabindex="0">${feats.map((f,i)=>`<article aria-label="${i+1} / ${feats.length}">${f[2]}<h3>${f[0]}</h3><p class="mute">${f[1]}</p></article>`).join('')}</div>
+     <div class="carnav"><button type="button" class="arrow" data-act="carprev" aria-label="${L('Previous','Anterior')}">←</button><button type="button" class="arrow" data-act="carnext" aria-label="${L('Next','Siguiente')}">→</button><span class="dots" id="dots" aria-hidden="true">${feats.map((f,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</span></div>
     </div>
-    <div class="row"><button type="button" class="btn p" data-act="guest">${L('Enter without an account','Entrar sin cuenta')}</button></div>
    </div>
    <form class="login" id="login-box" novalidate>
-    <h2 style="font-size:24px">${L('Welcome back','Bienvenido de nuevo')}</h2>
-    <label>${L('Email','Correo electrónico')}<input id="lemail" name="email" type="email" autocomplete="email" placeholder="${L('you@example.com','tu@correo.com')}"></label>
+    <h2 style="font-size:22px">${L('Log in','Iniciar sesión')}</h2>
+    <label>${L('Email','Correo electrónico')}<input id="lemail" name="email" type="email" autocomplete="email" placeholder="${L('you@example.com','vos@correo.com')}"></label>
     <label>${L('Password','Contraseña')}<input id="lpass" name="password" type="password" autocomplete="current-password"></label>
-    <p class="note" id="lnote" hidden>${L('Accounts open once sign-in is connected. For now, enter without an account to explore everything.','Las cuentas se activan cuando conectemos el inicio de sesión. Mientras tanto, entra sin cuenta para explorar todo.')}</p>
-    <button class="btn p w" type="submit">${L('Log in','Iniciar sesión')}</button>
-    <button class="btn w" type="button" data-act="signup">${L('Create an account','Crear una cuenta')}</button>
+    <p class="note" id="lnote" hidden>${L('Accounts aren’t open yet. In the meantime you can look around without one.','Las cuentas todavía no están habilitadas. Mientras tanto podés recorrer todo sin cuenta.')}</p>
+    <button class="btn p w" type="submit">${L('Log in','Entrar')}</button>
+    <button class="btn w" type="button" data-act="signup">${L('Create an account','Crear cuenta')}</button>
     <div class="or">${L('or','o')}</div>
-    <button class="btn w on" type="button" data-act="guest">${L('Enter without an account','Entrar sin cuenta')}</button>
-    <p class="mute small">${L('Guest mode uses sample profiles. What you add stays in this browser.','El modo invitado usa perfiles de ejemplo. Lo que agregues se queda en este navegador.')}</p>
+    <button class="btn w dark" type="button" data-act="guest">${L('Look around without an account','Entrar sin cuenta')}</button>
+    <p class="mute small">${L('Without an account you see sample profiles. Whatever you add stays in this browser.','Sin cuenta ves perfiles de ejemplo. Lo que agregues queda guardado en este navegador.')}</p>
    </form>
   </div></section>
-  <section class="lsec" id="what"><div>
-   <h2>${L('A professional network built for the creator economy','Una red profesional hecha para la economía de creadores')}</h2>
-   <p class="mute" style="max-width:720px;font-size:18px">${L('Like a professional network, but made for the people behind content: every profile shows real credits, confirmed collaborators and reviews, so you can tell who has actually done the work.','Como una red profesional, pero hecha para quienes están detrás del contenido: cada perfil muestra créditos reales, colaboradores confirmados y reseñas, para saber quién hizo el trabajo de verdad.')}</p>
-  </div></section>
-  <section class="lsec alt"><div>
-   <h2>${L('Who it is for','Para quién es')}</h2>
-   <div class="who4">${aud.map(a=>`<article><b>${a[0]}</b><p class="mute">${a[1]}</p></article>`).join('')}</div>
-   <div class="chips">${CATS.map(c=>`<span class="chip">${esc(cn(c))}</span>`).join('')}</div>
+  <section class="lsec alt" id="what"><div class="split">
+   <div style="display:grid;gap:16px;align-content:start">
+    <h2>${L('A profile that answers “have they done this before?”','Un perfil que responde “¿esta persona ya hizo esto?”')}</h2>
+    <p class="mute" style="font-size:17px">${L('Follower counts don’t tell you if someone can mix your record or run your event. Credits, confirmed collaborators and reviews do.','La cantidad de seguidores no te dice si alguien puede mezclar tu disco o producir tu evento. Los créditos, los colaboradores confirmados y las reseñas sí.')}</p>
+   </div>
+   <article class="sample">
+    <div class="who">${av(dex,'')}<span class="sp"><b>${esc(dex.name)}</b><span class="mute small">aka DXO · ${esc(cn('Music producer'))} · Atlanta</span></span><span class="small"><b>★ ${r.avg.toFixed(1)}</b> <span class="mute">(${r.n})</span></span></div>
+    <div class="srow"><span class="mute small">${L('Credits','Créditos')}</span><span>Velvet Tide · EP 2026<br>Coral Showcase vol. 3 · ${L('live set','live set')}</span></div>
+    <div class="srow"><span class="mute small">${L('Works with','Trabaja con')}</span><span class="row" style="gap:8px"><span class="stack">${['luna','coral','bea'].map(x=>av(P(x),'sm')).join('')}</span><span class="small">Luna Ray, Coral Records, Bea Quintero</span></span></div>
+    <div class="srow"><span class="mute small">${L('Review','Reseña')}</span><span class="small">${L('“Dex hears the song before you finish singing it.”','“Dex escucha la canción antes de que termines de cantarla.”')} <span class="mute">— Luna Ray</span></span></div>
+   </article>
   </div></section>
   <section class="lsec"><div>
-   <h2>${L('How it works','Cómo funciona')}</h2>
-   <div class="steps">${steps.map((s,i)=>`<div><i>${i+1}</i><h3>${s[0]}</h3><p class="mute">${s[1]}</p></div>`).join('')}</div>
+   <h2>${L('Who it’s for','Para quién es')}</h2>
+   <div class="audl">${aud.map(a=>`<div><b>${a[0]}</b><p class="mute">${a[1]}</p></div>`).join('')}</div>
   </div></section>
-  <section class="lsec alt"><div class="lcta">
-   <h2>${L('See it with sample profiles','Míralo con perfiles de ejemplo')}</h2>
-   <p class="mute" style="max-width:560px">${L('Browse the feed, filter by category, open profiles and publish an event, no account needed.','Recorre el inicio, filtra por categoría, abre perfiles y publica un evento, sin necesidad de cuenta.')}</p>
-   <button type="button" class="btn p" data-act="guest">${L('Enter without an account','Entrar sin cuenta')}</button>
-  </div></section>
-  <footer class="lfoot"><div><b class="pink">oceansun</b><span>${L('The network for creators and the people who build with them.','La red para creadores y las personas que construyen con ellos.')}</span></div></footer>`;
+  <section class="lband"><div><h2>${L('Look around with sample profiles.','Recorrelo con perfiles de ejemplo.')}</h2><p>${L('Feed, categories, events and messages. No account needed.','Inicio, categorías, eventos y mensajes. No hace falta cuenta.')}</p><button type="button" class="btn" data-act="guest">${L('Look around','Entrar sin cuenta')}</button></div></section>
+  <footer class="lfoot"><div><b>oceansun</b><span>${L('A network for creators and the people they work with.','Una red para creadores y la gente con la que trabajan.')}</span></div></footer>`;
 }
-let carMove=()=>{};
 function showLanding(){
   document.body.classList.add('out');document.documentElement.lang=lang;
   const el=$('#landing');el.innerHTML=vLanding();el.hidden=false;
@@ -892,7 +891,7 @@ const handlers={
   follow:id=>{const i=S.follow.indexOf(id);i<0?S.follow.push(id):S.follow.splice(i,1);toast(i<0?L('Following ','Siguiendo a ')+ppl(id).name:L('Unfollowed','Dejaste de seguir'))},
   like:id=>{const i=S.liked.indexOf(id);i<0?S.liked.push(id):S.liked.splice(i,1)},
   scope:id=>{feedScope=id},
-  post:()=>{const t=$('#compose').value.trim();if(!t){toast(L('Write something first','Escribe algo primero'));return false}S.posts.push({id:uid('p'),by:S.me,text:t,ts:Date.now(),likes:0});feedScope='following';toast(L('Posted','Publicado'))},
+  post:()=>{const t=$('#compose').value.trim();if(!t){toast(L('Write something first','Escribí algo primero'));return false}S.posts.push({id:uid('p'),by:S.me,text:t,ts:Date.now(),likes:0});feedScope='following';toast(L('Posted','Publicado'))},
   delpost:id=>{S.posts=S.posts.filter(p=>p.id!==id)},
   cat:id=>{F.cat=id;const h=id?'discover-'+slug(id):'discover';if(location.hash!=='#'+h){location.hash=h;return false}},
   clearf:()=>{F={q:'',cat:'',city:'',open:false,rate:0,sort:'relevance'};if(location.hash!=='#discover'){location.hash='discover';return false}},
@@ -907,28 +906,28 @@ const handlers={
   delcollab:id=>{S.collabs=S.collabs.filter(c=>c.id!==id)},
   delcredit:id=>{S.credits=S.credits.filter(c=>c.id!==id)},
   delreview:id=>{S.reviews=S.reviews.filter(r=>r.id!==id)},
-  delevent:(id,b)=>{if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent=L('Tap again to delete','Toca otra vez para eliminar');return false}S.events=S.events.filter(e=>e.id!==id);save();toast(L('Event deleted','Evento eliminado'));location.hash='events';return false},
-  copyev:id=>{const e=S.events.find(x=>x.id===id);const txt=`${tx(e.title)}\n${fmtD(e.date)}, ${fmtT(e.start)}${e.end?'–'+fmtT(e.end):''}\n${e.venue}, ${e.addr}, ${e.city}\n${L('Tickets','Entradas')}: ${money(e.price)}\n${L('Lineup','Cartel')}: ${e.lineup.map(l=>(ppl(l.p)||{}).name+' ('+tx(l.role)+')').join(', ')}\n\n${tx(e.desc)}`;navigator.clipboard.writeText(txt).then(()=>toast(L('Details copied','Detalles copiados')),()=>toast(L('Copy is blocked here','Aquí no se puede copiar')));return false},
+  delevent:(id,b)=>{if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent=L('Tap again to delete','Tocá otra vez para eliminar');return false}S.events=S.events.filter(e=>e.id!==id);save();toast(L('Event deleted','Evento eliminado'));location.hash='events';return false},
+  copyev:id=>{const e=S.events.find(x=>x.id===id);const txt=`${tx(e.title)}\n${fmtD(e.date)}, ${fmtT(e.start)}${e.end?'–'+fmtT(e.end):''}\n${e.venue}, ${e.addr}, ${e.city}\n${L('Tickets','Entradas')}: ${money(e.price)}\n${L('Lineup','Cartel')}: ${e.lineup.map(l=>(ppl(l.p)||{}).name+' ('+tx(l.role)+')').join(', ')}\n\n${tx(e.desc)}`;navigator.clipboard.writeText(txt).then(()=>toast(L('Details copied','Detalles copiados')),()=>toast(L('Copy is blocked here','Acá no se puede copiar')));return false},
   newevent:()=>{eventForm();return false},
   editevent:id=>{eventForm(S.events.find(e=>e.id===id));return false},
   addrow:()=>{$('#lrows').insertAdjacentHTML('beforeend',lrow('',''));return false},
   rmrow:(id,el)=>{el.closest('.lrow').remove();return false},
   close:()=>{dlg.close();return false},
-  reset:(id,b)=>{if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent=L('Tap again to reset','Toca otra vez para restablecer');return false}S=seed();toast(L('Sample data restored','Datos de ejemplo restablecidos'))},
+  reset:(id,b)=>{if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent=L('Tap again to reset','Tocá otra vez para restablecer');return false}S=seed();toast(L('Sample data restored','Datos de ejemplo restablecidos'))},
   editme:()=>{const p=ME();form(L('Edit profile','Editar perfil'),`
     <div class="two"><label>${L('Name','Nombre')}<input name="name" required maxlength="60" value="${esc(p.name)}"></label><label>${L('City','Ciudad')}<input name="city" required maxlength="40" value="${esc(p.city)}"></label></div>
     <label>${L('Stage names and handles, separated by commas','Nombres artísticos y usuarios, separados por comas')}<input name="aka" value="${esc(p.aka.join(', '))}" placeholder="${L('the names people search for you by','los nombres con los que te buscan')}"></label>
-    <div style="display:grid;gap:6px"><span class="mute small">${L('What you do','Lo que haces')}</span><div class="pick" style="max-height:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${CATS.map(c=>`<label class="check"><input type="checkbox" name="cats" value="${esc(c)}" ${p.cats.includes(c)?'checked':''}>${esc(cn(c))}</label>`).join('')}</div></div>
+    <div style="display:grid;gap:6px"><span class="mute small">${L('What you do','Lo que hacés')}</span><div class="pick" style="max-height:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${CATS.map(c=>`<label class="check"><input type="checkbox" name="cats" value="${esc(c)}" ${p.cats.includes(c)?'checked':''}>${esc(cn(c))}</label>`).join('')}</div></div>
     <label>${L('Bio','Biografía')}<textarea name="bio" maxlength="400">${X(p.bio)}</textarea></label>
     <label>${L('Skills, separated by commas','Habilidades, separadas por comas')}<input name="skills" value="${esc(p.skills.map(tx).join(', '))}"></label>
     <label class="check"><input type="checkbox" name="open" ${p.open?'checked':''}> ${L('Show “Open to collaborate” on my profile','Mostrar “Abierto a colaborar” en mi perfil')}</label>`,
-    fd=>{const cats=fd.getAll('cats');if(!cats.length){toast(L('Pick at least one category','Elige al menos una categoría'));return false}Object.assign(p,{name:fd.get('name').trim(),city:fd.get('city').trim(),aka:split(fd.get('aka')),cats,bio:fd.get('bio').trim(),skills:split(fd.get('skills')),open:!!fd.get('open')});toast(L('Profile saved','Perfil guardado'))});return false},
+    fd=>{const cats=fd.getAll('cats');if(!cats.length){toast(L('Pick at least one category','Elegí al menos una categoría'));return false}Object.assign(p,{name:fd.get('name').trim(),city:fd.get('city').trim(),aka:split(fd.get('aka')),cats,bio:fd.get('bio').trim(),skills:split(fd.get('skills')),open:!!fd.get('open')});toast(L('Profile saved','Perfil guardado'))});return false},
   addcredit:()=>{form(L('Add a credit','Agregar un crédito'),`
     <label>${L('Title','Título')}<input name="title" required maxlength="90" placeholder="${L('e.g. Miami After Dark, episode 2','ej. Miami After Dark, episodio 2')}"></label>
     <div class="two"><label>${L('Type','Tipo')}<select name="type">${CTYPES.map(t=>`<option value="${esc(t)}">${esc(ctn(t))}</option>`).join('')}</select></label><label>${L('Year','Año')}<input name="year" type="number" min="1950" max="2100" value="${yr()}" required></label></div>
     <label>${L('What you did and the result','Qué hiciste y el resultado')}<textarea name="desc" maxlength="400" placeholder="${L('Your role, numbers, where it ran','Tu rol, cifras, dónde se publicó')}"></textarea></label>
     <label>${L('Link (optional)','Enlace (opcional)')}<input name="link" maxlength="200" placeholder="youtube.com/…"></label>
-    <div style="display:grid;gap:6px"><span class="mute small">${L('Who worked on it with you','Quién trabajó contigo')}</span><div class="pick">${S.people.filter(p=>p.id!==S.me).map(p=>`<label class="check"><input type="checkbox" name="with" value="${p.id}">${esc(p.name)} <span class="mute small">${esc(cn(p.cats[0]))}</span></label>`).join('')}</div></div>`,
+    <div style="display:grid;gap:6px"><span class="mute small">${L('Who worked on it with you','Quién trabajó con vos')}</span><div class="pick">${S.people.filter(p=>p.id!==S.me).map(p=>`<label class="check"><input type="checkbox" name="with" value="${p.id}">${esc(p.name)} <span class="mute small">${esc(cn(p.cats[0]))}</span></label>`).join('')}</div></div>`,
     fd=>{S.credits.push({id:uid('k'),by:S.me,title:fd.get('title').trim(),type:fd.get('type'),year:+fd.get('year'),desc:fd.get('desc').trim(),link:fd.get('link').trim(),with:fd.getAll('with'),ts:Date.now()});ptab='credits';toast(L('Credit added','Crédito agregado'))},L('Add credit','Agregar crédito'));return false},
   addcollab:()=>{form(L('Add a collaborator','Agregar un colaborador'),`
     <label>${L('Person','Persona')}<select name="b">${peopleOpts('',S.me)}</select></label>
@@ -937,7 +936,7 @@ const handlers={
     <p class="mute small">${L('They’ll be asked to confirm. Until then it shows as awaiting confirmation.','Se le pedirá confirmar. Hasta entonces aparece como pendiente de confirmar.')}</p>`,
     fd=>{S.collabs.push({id:uid('c'),a:S.me,b:fd.get('b'),ra:fd.get('ra').trim(),rb:fd.get('rb').trim(),project:fd.get('project').trim(),year:+fd.get('year'),ok:false,ts:Date.now()});ptab='network';toast(L('Collaborator added','Colaborador agregado'))},L('Add','Agregar'));return false},
   collab:id=>{const p=ppl(id);form(L('Work with ','Trabajar con ')+esc(p.name),`
-    <label>${L('What do you need them for?','¿Para qué lo necesitas?')}<select name="kind">${p.cats.concat(['Feature','Event booking','Brand partnership']).map(c=>`<option value="${esc(c)}">${esc(cn(c))}</option>`).join('')}</select></label>
+    <label>${L('What do you need them for?','¿Para qué lo necesitás?')}<select name="kind">${p.cats.concat(['Feature','Event booking','Brand partnership']).map(c=>`<option value="${esc(c)}">${esc(cn(c))}</option>`).join('')}</select></label>
     <label>${L('Message','Mensaje')}<textarea name="msg" required maxlength="600" placeholder="${L('The project, dates, budget and links','El proyecto, fechas, presupuesto y enlaces')}"></textarea></label>`,
     fd=>{S.reqs.push({id:uid('q'),from:S.me,to:id,kind:fd.get('kind'),msg:fd.get('msg').trim(),ts:Date.now(),status:'pending'});toast(L('Request sent to ','Solicitud enviada a ')+p.name)},L('Send request','Enviar solicitud'));return false},
   review:id=>{const p=ppl(id);form(L('Review ','Reseñar a ')+esc(p.name),`
