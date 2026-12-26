@@ -63,6 +63,28 @@ main{display:grid;gap:30px;align-content:start}
 .tabbar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(255,255,255,.94);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));justify-content:space-around}
 .tabbar a{display:grid;justify-items:center;gap:2px;font-size:12px;color:var(--mute);min-width:56px;min-height:48px;padding-top:4px}
 .tabbar a.act{color:var(--pink2)}
+.tabbar button{display:grid;justify-items:center;gap:2px;font-size:12px;color:var(--mute);min-width:56px;min-height:48px;padding-top:4px;background:none;border:0;font-family:inherit;cursor:pointer}
+.tabbar button.on{color:var(--pink2)}
+.tabbar a,.tabbar button{position:relative}
+.tabbar svg{width:22px;height:22px}
+.tb{position:absolute;top:0;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--pink);color:#fff;font:700 11px/18px Archivo,sans-serif;font-style:normal}
+#sheet{position:fixed;inset:0;z-index:60}
+.shbg{position:absolute;inset:0;background:rgba(20,18,20,.38);opacity:0;transition:opacity .2s}
+.sh{position:absolute;left:0;right:0;bottom:0;background:var(--s1);border-radius:18px 18px 0 0;padding:10px 18px calc(20px + env(safe-area-inset-bottom,0px));display:grid;gap:6px;transform:translateY(100%);transition:transform .25s cubic-bezier(.2,.8,.2,1);max-height:88dvh;overflow:auto}
+#sheet.in .shbg{opacity:1}#sheet.in .sh{transform:none}
+.grab{justify-self:center;width:40px;height:4px;border-radius:2px;background:var(--s3);margin-bottom:8px}
+.shme{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:var(--s2);font-size:22px;color:var(--mute)}
+.shn{display:grid;font-size:16px;color:var(--ink);gap:2px}
+.shi{display:flex;align-items:center;gap:14px;padding:12px;border-radius:12px;min-height:56px;background:none;border:0;width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+.shi:active,.shi:hover{background:var(--s2)}
+.shi svg{width:22px;height:22px;flex:none;color:var(--pink2);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.shi>span{display:grid;font-weight:600}.shi small{font-weight:400;font-size:13px}
+.shi .un{margin-left:auto}
+.shrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border-top:1px solid var(--line);margin-top:6px}
+.sh>.btn{margin-top:4px}
+.mcta{display:none}
+.pav{display:flex}
+.pacts{display:flex;flex-wrap:wrap;gap:10px}
 @media(max-width:1180px){.layout{grid-template-columns:210px minmax(0,1fr)}.rail{display:none}}
 @media(max-width:780px){.layout{grid-template-columns:minmax(0,1fr)}.side{display:none}.tabbar{display:flex}}
 
@@ -312,6 +334,26 @@ footer div{max-width:1240px;margin:0 auto;display:flex;gap:16px;flex-wrap:wrap;a
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .lang{padding:3px}.lang button{min-height:36px;padding:0 12px;font-size:13px}
 @media(max-width:600px){.meb [data-act=newevent]{display:none}}
+@media(max-width:780px){
+ .meb .seg.lang,.meb [data-act=logout],.meb [data-act=newevent]{display:none}
+ .top{gap:10px;padding:8px 14px}.search{flex:1}.search input{min-height:42px}
+ main{padding-bottom:96px}
+ .phd{flex-wrap:nowrap;align-items:center;gap:12px}.phd p.mute{display:none}.phd h1{font-size:34px}.phd .btn{flex:none;min-height:42px;padding:0 14px}
+ .efil{display:grid;grid-template-columns:1fr 1fr;gap:8px}.efil .seg{grid-column:1/-1;display:flex}.efil .seg button{flex:1}.efil .sp{display:none}.efil select{width:100%!important}
+ .chint{display:none}.compose .row{justify-content:flex-end}
+ .pacts{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:dense}.pacts>*{width:100%;justify-content:center;white-space:nowrap}.pacts>:first-child,.pacts [data-act=collab]{grid-column:1/-1}
+ .efil .seg button{font-size:14px;white-space:nowrap;padding:0 8px}
+ .phead .av.lg{width:88px;height:88px;font-size:30px;margin-top:-44px}
+ .cover{height:72px}
+ .greet h1{font-size:36px}
+}
+@media(max-width:860px){
+ .mcta{display:grid;grid-template-columns:1fr;gap:10px}
+ .mcta .btn{min-height:52px;font-size:16px;justify-content:center}
+ .mcta .mute{text-align:center}
+ .lhero{padding-top:76px}
+ .lnav [data-act=tologin],.lnav .btn{display:none}
+}
 </style>
 </head>
 <body>
@@ -505,6 +547,21 @@ try{const raw=localStorage.getItem(KEY);if(raw)S=JSON.parse(raw)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let F={q:'',cat:'',city:'',open:false,rate:0,sort:'relevance'};
 let fMoreOpen=false;
+function openMenu(){
+  closeMenu();const me=ME();const nreq=S.reqs.filter(r=>r.to===S.me&&r.status==='pending').length;
+  const d=document.createElement('div');d.id='sheet';d.innerHTML=`<div class="shbg" data-act="closemenu"></div><div class="sh" role="dialog" aria-modal="true" aria-label="${L('More','Más')}">
+   <span class="grab" aria-hidden="true"></span>
+   <a class="shme" href="#profile-${me.id}">${av(me)}<span class="shn"><b>${esc(me.name)}</b><span class="mute small">${L('View your profile','Ver tu perfil')}</span></span><span class="sp"></span>›</a>
+   <a class="shi" href="#gigs">${IC.gigs}<span>${L('Gigs','Trabajos')}<small class="mute">${L('Paid work you can apply to','Trabajos pagos para postularte')}</small></span></a>
+   <a class="shi" href="#network">${IC.network}<span>${L('Network','Red')}<small class="mute">${L('Requests and collaborators','Solicitudes y colaboradores')}</small></span>${nreq?`<i class="un">${nreq}</i>`:''}</a>
+   <button type="button" class="shi" data-act="newevent">${IC.events}<span>${L('Publish an event','Publicar un evento')}<small class="mute">${L('Share date, place and lineup','Fecha, lugar y quiénes participan')}</small></span></button>
+   <div class="shrow"><span>${L('Language','Idioma')}</span><div class="seg"><button type="button" class="${lang==='es'?'on':''}" data-act="lang" data-id="es">Español</button><button type="button" class="${lang==='en'?'on':''}" data-act="lang" data-id="en">English</button></div></div>
+   <button type="button" class="btn" data-act="logout">${L('Exit','Salir')}</button></div>`;
+  document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add('in'));
+}
+function closeMenu(){const d=$('#sheet');if(d)d.remove()}
+addEventListener('hashchange',closeMenu);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 let feedScope='following',ptab='overview',etab='upcoming',gcat='';
 
 const ppl=id=>S.people.find(p=>p.id===id);
@@ -531,6 +588,7 @@ const IC={
   messages:'<svg viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17A2.5 2.5 0 0 1 4 14.5z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></svg>',
   me:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.3 4-6.5 8-6.5s7 2.2 8 6.5"/></svg>'
 };
+IC.more='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
 const NAV=()=>[['feed',L('Feed','Inicio')],['discover',L('Discover','Descubrir')],['events',L('Events','Eventos')],['gigs',L('Gigs','Trabajos')],['messages',L('Messages','Mensajes')],['network',L('Network','Red')],['me',L('Profile','Perfil')]];
 
 function chrome(view){
@@ -540,10 +598,11 @@ function chrome(view){
   const act=k=>k===view?'act':'';
   $('#side').innerHTML=NAV().map(([k,l])=>`<a href="${href(k)}" class="${act(k)}">${IC[k]}${l}${k==='network'&&pend?`<span class="badge">${pend}</span>`:''}${k==='messages'&&unread()?`<span class="badge">${unread()}</span>`:''}</a>`).join('')+
     `<h4>${L('Browse by category','Explorar por categoría')}</h4>`+CATS.map(c=>`<a class="cat ${view==='discover'&&F.cat===c?'act':''}" href="#discover-${slug(c)}">${esc(cn(c))}</a>`).join('');
-  $('#tabbar').innerHTML=NAV().filter(n=>n[0]!=='gigs'&&n[0]!=='network').map(([k,l])=>`<a href="${href(k)}" class="${act(k)}">${IC[k]}<span>${l}</span></a>`).join('');
+  const moreOn=['gigs','network','me'].some(k=>act(k));const nreq=S.reqs.filter(r=>r.to===S.me&&r.status==='pending').length;
+  $('#tabbar').innerHTML=NAV().filter(n=>!['gigs','network','me'].includes(n[0])).map(([k,l])=>`<a href="${href(k)}" class="${act(k)}">${IC[k]}<span>${l}</span>${k==='messages'&&unread()?`<i class="tb">${unread()}</i>`:''}</a>`).join('')+`<button type="button" class="${moreOn?'on':''}" data-act="menu" aria-haspopup="dialog">${IC.more}<span>${L('More','Más')}</span>${nreq?`<i class="tb">${nreq}</i>`:''}</button>`;
   const me=ME();
   $('#meb').innerHTML=`<div class="seg lang" role="group" aria-label="${L('Language','Idioma')}"><button type="button" class="${lang==='es'?'on':''}" data-act="lang" data-id="es" aria-pressed="${lang==='es'}">ES</button><button type="button" class="${lang==='en'?'on':''}" data-act="lang" data-id="en" aria-pressed="${lang==='en'}">EN</button></div><button type="button" class="btn p sm" data-act="newevent">+ ${L('Event','Evento')}</button><a href="#profile-${me.id}" aria-label="${L('Your profile','Tu perfil')}">${av(me,'sm')}</a><button type="button" class="btn sm" data-act="logout">${L('Exit','Salir')}</button>`;
-  $('#q').placeholder=L('Search names, stage names, roles, cities…','Buscá nombres, nombres artísticos, roles, ciudades…');
+  $('#q').placeholder=matchMedia('(max-width:780px)').matches?L('Search people…','Buscá personas…'):L('Search names, stage names, roles, cities…','Buscá nombres, nombres artísticos, roles, ciudades…');
   $('#q').setAttribute('aria-label',L('Search Oceansun','Buscar en Oceansun'));
   $('#foot').innerHTML=`<b class="pink">oceansun</b><span>${L('The network for creators and the people who build with them.','La red para creadores y las personas que construyen con ellos.')}</span><span class="sp"></span><span>${L('Sample profiles and events; your changes are kept in this browser.','Perfiles y eventos de ejemplo; tus cambios se guardan en este navegador.')}</span><button class="btn sm" data-act="reset" type="button">${L('Reset sample data','Restablecer datos de ejemplo')}</button>`;
 }
@@ -597,7 +656,7 @@ function vFeed(){
   const items=feedItems(),recent=items.filter(i=>Date.now()-i.ts<2*D).length;
   return `<section class="greet"><div><h1>${L('Hi','Hola')}, ${esc(me.name.split(' ')[0])}</h1><p class="mute">${L(`${recent} updates from your network in the last two days.`,`${recent} novedades de tu red en los últimos dos días.`)}</p></div>
   <div class="gstats"><a href="#network"><b>${pend}</b> ${L('requests','solicitudes')}</a><a href="#events"><b>${wk}</b> ${L('events soon','eventos pronto')}</a><a href="#gigs"><b>${S.gigs.filter(g=>g.by!==S.me).length}</b> ${L('open gigs','trabajos abiertos')}</a><a href="#messages"><b>${unread()}</b> ${L('unread','sin leer')}</a></div></section>
-  <section class="card compose"><div class="who">${av(me)}<b>${L('Post something','Contá algo')}</b></div><textarea id="compose" aria-label="${L('Post text','Texto de la publicación')}" placeholder="${L('New release, open slots, looking for a stylist…','Un lanzamiento, cupos abiertos, si buscás estilista…')}" maxlength="600"></textarea><div class="row"><span class="mute small sp">${L('Everyone who follows you sees it.','Lo ven todas las personas que te siguen.')}</span><button type="button" class="btn" data-act="newevent">${L('Add event','Agregar evento')}</button><button type="button" class="btn p" data-act="post">${L('Post','Publicar')}</button></div></section>
+  <section class="card compose"><div class="who">${av(me)}<b>${L('Post something','Contá algo')}</b></div><textarea id="compose" aria-label="${L('Post text','Texto de la publicación')}" placeholder="${L('New release, open slots, looking for a stylist…','Un lanzamiento, cupos abiertos, si buscás estilista…')}" maxlength="600"></textarea><div class="row"><span class="mute small sp chint">${L('Everyone who follows you sees it.','Lo ven todas las personas que te siguen.')}</span><button type="button" class="btn" data-act="newevent">${L('Add event','Agregar evento')}</button><button type="button" class="btn p" data-act="post">${L('Post','Publicar')}</button></div></section>
   <div class="row"><div class="seg"><button type="button" class="${feedScope==='following'?'on':''}" data-act="scope" data-id="following">${L('Following','Siguiendo')}</button><button type="button" class="${feedScope==='all'?'on':''}" data-act="scope" data-id="all">${L('Everyone','Todos')}</button></div><span class="mute small">${L('Posts, events, credits, new collabs and reviews','Publicaciones, eventos, créditos, colaboraciones y reseñas')}</span></div>
   ${items.map(feedItem).join('')||`<p class="empty">${L('Follow people to fill your feed.','Seguí a otras personas para llenar tu inicio.')}</p>`}`;
 }
@@ -683,9 +742,10 @@ function vProfile(id){
   if(ptab==='events')body=`<div class="list">${mine?`<div class="row"><span class="sp"></span><button type="button" class="btn p" data-act="newevent">${L('Publish an event','Publicar un evento')}</button></div>`:''}${evs.map(e=>`<article class="card">${evMini(e)}<p class="mute small" style="margin-top:8px">${e.host===id?L('Hosting','Organiza'):L('In the lineup as','En el cartel como')+' '+X(e.lineup.find(l=>l.p===id).role)}${e.date<todayStr()?' · '+L('Past event','Evento pasado'):''}</p></article>`).join('')||`<p class="empty">${L('No events yet.','Todavía no hay eventos.')}</p>`}</div>`;
   return `<div><div class="cover" style="background:hsl(${p.hue} 60% 90%)"></div>
   <section class="phead">
-   <div class="row" style="align-items:flex-end">${av(p,'lg')}<span class="sp"></span>${mine?`<button type="button" class="btn" data-act="editme">${L('Edit profile','Editar perfil')}</button><button type="button" class="btn p" data-act="addcredit">${L('Add credit','Agregar crédito')}</button>`:`${fbtn(id)}<a class="btn" href="#messages-${id}">${L('Message','Mensaje')}</a><button type="button" class="btn" data-act="collab" data-id="${id}">${L('Request collab','Proponer colaboración')}</button><button type="button" class="btn" data-act="review" data-id="${id}">${L('Review','Reseñar')}</button>`}</div>
+   <div class="pav">${av(p,'lg')}</div>
    <div style="display:grid;gap:6px"><h2>${esc(p.name)}${p.ver?`<span class="ver" title="${L('Verified','Verificado')}">✓</span>`:''}</h2>${p.aka.length?`<p class="mute">${L('Also known as','También conocido como')} ${p.aka.map(a=>`<b class="pink">${esc(a)}</b>`).join(', ')}</p>`:''}<p>${esc(p.cats.map(cn).join(' · '))} · <span class="mute">${esc(p.city)}</span></p></div>
    ${p.open?`<span class="open">${L('Open to collaborate','Abierto a colaborar')}</span>`:''}
+   <div class="pacts">${mine?`<button type="button" class="btn" data-act="editme">${L('Edit profile','Editar perfil')}</button><button type="button" class="btn p" data-act="addcredit">${L('Add credit','Agregar crédito')}</button>`:`${fbtn(id)}<a class="btn" href="#messages-${id}">${L('Message','Mensaje')}</a><button type="button" class="btn" data-act="collab" data-id="${id}">${L('Request collab','Proponer colaboración')}</button><button type="button" class="btn" data-act="review" data-id="${id}">${L('Review','Reseñar')}</button>`}</div>
    <div class="pstats"><div><b>${kfmt(followers(p))}</b><span>${L('followers','seguidores')}</span></div><div><b>${cl.length}</b><span>${L('collaborators','colaboradores')}</span></div><div><b>${cr.length}</b><span>${L('credits','créditos')}</span></div><div><b>${r.n?r.avg.toFixed(1):'–'}</b><span>${r.n} ${L('reviews','reseñas')}</span></div><div><b>${evs.filter(e=>e.date>=todayStr()).length}</b><span>${L('upcoming events','próximos eventos')}</span></div></div>
    <div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button type="button" role="tab" aria-selected="${ptab===k}" class="${ptab===k?'on':''}" data-act="ptab" data-id="${k}">${l}</button>`).join('')}</div>
   </section></div>${body}`;
@@ -702,8 +762,8 @@ function vEvents(){
   if(ec)l=l.filter(e=>e.city===ec);if(et)l=l.filter(e=>e.type===et);
   l.sort((a,b)=>etab==='past'?b.date.localeCompare(a.date):a.date.localeCompare(b.date));
   const cities=[...new Set(S.events.map(e=>e.city))].sort();
-  return `<div class="row"><div style="display:grid;gap:8px" class="sp"><h1>${L('Events','Eventos')}</h1><p class="mute">${L('Listening parties, showcases, workshops and meetups hosted by people in the network.','Fiestas de escucha, showcases, talleres y encuentros organizados por personas de la red.')}</p></div><button type="button" class="btn p" data-act="newevent">${L('Publish an event','Publicar un evento')}</button></div>
-  <div class="row"><div class="seg">${[['upcoming',L('Upcoming','Próximos')],['going',L('Mine & going','Míos y asistiré')],['past',L('Past','Pasados')]].map(([k,lb])=>`<button type="button" class="${etab===k?'on':''}" data-act="etab" data-id="${k}">${lb}</button>`).join('')}</div>
+  return `<div class="row phd"><div style="display:grid;gap:8px" class="sp"><h1>${L('Events','Eventos')}</h1><p class="mute">${L('Listening parties, showcases, workshops and meetups hosted by people in the network.','Fiestas de escucha, showcases, talleres y encuentros organizados por personas de la red.')}</p></div><button type="button" class="btn p" data-act="newevent">${L('Publish an event','Publicar un evento')}</button></div>
+  <div class="row efil"><div class="seg">${[['upcoming',L('Upcoming','Próximos')],['going',L('Mine & going','Míos y asistiré')],['past',L('Past','Pasados')]].map(([k,lb])=>`<button type="button" class="${etab===k?'on':''}" data-act="etab" data-id="${k}">${lb}</button>`).join('')}</div>
   <span class="sp"></span><select id="ecity" style="width:auto" aria-label="${L('City','Ciudad')}"><option value="">${L('All cities','Todas las ciudades')}</option>${cities.map(c=>`<option value="${esc(c)}" ${ec===c?'selected':''}>${esc(c)}</option>`).join('')}</select><select id="etype" style="width:auto" aria-label="${L('Event type','Tipo de evento')}"><option value="">${L('All types','Todos los tipos')}</option>${ETYPES.map(c=>`<option value="${esc(c)}" ${et===c?'selected':''}>${esc(etn(c))}</option>`).join('')}</select></div>
   <div class="list">${l.map(e=>{const h=ppl(e.host);return`<article class="card" style="display:grid;gap:10px">${evMini(e)}<div class="row small mute">${h?av(h,'sm')+' '+L('Hosted by','Organiza')+' '+`<a class="pink" href="#profile-${h.id}">${esc(h.name)}</a>`:''}<span class="sp"></span>${e.tags.map(x=>`<span class="chip">${X(x)}</span>`).join('')}</div></article>`}).join('')||`<p class="empty">${L('No events here yet. Publish the first one.','Todavía no hay eventos acá. Publicá el primero.')}</p>`}</div>`;
 }
@@ -730,7 +790,7 @@ function vEvent(id){
 /* ---------- gigs ---------- */
 function vGigs(){
   const l=S.gigs.filter(g=>!gcat||g.cat===gcat).sort((a,b)=>b.ts-a.ts);
-  return `<div class="row"><div style="display:grid;gap:8px" class="sp"><h1>${L('Gigs','Trabajos')}</h1><p class="mute">${L('Paid work posted by creators, labels, venues and managers.','Trabajos pagados publicados por creadores, sellos, locales y mánagers.')}</p></div><button type="button" class="btn p" data-act="newgig">${L('Post a gig','Publicar trabajo')}</button></div>
+  return `<div class="row phd"><div style="display:grid;gap:8px" class="sp"><h1>${L('Gigs','Trabajos')}</h1><p class="mute">${L('Paid work posted by creators, labels, venues and managers.','Trabajos pagados publicados por creadores, sellos, locales y mánagers.')}</p></div><button type="button" class="btn p" data-act="newgig">${L('Post a gig','Publicar trabajo')}</button></div>
   <div class="chips"><button type="button" class="chip ${!gcat?'on':''}" data-act="gcat" data-id="">${L('All','Todos')}</button>${[...new Set(S.gigs.map(g=>g.cat))].map(c=>`<button type="button" class="chip ${gcat===c?'on':''}" data-act="gcat" data-id="${esc(c)}">${esc(cn(c))}</button>`).join('')}</div>
   <div class="list">${l.map(g=>{const p=ppl(g.by);if(!p)return'';const ap=S.applied.includes(g.id);return`<article class="card item"><div class="who">${av(p)}<span class="sp">${nm(p)}<span class="mute">${ago(g.ts)}</span></span><span class="chip hot">${esc(cn(g.cat))}</span></div><h3 style="font-size:19px">${X(g.title)}</h3><p class="mute">${X(g.desc)}</p><div class="facts"><div class="fact"><span>${L('Budget','Presupuesto')}</span><b>${X(g.budget)}</b></div><div class="fact"><span>${L('Where','Dónde')}</span><b>${X(g.city)}</b></div><div class="fact"><span>${L('Apply by','Postulate antes del')}</span><b>${g.due?fmtD(g.due):L('Open','Abierto')}</b></div></div><div class="row">${g.by===S.me?`<button type="button" class="btn" data-act="delgig" data-id="${g.id}">${L('Close gig','Cerrar trabajo')}</button>`:`<button type="button" class="btn ${ap?'on':'p'}" data-act="apply" data-id="${g.id}">${ap?L('Applied','Postulado'):L('Apply with my profile','Postular con mi perfil')}</button>`}</div></article>`}).join('')||`<p class="empty">${L('No gigs in this category.','No hay trabajos en esta categoría.')}</p>`}</div>`;
 }
@@ -767,7 +827,7 @@ function vMessages(sel){
     <div class="tbody" id="tbody">${body||`<div class="mempty">${av(p,'lg')}<b style="color:var(--ink)">${esc(p.name)}</b><span>${L('Say hi and tell them about your project.','Saludalo y contale de tu proyecto.')}</span></div>`}</div>
     <form class="tfoot" id="mform"><textarea id="mtext" rows="1" maxlength="1000" aria-label="${L('Message','Mensaje')}" placeholder="${L('Write a message…','Escribí un mensaje…')}"></textarea><button class="btn p" type="submit">${L('Send','Enviar')}</button></form>`;
   }else thread=`<div class="mempty">${IC.messages.replace('<svg','<svg style="width:56px;height:56px;stroke:var(--pink);fill:none;stroke-width:1.5"')}<h3 style="color:var(--ink)">${L('Your messages','Tus mensajes')}</h3><span>${L('Pick a conversation or start a new one with anyone in the network.','Elegí una conversación o empezá una nueva con cualquier persona de la red.')}</span><button type="button" class="btn p" data-act="newmsg">${L('New message','Nuevo mensaje')}</button></div>`;
-  return `<div class="row mtop ${sel?'hassel':''}"><div class="sp" style="display:grid;gap:8px"><h1>${L('Messages','Mensajes')}</h1><p class="mute">${L('Conversations with people in your network.','Conversaciones con la gente de tu red.')}</p></div><button type="button" class="btn p" data-act="newmsg">${L('New message','Nuevo mensaje')}</button></div>
+  return `<div class="row phd mtop ${sel?'hassel':''}"><div class="sp" style="display:grid;gap:8px"><h1>${L('Messages','Mensajes')}</h1><p class="mute">${L('Conversations with people in your network.','Conversaciones con la gente de tu red.')}</p></div><button type="button" class="btn p" data-act="newmsg">${L('New message','Nuevo mensaje')}</button></div>
   <div class="msgs ${sel?'sel':''}"><aside class="card mlist"><div class="mhead"><b>${L('Conversations','Conversaciones')}</b><input id="mq" type="search" placeholder="${L('Search conversations','Buscar conversaciones')}" aria-label="${L('Search conversations','Buscar conversaciones')}"></div><div class="mitems">${items.map(li).join('')||`<p class="mute small" style="padding:12px">${L('No conversations yet.','Todavía no hay conversaciones.')}</p>`}</div></aside><section class="card mthread">${thread}</section></div>`;
 }
 function sendMsg(){
@@ -837,6 +897,7 @@ function vLanding(){
   <section class="lhero"><div class="lin">
    <div style="display:grid;gap:22px;min-width:0">
     <h1>${L('Find the people for your next project.','Encontrá con quién hacer tu próximo proyecto.')}</h1>
+    <div class="mcta"><button type="button" class="btn dark lg" data-act="guest">${L('Enter without an account','Entrar sin cuenta')} →</button><a class="btn lg" href="#login-box" data-act="tologin">${L('Log in','Iniciar sesión')}</a><span class="mute small">${L('No sign-up needed: try it with sample profiles.','Sin registrarte: probalo con perfiles de ejemplo.')}</span></div>
     <p class="lead">${L('Oceansun is a network for people who make content and the people who make it possible: producers, managers, designers, editors and venues. Each profile shows what someone made, who they made it with, and what collaborators say about them.','Oceansun es una red para quienes hacen contenido y para quienes lo hacen posible: productores, mánagers, diseñadores, editores y locales. Cada perfil muestra qué hizo esa persona, con quién y qué opinan quienes trabajaron con ella.')}</p>
     <div class="car" role="region" aria-roledescription="${L('carousel','carrusel')}" aria-label="${L('What you can do','Qué podés hacer')}">
      <div class="track" id="track" tabindex="0">${feats.map((f,i)=>`<article class="${['tw','tk','ts','tl','tk','tw'][i%6]}" style="--r:${i%2?'1.5deg':'-1.5deg'}" aria-label="${i+1} / ${feats.length}"><h3>${f[0]}</h3><p class="mute">${f[1]}</p>${f[2]}</article>`).join('')}</div>
@@ -945,6 +1006,9 @@ function eventForm(e){
 }
 
 const handlers={
+  menu:()=>{openMenu();return false},
+  closemenu:()=>{closeMenu();return false},
+  tologin:()=>{const l=$('#login-box');l.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('#lemail')&&$('#lemail').focus({preventScroll:true}),450);return false},
   lang:id=>{lang=id;try{localStorage.setItem(LKEY,id)}catch(e){}},
   guest:()=>{entered=true;try{localStorage.setItem(SKEY,'guest')}catch(e){}if(location.hash===''||location.hash==='#feed'||location.hash==='#welcome'){history.replaceState(null,'','#feed');route()}else route();toast(L('Exploring as a guest','Explorando como invitado'));return false},
   newmsg:()=>{form(L('New message','Nuevo mensaje'),`<label>${L('To','Para')}<select name="to">${peopleOpts('',S.me)}</select></label>`,fd=>{const to=fd.get('to');dlg.close();location.hash='messages-'+to;return false},L('Start conversation','Empezar conversación'));return false},
@@ -1016,8 +1080,10 @@ const handlers={
     fd=>{S.gigs.push({id:uid('g'),by:S.me,title:fd.get('title').trim(),cat:fd.get('cat'),city:fd.get('city').trim(),budget:fd.get('budget').trim(),due:fd.get('due'),desc:fd.get('desc').trim(),ts:Date.now()});gcat='';toast(L('Gig posted','Trabajo publicado'))},L('Post gig','Publicar trabajo'));return false}
 };
 document.addEventListener('click',ev=>{
+  if(ev.target.closest('#sheet a'))closeMenu();
   const b=ev.target.closest('[data-act]');if(!b)return;
   const f=handlers[b.dataset.act];if(!f)return;
+  if(b.closest('#sheet')&&b.dataset.act!=='menu')closeMenu();
   ev.preventDefault();
   if(f(b.dataset.id,b)!==false)rerender();
 });
